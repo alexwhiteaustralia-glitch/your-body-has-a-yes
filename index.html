@@ -31,7 +31,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .stick{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;align-content:center}
 .w{display:inline-block;will-change:transform,opacity;opacity:0}
 .plate{position:relative;background:var(--pb);color:var(--pf)}
-#dot{position:fixed;left:0;top:0;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:var(--coral);z-index:4;pointer-events:none;will-change:transform}
+#dot{position:fixed;left:0;top:0;width:96px;height:96px;margin:-48px 0 0 -48px;border-radius:50%;background:var(--coral);z-index:4;pointer-events:none;will-change:transform}
 .locked{display:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.w{opacity:1!important;transform:none!important}#dot{display:none}.plate{clip-path:none!important}}
 
@@ -120,7 +120,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .fx-loud{transform-origin:left 70%}
 .win{font-family:"Archivo Black",sans-serif;font-size:clamp(120px,42vw,420px);line-height:.8;letter-spacing:-.05em;text-transform:lowercase;color:transparent;-webkit-background-clip:text;background-clip:text;background-color:#F4EDE1;opacity:0;margin-top:.15em;will-change:transform,background-position}
 </style>
-<section class="chunk locked scene inter" data-len="404" data-bg="#201E1F" data-fg="#F4EDE1" data-who="Grown-up reads" data-crumb="For my daughter"><div class="stick"><div class="wrap"><p class="kar">for my daughter.</p><p class="kar">every question you ask is a good one.</p><p class="kar">thank you for trusting me.</p><p class="kar">keep asking them.</p><p class="kar">love, papa.</p></div></div></section>
+<section class="chunk locked scene inter" data-len="404" data-bg="#201E1F" data-fg="#F4EDE1" data-who="Grown-up reads" data-crumb="For my daughter"><div class="stick"><div class="wrap"><p class="kar">for my daughter.</p><p class="kar">every question you ask is welcomed.</p><p class="kar">thank you for trusting me.</p><p class="kar">keep asking.</p><p class="kar">love, your papa.</p></div></div></section>
 
 <style>
 .plate{padding:76px 0 64px}
@@ -351,18 +351,40 @@ button{font:inherit;color:inherit;cursor:pointer}
 .lines label{display:grid;gap:4px;font-weight:600}
 .lines input{font:inherit;font-weight:400;border:0;border-bottom:2px solid var(--ink);background:transparent;padding:8px 0;font-size:18px;color:inherit}
 .small{font-size:15px;font-style:italic;opacity:.7}
+.fmap{background:#141213;color:#F4EDE1;border-radius:22px;padding:14px 16px 12px}
+#fmsvg,#clk,#womb{user-select:none;-webkit-user-select:none}
+.fmap .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.fmap .row+.row{margin-top:10px}
+.fmap .seg button,.fmap .tool{border:2px solid #F4EDE1;background:transparent;border-radius:999px;padding:7px 15px;min-height:44px;font-weight:600}
+.fmap .seg{display:flex;gap:6px;flex-wrap:wrap}
+.fmap .seg button[aria-pressed=true],.fmap .tool[aria-pressed=true]{background:#F4EDE1;color:#141213}
+.fmap .pot{width:44px;height:44px;border-radius:50%;border:3px solid #141213;padding:0;box-shadow:0 0 0 2px transparent;transition:transform .15s}
+.fmap .pot[aria-pressed=true]{box-shadow:0 0 0 3px #F4EDE1;transform:scale(1.08)}
+#fmsvg{display:block;width:100%;height:min(54vh,420px);min-height:220px;margin-top:10px;background:#fff;border-radius:16px;cursor:crosshair}
+#fmsvg .hit{touch-action:none}
+#fmsvg text{font-family:"Archivo Black",sans-serif;font-size:20px;fill:#141213}
+#fmsay{margin:8px 0 0;font-style:italic;font-size:16px;line-height:1.35;min-height:1.4em}
+@media (max-height:520px){#fmsvg{height:min(58vh,240px);min-height:0}.fmap{padding:10px}.fmap .row{gap:6px;flex-wrap:nowrap}.fmap .seg{gap:6px;flex-wrap:nowrap}.fmap .seg button,.fmap .tool{padding:5px 11px;font-size:15px;min-height:40px;white-space:nowrap}.fmap .tool{margin-left:auto}.fmap .pot{width:34px;height:34px;flex:none}.fmap .row+.row{margin-top:7px}#fmsvg{margin-top:8px}}
 </style>
 <section data-page="6" class="chunk locked plate" data-bg="#FFFFFF" data-fg="#141213" data-who="Together" data-crumb="Page 6, your turn" style="--pb:#FFFFFF;--pf:#141213">
  <div class="wrap">
   <p class="pg">Page 6, your turn</p>
   <h2>Your feelings map.</h2>
   <p>Page 3 shows where feelings live for most people. This one is about you. Nobody else can feel your body for you.</p>
+  <p><strong>One body each.</strong> Think of a great day. Pick a colour and paint where it sits in your body. Then do a hard day.</p>
+  <p>No right colours, no right spots. Not sure? Leave it blank, that's a real answer. Nothing here gets saved.</p>
   <div class="fx">
-   <div class="talk" data-easy="Where does your great day live in your body?" data-deeper="Where do your great day and hard day overlap?" data-brave="What do you need from the other person when your hard-day spot lights up?" data-first="Grown-up shows theirs first. Answer by pointing."></div>
+   <div class="fmap">
+    <div class="row"><div class="seg" id="fmday" role="group" aria-label="Which day are you painting?"><button type="button" data-d="g" aria-pressed="true">Great day</button><button type="button" data-d="h" aria-pressed="false">Hard day</button><button type="button" data-d="b" aria-pressed="false">See both</button></div></div>
+    <div class="row" id="fmpots" role="group" aria-label="Pick a colour"></div>
+    <svg id="fmsvg" viewBox="0 0 620 420" tabindex="0" role="application" aria-label="Two plain body outlines to paint, one for the kid and one for the grown-up. Arrow keys move the brush, Enter paints."></svg>
+    <p id="fmsay" aria-live="polite"></p>
+   </div>
   </div>
   <div class="pause">
    <h3>Try this</h3>
-   <p>As you answer each question, point to the spot. Then rest an open hand on it and feel it for one slow breath. Swap.</p>
+   <p>Rest an open hand on a spot you painted. Feel it for one slow breath. Then swap, and copy the other person's spot.</p>
+   <div class="talk" data-easy="Show me your great day. What does that spot feel like: warm, buzzy, big, light?" data-deeper="Tap See both. Where do your great day and hard day overlap?" data-brave="What do you need from the other person when your hard-day spot lights up?" data-first="Grown-up shows theirs first. Pointing counts as an answer."></div>
    <button class="next" type="button">Ready for page 7</button>
   </div>
  </div>
@@ -765,14 +787,27 @@ footer a{color:var(--sun)}
  </div>
 </section>
 <style>
-.cyc{background:rgba(0,0,0,.2);border-radius:20px;padding:16px}
-.cyc input[type=range]{width:100%;accent-color:#FFE14D;height:32px}
-.cyc .day{font-family:"Archivo Black",sans-serif;font-size:40px}
-.cyc .bar{height:14px;border-radius:7px;background:rgba(255,255,255,.2);overflow:hidden;margin:6px 0 2px}
-.cyc .bar i{display:block;height:100%;background:#FFE14D;transition:width .3s}
-.ring{display:grid;grid-template-columns:repeat(29,minmax(0,1fr));gap:2px;margin:8px 0}
-.ring span{height:18px;border-radius:3px;background:rgba(255,255,255,.25)}
-.ring span.on{background:#FFE14D}.ring span.bl{background:#3B0A1C}
+.cyc{background:#2B0714;border-radius:24px;padding:18px 20px 16px;margin:4px 0 24px}
+.cyc .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:center}
+.cyc svg{display:block;width:100%;height:min(54vh,430px)}
+#clk text{font-family:"Archivo Black",sans-serif;fill:#F4EDE1;text-anchor:middle}
+#clk .grab{cursor:grab;touch-action:none}
+#clk .hand:focus{outline:none}#clk .hand:focus-visible .foc{stroke:#F4EDE1}
+#womb text{font-family:"Archivo Black",sans-serif;font-size:21px;fill:#F4EDE1}
+.cycsay{min-height:3.4em;margin:12px 0 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 16px;align-items:start}
+.cycsay b{font-family:"Archivo Black",sans-serif;font-weight:400;font-size:24px;line-height:1.15}
+.cycsay p{margin:0;font-size:19px;line-height:1.4}
+.phs{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.phs button{border:0;border-radius:999px;padding:9px 16px;min-height:44px;font-weight:600;background:var(--c);color:#141213}
+.phs button[aria-pressed=true]{box-shadow:0 0 0 3px #2B0714,0 0 0 6px #F4EDE1}
+.phs .playc{background:transparent;color:#F4EDE1;border:2px solid #F4EDE1;margin-left:auto}
+.p3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 16px}
+.p3>div{border-radius:18px;padding:16px 18px;background:rgba(0,0,0,.18)}
+.p3 h3{font-size:21px;margin:0 0 8px}.p3 p{margin:0}
+@media (max-width:759px){.p3{grid-template-columns:1fr}.cycsay{grid-template-columns:1fr;min-height:7em}}
+@media (max-width:520px){.cyc .two{grid-template-columns:1fr}.cyc svg{height:300px}}
+@media (max-height:520px) and (min-width:521px){.cyc{padding:12px 14px}.cyc svg{height:min(56vh,230px)}#womb text{font-size:27px}.cycsay{min-height:1.6em;margin-top:6px}.cycsay b{font-size:20px}.cycsay p{font-size:17px}}
+@media (min-width:960px){[data-page="13"] .wrap>.pause{display:grid!important}}
 .halfway{background:#FFE14D;color:#141213;border-radius:20px;padding:18px 20px;margin:22px 0;font-family:"Archivo Black",sans-serif;font-size:22px;line-height:1.15}
 .halfway button{font-family:Newsreader,serif;margin-top:10px}
 .scn{background:rgba(0,0,0,.18);border-radius:18px;padding:16px 18px;margin:12px 0}
@@ -785,22 +820,22 @@ footer a{color:var(--sun)}
  <div class="wrap">
   <p class="pg">Page 13, everyone read this</p>
   <h2>Periods. For everyone.</h2>
-  <div class="think"><p class="tl">Think first. Both guess out loud.</p><p class="tq">How much blood comes out in a whole period?</p><p class="ta">Usually only a few tablespoons in total, even if it looks like more.</p></div>
-  <p><strong>What comes out.</strong> Blood and the uterus lining, built up each month as a nest for a fertilised egg. It lasts 2 to 7 days.</p>
-  <div class="fx">
-   <div class="cyc">
-    <p style="margin:0">Slide through a cycle. Average 29 days; most are 21 to 35. Only about 13% are exactly 28.</p>
-    <div class="day" id="cday">Day 1</div>
-    <div class="ring" id="cring" aria-hidden="true"></div>
-    <input type="range" id="cyc" min="1" max="29" value="1" aria-label="Day of the cycle">
-    <p id="cphase" aria-live="polite" style="margin:6px 0"></p>
-    <p style="margin:0;font-size:15px">Energy and mood, roughly</p>
-    <div class="bar"><i id="cmood"></i></div>
+  <div class="think"><p class="tl">Think first. Both guess out loud.</p><p class="tq">How much blood comes out in a whole period?</p><p class="ta">Usually only a few tablespoons in total, over 2 to 7 days, even if it looks like more.</p></div>
+  <p style="max-width:44em"><strong>It goes round.</strong> About once a month, a uterus grows a soft lining, in case a fertilised egg needs a home. No egg settling in? The lining leaves, and it starts again. That's a period.</p>
+  <div class="cyc" id="cycle">
+   <div class="two">
+    <svg id="clk" viewBox="0 0 400 400"></svg>
+    <svg id="womb" viewBox="112 78 396 424" role="img" aria-label="Inside view from the front: a uterus, its lining, tubes, ovaries and vagina, changing with the day of the cycle"></svg>
    </div>
+   <div class="cycsay" aria-live="polite"><b id="cphase"></b><p id="cmsg"></p></div>
+   <div class="phs" id="phs" role="group" aria-label="Jump to a part of the cycle"></div>
   </div>
-  <p><strong>The first one.</strong> Usually between 10 and 15, often about two years after breasts start growing. A brown or pink smudge in your undies can be the first sign.</p>
-  <p><strong>The kit.</strong> Pads, period undies, tampons or a cup. Try a few. Change tampons every 4 to 8 hours. Keep a spare in your bag and another in the car.</p>
-  <p><strong>How it feels.</strong> Cramps, a sore belly or back, tiredness, mood dips. Feeling proud, embarrassed or "not yet please" is all normal too. Heat, moving and rest help. Pain that stops you, or no period by 15? See a doctor.</p>
+  <p style="max-width:44em"><strong>Your clock is yours.</strong> This one runs 29 days, about average for adults. In the first few years, anywhere from 21 to 45 is common, and it can skip about while it settles in.</p>
+  <div class="p3">
+   <div><h3>The first one</h3><p>Usually between 10 and 15. A brown or pink smudge in your undies can be the first sign. Some families celebrate it: a special dinner, a gift, a day off.</p></div>
+   <div><h3>The kit</h3><p>Pads, period undies, tampons or a cup. Try a few. Change tampons every 4 to 8 hours. Keep a spare in your bag and another in the car.</p></div>
+   <div><h3>How it feels</h3><p>Maybe cramps, a sore back or tiredness. Some people's moods shift around a period, plenty don't notice a thing. Both normal. Heat, moving and rest help. Pain that stops you, or no period by 15? See a doctor.</p></div>
+  </div>
   <div class="scn" data-scn>
    <p><strong>Be brilliantly normal.</strong> At school a friend whispers: "I think I just got my period and I've got nothing." What do you do?</p>
    <div class="opts">
@@ -810,7 +845,6 @@ footer a{color:var(--sun)}
    </div>
    <p class="res" aria-live="polite"></p>
   </div>
-  <p><strong>First period? Celebrate it.</strong> Some families mark it with a special dinner, a gift or a day off.</p>
   <div class="halfway">Halfway. Good place to stop. Stand up, shake it out. Page 14 next time.<br><button class="btn" type="button" id="halfpause">Save our place here</button></div>
   <div class="pause">
    <h3>Try this</h3>
@@ -865,9 +899,22 @@ footer a{color:var(--sun)}
 <style>
 .nos{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
 #nosay{font-family:"Archivo Black",sans-serif;min-height:1.2em;line-height:1;transition:font-size .3s,letter-spacing .3s;margin:8px 0}
-.edit{background:#F4EDE1;border-radius:20px;padding:14px;margin-top:10px}
-.edit svg{width:min(120px,36%);display:block;margin:0 auto}
-.edit input{width:100%;accent-color:#141213;height:32px}
+.spot{grid-column:1/-1!important;background:#141213;color:#F4EDE1;border-radius:24px;padding:20px 24px;margin:26px 0 18px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 36px;align-items:center}
+.spot h3{font-size:clamp(24px,3vw,34px);margin:0 0 6px}
+.photo15{width:min(330px,34vw);background:#F4EDE1;color:#141213;border-radius:30px;padding:12px 12px 10px;border:5px solid #3A3436}
+.photo15 svg{display:block;width:100%;border-radius:12px}
+.photo15 .hd,.photo15 .cp{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600;line-height:1.3;padding:0 4px 8px}
+.photo15 .hd i{width:26px;height:26px;border-radius:50%;background:#00B3B3;flex:none}
+.photo15 .cp{padding:8px 4px 0;font-weight:400;min-height:3.4em;align-items:flex-start;display:block}
+.sws{display:grid;gap:6px;margin:10px 0}
+.sws button{display:flex;justify-content:space-between;align-items:center;gap:12px;border:2px solid #F4EDE1;background:transparent;border-radius:14px;padding:7px 14px;min-height:46px;font-weight:600;text-align:left}
+.sws button i{flex:none;width:44px;height:26px;border-radius:13px;background:#5c5557;position:relative;transition:background .2s}
+.sws button i::after{content:"";position:absolute;width:20px;height:20px;border-radius:50%;background:#F4EDE1;left:3px;top:3px;transition:left .2s}
+.sws button[aria-checked=true] i{background:#00B3B3}.sws button[aria-checked=true] i::after{left:21px}
+#spotsay{min-height:3em;margin:8px 0 0;font-size:19px;line-height:1.4}
+.spot .btn{margin:6px 0 0}
+@media (max-width:599px){.spot{grid-template-columns:1fr;padding:16px}.photo15{width:min(260px,100%);margin:0 auto 16px}}
+@media (max-height:520px) and (min-width:600px){.spot{gap:0 22px;padding:14px 16px}.photo15{width:min(235px,30vw)}.photo15 .hd{font-size:13px;padding-bottom:5px}.photo15 .hd i{width:18px;height:18px}.photo15 .cp{font-size:14px;padding-top:5px}.sws{gap:4px;margin:6px 0}.sws button{min-height:44px;padding:4px 12px;font-size:16px;line-height:1.2}#spotsay{font-size:17px}}
 </style>
 <section class="chunk locked plate thinking" data-page="15" data-bg="#00B3B3" data-fg="#141213" data-who="Kid reads" data-crumb="Page 15, who's steering?" style="--pb:#00B3B3;--pf:#141213">
  <div class="wrap">
@@ -879,11 +926,19 @@ footer a{color:var(--sun)}
    <div class="sort" data-opts="Pressure|Good influence" data-items='[["“Everyone&#39;s doing it.”","Pressure",""],["“Want to come? No worries if not.”","Good influence",""],["“Don&#39;t be boring.”","Pressure",""],["“You do you.”","Good influence",""],["“If you liked me, you would.”","Pressure","This one is sneaky. Liking someone never means doing what they want."],["“Show me how.”","Good influence",""],["“Relax, it&#39;s a joke.”","Pressure","A joke that makes you feel small is not a joke."],["“That was fun. Again?”","Good influence",""]]'></div>
   </div>
   <p><strong>A no that gets heard:</strong> say it short ("No."), say it again ("I said no."), walk away, tell someone. You don't owe anyone a reason. A real friend stops the first time.</p>
-  <div class="edit">
-   <p style="margin:0 0 6px"><strong>Bodies online are edited.</strong> Slide from edited to real.</p>
-   <svg viewBox="0 0 200 420" aria-hidden="true" id="edsvg"><circle cx="100" cy="48" r="32" fill="none" stroke="#141213" stroke-width="5"/><path d="M86 80 L86 96 C62 100 46 110 42 130 L30 230 C29 240 41 242 43 232 L57 150 L61 220 L58 300 L65 400 C66 410 85 410 85 400 L94 300 L100 262 L106 300 L115 400 C115 410 134 410 135 400 L142 300 L139 220 L143 150 L157 232 C159 242 171 240 170 230 L158 130 C154 110 138 100 114 96 L114 80" fill="none" stroke="#141213" stroke-width="5" stroke-linejoin="round"/><g id="real" opacity="0" stroke="#141213" stroke-width="2.5" stroke-linecap="round" fill="none"><path d="M70 196 q30 8 60 0"/><path d="M72 206 q28 6 56 0"/><circle cx="88" cy="40" r="2.5" fill="#141213"/><circle cx="114" cy="56" r="2" fill="#141213"/><path d="M64 240 l6 14 M70 238 l5 13 M132 240 l-6 14"/><path d="M50 160 l2 2 M54 168 l2 2 M150 160 l-2 2 M146 168 l-2 2"/><path d="M70 330 l1 8 M76 334 l1 8 M126 330 l-1 8 M130 334 l-1 8"/></g></svg>
-   <input type="range" id="edit" min="0" max="100" value="0" aria-label="Edited to real">
-   <p id="editmsg" aria-live="polite" style="margin:4px 0 0">Filtered, posed, lit and smoothed.</p>
+  <div class="spot" id="spot">
+   <div class="photo15">
+    <div class="hd"><i></i>your.mate.dan</div>
+    <svg id="dan" viewBox="0 0 300 330" role="img" aria-label="A drawn photo of a grown-up in a singlet and shorts at the beach"></svg>
+    <div class="cp" id="dancap"></div>
+   </div>
+   <div>
+    <h3>Spot the edits</h3>
+    <p style="margin:0">Bodies online are steering you too. This photo has five edits. Both guess them out loud, then switch each one off.</p>
+    <div class="sws" id="sws"></div>
+    <p id="spotsay" aria-live="polite"></p>
+    <button class="btn" type="button" id="edall">All off</button>
+   </div>
   </div>
   <p style="margin-top:16px"><strong>Who you are is yours to steer too.</strong> Some people feel their gender is different from what they were told at birth. Only you get to say who you are.</p>
   <div class="pause">
@@ -904,10 +959,10 @@ footer a{color:var(--sun)}
  </div>
 </section>
 <style>
-.alarms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.alarms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .alarms div{background:#141213;color:#F4EDE1;border-radius:16px;padding:14px}
 .alarms h4{font-family:"Archivo Black",sans-serif;font-weight:400;font-size:20px;margin:0 0 4px}
-.alarms div:last-child{background:#F4EDE1;color:#141213;outline:4px solid #141213}
+.alarms div:nth-child(n+3){background:#F4EDE1;color:#141213;outline:4px solid #141213}
 #fdrill{background:#141213;color:#F4EDE1;border-radius:20px;padding:18px;margin-top:12px;min-height:150px;display:grid;place-items:center;text-align:center}
 #fdrill .n{font-family:"Archivo Black",sans-serif;font-size:56px;line-height:1}
 body.frozen *{animation-play-state:paused!important;transition:none!important}
@@ -916,10 +971,11 @@ body.frozen *{animation-play-state:paused!important;transition:none!important}
  <div class="wrap">
   <p class="pg">Page 16, the emergency brake</p>
   <h2>Freeze ≠ yes.</h2>
-  <div class="think"><p class="tl">Think first. Both guess out loud.</p><p class="tq">Your body has three built-in alarms. What do you think they are?</p><p class="ta">Fight, flight and freeze. Freeze is the sneaky one.</p></div>
-  <p>When something feels wrong, bodies have three inbuilt alarms. Freeze is the sneaky one: you go still and quiet, and your voice disappears. It's your body protecting you, like a possum playing dead.</p>
+  <div class="think"><p class="tl">Think first. Both guess out loud.</p><p class="tq">Your body has four built-in alarms. What do you think they are?</p><p class="ta">Fight, flight, freeze and please. The last two are the sneaky ones.</p></div>
+  <p><strong>Freeze.</strong> You go still and quiet, and your voice disappears. It's your body protecting you, like a possum playing dead.</p>
+  <p><strong>Please</strong> (grown-ups call it fawning). You smile. You go along. You say "it's fine" so nobody gets upset. That's your body trying to keep you safe. A yes you said to keep the peace isn't a real yes, and it's not your fault.</p>
   <div class="fx">
-   <div class="alarms"><div><h4>Fight</h4><p style="margin:0">Push, shout, hit back.</p></div><div><h4>Flight</h4><p style="margin:0">Run, hide, get out.</p></div><div><h4>Freeze</h4><p style="margin:0">Still, silent, stuck. Still a no.</p></div></div>
+   <div class="alarms"><div><h4>Fight</h4><p style="margin:0">Push, shout, hit back.</p></div><div><h4>Flight</h4><p style="margin:0">Run, hide, get out.</p></div><div><h4>Freeze</h4><p style="margin:0">Still, silent, stuck. Still a no.</p></div><div><h4>Please</h4><p style="margin:0">Smile, nod, "it's fine". Still a no.</p></div></div>
    <div id="fdrill" aria-live="polite"><div><p style="margin:0 0 10px">The drill: freeze, breathe, move.</p><button class="go" type="button" id="fgo" style="margin:0">Grown-up says "Freeze!"</button></div></div>
   </div>
   <p style="margin-top:16px">If you froze during an experience, like someone wanting to dance with you or asking for a kiss, you didn't agree. <strong>Silence is not a yes. Not moving is not a yes. And it is never your fault.</strong></p>
@@ -932,6 +988,7 @@ body.frozen *{animation-play-state:paused!important;transition:none!important}
    </div>
    <p class="res" aria-live="polite"></p>
   </div>
+  <p><strong>Check a "yes" too.</strong> If someone says yes but looks like they're just being nice, try: "You can say no. I won't be mad."</p>
   <p>Most of the time your alarms stay quiet, because most of the time you're safe. Your body is clever like that.</p>
   <div class="pause">
    <h3>Try this</h3>
@@ -1137,14 +1194,20 @@ body.frozen *{animation-play-state:paused!important;transition:none!important}
  </div>
 </section>
 <style>
-.months input{width:100%;accent-color:#141213;height:32px}
-.months .m{font-family:"Archivo Black",sans-serif;font-size:34px}
-.months .sz{display:grid;place-items:center;height:170px}
-.months .sz i{display:block;border-radius:50%;background:#141213;transition:width .4s,height .4s}
+.months{position:relative}
+.months input{width:100%;accent-color:#141213;height:36px}
+.months .m{font-family:"Archivo Black",sans-serif;font-size:34px;line-height:1.1;margin-top:6px}
+#mst{height:min(34vh,250px);min-height:150px;position:relative}
+#mart{position:absolute;right:0;top:50%;translate:0 -50%;width:min(56%,300px);height:auto;overflow:visible}
+#mtxt{font-size:20px;margin:4px 0 2px!important}#mtxt b{font-family:"Archivo Black",sans-serif;font-weight:400}
+#bigdot{position:absolute;border-radius:50%;background:#FF5A36;translate:-50% -50%;transition:width .7s cubic-bezier(.3,1.3,.5,1),height .7s cubic-bezier(.3,1.3,.5,1);pointer-events:none}
+[data-page="21"]{overflow:clip}[data-page="21"]>.wrap{position:relative;z-index:1}
+[data-page="21"] .fams span{background:rgba(244,237,225,.55)}
 .fams{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin:12px 0}
 .fams span{background:rgba(0,0,0,.1);border-radius:14px;padding:10px 12px;font-size:16px}
 </style>
 <section class="chunk locked plate thinking" data-page="21" data-enter="cut" data-bg="#C9B6FF" data-fg="#141213" data-who="Kid reads" data-crumb="Page 21, making a baby" style="--pb:#C9B6FF;--pf:#141213">
+ <div id="bigdot" aria-hidden="true"></div>
  <div class="wrap">
   <p class="pg">Page 21, where you came from</p>
   <h2>Making a baby.</h2>
@@ -1152,11 +1215,12 @@ body.frozen *{animation-play-state:paused!important;transition:none!important}
   <p>A baby starts with two tiny cells: a sperm (made in testicles) and an egg (from ovaries). When they join, they can grow into a baby inside a uterus (womb).</p>
   <div class="fx">
    <div class="months">
-    <p style="margin:0">Slide through nine months. Sizes are roughly right.</p>
+    <p style="margin:0">Slide through nine months. The dot is the baby's length, same zoom every month. It gets big.</p>
     <div class="m" id="mm">Month 1</div>
-    <div class="sz"><i id="msz"></i></div>
-    <p id="mtxt" aria-live="polite" style="text-align:center"></p>
+    <div id="mst"><svg id="mart" viewBox="0 0 220 160" aria-hidden="true"></svg></div>
+    <p id="mtxt" aria-live="polite"></p>
     <input type="range" id="mon" min="1" max="9" value="1" aria-label="Month of pregnancy">
+    <p style="margin:6px 0 0;font-size:15px;font-style:italic;line-height:1.35">Average lengths. Months 1 to 3 are measured head to bottom, the rest head to toe. The dot is to scale. The pictures are shrunk to fit.</p>
    </div>
   </div>
   <p><strong>How they meet.</strong> Often through sex: sperm comes out of a penis into a vagina and swims up to the egg. Sometimes doctors help, joining them in a lab (IVF) or with a syringe. Only one sperm gets in.</p>
@@ -1184,9 +1248,22 @@ body.frozen *{animation-play-state:paused!important;transition:none!important}
 .stat{display:flex;gap:6px;margin:6px 0}
 .stat i{width:26px;height:26px;border-radius:50%;border:3px solid #F4EDE1}
 .stat i.on{background:#F4EDE1}
-.phone{width:min(260px,80%);margin:10px auto 0;background:#141213;border-radius:30px;padding:14px;color:#F4EDE1;min-height:300px;display:grid;align-content:center;gap:10px;text-align:center;position:relative}
-.phone .pop{background:#5A5A5A;border-radius:14px;padding:24px 12px;position:relative}
-.phone .pop button{position:absolute;right:6px;top:6px;width:40px;height:40px;border-radius:50%;border:0;background:#F4EDE1;color:#141213;font-weight:700;font-size:20px}
+.brw{background:#F4EDE1;color:#141213;border-radius:18px;overflow:hidden;border:4px solid #141213;margin:10px 0 0;height:min(56vh,340px);min-height:250px;display:flex;flex-direction:column}
+.tabs22{background:#141213;padding:7px 10px 0}.tabs22 span{display:inline-block;background:#F4EDE1;border-radius:10px 10px 0 0;padding:4px 14px;font-size:14px;font-weight:600}
+.url22{display:flex;gap:6px;align-items:center;padding:7px 12px;border-bottom:3px solid #141213}.url22 i{width:12px;height:12px;border-radius:50%;background:#141213}.url22 b{flex:1;background:#fff;border-radius:999px;padding:2px 14px;margin-left:6px;font-size:14px;font-weight:400}
+.vid22{flex:1;min-height:0;position:relative;background:#22405C;overflow:hidden}.vid22>svg{width:100%;height:100%;display:block}
+.cap22{position:absolute;left:0;bottom:0;background:#141213;color:#F4EDE1;font-size:14px;padding:3px 12px}
+.vid22.on .chew{animation:chew22 .4s infinite alternate}@keyframes chew22{to{transform:translateY(4px)}}
+.pop22{position:absolute;inset:7% 12%;background:#141213;border:4px solid #141213;border-radius:12px;display:flex;flex-direction:column;animation:pop22 .25s;box-shadow:0 14px 40px rgba(0,0,0,.5)}@keyframes pop22{from{transform:scale(.4)}}
+.ph22{display:flex;justify-content:space-between;align-items:center;color:#F4EDE1;padding:0 0 4px 10px;font-size:15px}.ph22 button{width:44px;height:44px;border:0;border-radius:10px;background:#FFE14D;color:#141213;font:700 28px/1 Newsreader,serif}
+.blk22{flex:1;min-height:0;display:grid;grid-template-columns:repeat(8,1fr);position:relative;overflow:hidden}.blk22 b{position:absolute;inset:0;margin:auto;width:max-content;height:max-content;background:#F4EDE1;color:#141213;font:400 clamp(28px,4vw,44px)/1 "Archivo Black",sans-serif;padding:10px 20px;border-radius:12px;transform:rotate(-6deg)}
+.br22{position:absolute;inset:0;background:rgba(20,18,19,.82);display:grid;place-items:center}#pb22{width:130px;height:130px;border-radius:50%;background:#FF5A36;transition:transform 5s ease-in-out}
+.chat22{flex:1;overflow:auto;padding:14px 16px;display:grid;gap:10px;align-content:start}.chat22 p{margin:0}.to22{font-family:"Archivo Black",sans-serif;font-size:20px;line-height:1.2}
+.ch22{display:flex;flex-wrap:wrap;gap:8px}.ch22.col{flex-direction:column}.ch22 button{border:2px solid #141213;background:#fff;border-radius:999px;padding:8px 16px;min-height:44px;font-weight:600;text-align:left;line-height:1.25}
+.me22,.them22{border-radius:18px;padding:10px 16px;max-width:85%;font-size:18px;line-height:1.35}.me22{justify-self:end;background:#141213;color:#F4EDE1;border-bottom-right-radius:4px}.them22{background:#9EE6C9;border-bottom-left-radius:4px;animation:pop22 .3s .6s backwards}.them22 a{color:inherit;font-weight:700;white-space:nowrap}
+#d22say{margin:10px 0 0;min-height:3.2em}
+.three p.now{background:#FFE14D;color:#141213}
+@media (max-height:520px){.brw{height:min(66vh,270px);min-height:0}.ch22 button{padding:5px 14px;line-height:1.15;font-size:16px}.chat22{padding:10px 12px;gap:7px}.url22{padding:4px 10px}}
 .three{display:grid;gap:8px;margin:12px 0}
 .three p{margin:0;background:rgba(0,0,0,.2);border-radius:14px;padding:10px 14px}
 .three b{font-family:"Archivo Black",sans-serif;font-weight:400;margin-right:8px}
@@ -1203,9 +1280,11 @@ body.frozen *{animation-play-state:paused!important;transition:none!important}
   <p>It's paid actors, angles and editing. Bodies picked, sounds faked, and a lot of it is rough or puts women down. It teaches you nothing about what feels good.</p>
   <p><strong>Your brain is a copying machine.</strong> Porn trains it to expect rushing, no asking and no checking in. You can always retrain it. Real life is slower, funnier and much better.</p>
   <div class="fx">
-   <p style="margin:0">Practise the drill. Something you didn't want pops up.</p>
-   <div class="phone" id="phone"></div>
-   <div class="three"><p><b>1</b>Close it. Even if you're curious.</p><p><b>2</b>Breathe. Curious, grossed out, tingly? Normal.</p><p><b>3</b>Tell your grown-up. You're not in trouble.</p></div>
+   <p style="margin:0"><strong>Practise the drill.</strong> Act it out. The pop-up is only grey blocks.</p>
+   <div class="brw" id="drill22"></div>
+   <p id="d22say" aria-live="polite"></p>
+   <button class="btn" type="button" id="d22go" style="margin:0">Play</button>
+   <div class="three" id="three22"><p><b>1</b>Close it. Even if you're curious.</p><p><b>2</b>Breathe. Curious, grossed out, tingly? Normal.</p><p><b>3</b>Tell a grown-up you trust. You're not in trouble.</p></div>
   </div>
   <div class="pause">
    <h3>Try this: the digital pause</h3>
@@ -1278,7 +1357,7 @@ body.frozen *{animation-play-state:paused!important;transition:none!important}
 
 <!-- ============ 24 COMPLETION ============ -->
 <section class="chunk locked scene inter" data-fx="callback" data-b=".4" data-len="300" data-bg="#201E1F" data-fg="#F4EDE1" data-who="Together" data-crumb="Between pages">
- <div class="stick"><div class="wrap"><p class="kar">you walked into this book as you.</p><p class="kar">you're walking out as you.</p><h1 id="cbtitle" style="font-size:clamp(48px,min(12vw,13vh),120px);text-transform:lowercase;line-height:.86;letter-spacing:-.05em;margin-top:.4em;opacity:0">your body<br>has a yes<span class="stop2" style="display:inline-block;width:.2em"></span></h1></div></div>
+ <div class="stick"><div class="wrap"><p class="kar">you walked into this book as you.</p><p class="kar">you're walking out as you with more choices.</p><h1 id="cbtitle" style="font-size:clamp(48px,min(12vw,13vh),120px);text-transform:lowercase;line-height:.86;letter-spacing:-.05em;margin-top:.4em;opacity:0">your body<br>has a yes<span class="stop2" style="display:inline-block;width:.2em"></span></h1></div></div>
 </section>
 <style>
 .vows{list-style:none;padding:0;margin:10px 0;display:grid;gap:6px}
@@ -1297,7 +1376,7 @@ body.frozen *{animation-play-state:paused!important;transition:none!important}
  <div class="wrap">
   <p class="pg">Page 24, closing</p>
   <h2>Completion.</h2>
-  <p>You walked into this book as you. You're walking out as you, hopefully with more of a confident compass.</p>
+  <p style="font-size:clamp(21px,2.2vw,26px);line-height:1.35">You walked into this book as you.<br>You're walking out as you with more choices.</p>
   <div class="fx">
    <p style="margin:0">Kid reads each one out loud. Tap it once it's said.</p>
    <ul class="vows" id="vows"></ul>
@@ -1329,9 +1408,6 @@ body.frozen *{animation-play-state:paused!important;transition:none!important}
 .help h4{font-family:"Archivo Black",sans-serif;font-weight:400;font-size:20px;margin:0 0 4px;color:#FFE14D}
 .help p{margin:0;font-size:16px}
 .help a{color:#F4EDE1}.help h4 a{color:inherit}
-.notes{display:grid;gap:12px;margin-top:10px}
-.notes label{display:grid;gap:4px;font-weight:600}
-.notes textarea{font:inherit;font-weight:400;min-height:70px;background:rgba(255,255,255,.06);color:#F4EDE1;border:2px solid rgba(244,237,225,.4);border-radius:12px;padding:10px}
 </style>
 <section class="chunk locked plate" data-page="help" data-bg="#14213D" data-fg="#F4EDE1" data-who="Together" data-crumb="Where to get help" style="--pb:#14213D;--pf:#F4EDE1">
  <div class="wrap">
@@ -1346,13 +1422,7 @@ body.frozen *{animation-play-state:paused!important;transition:none!important}
    <div><h4>1800RESPECT <a href="tel:1800737732">1800 737 732</a></h4><p>Sexual, domestic or family violence. For anyone, including worried grown-ups.</p></div>
    <div><h4>Your GP or school counsellor</h4><p>Ask your own questions. You can ask for time without your grown-up in the room.</p></div>
   </div>
-  <h3 style="font-size:26px;margin-top:22px">Our notes</h3>
-  <p class="small">Saved on this device only.</p>
-  <div class="notes">
-   <label for="n1">Things to remember<textarea id="n1" autocomplete="off"></textarea></label>
-   <label for="n2">Words our family uses<textarea id="n2" autocomplete="off"></textarea></label>
-  </div>
-  <div class="wipebox" style="margin-top:18px"><p class="small">Names, notes, jar questions and your place are saved on this device only.</p><button class="wipeall" type="button">Clear everything</button></div>
+  <div class="wipebox" style="margin-top:18px"><p class="small">Names, jar questions and your place are saved on this device only.</p><button class="wipeall" type="button">Clear everything</button></div>
   <p style="margin-top:16px" class="small">For grown-ups: <a href="https://sexedrescue.com">sexedrescue.com</a> · <a href="https://www.esafety.gov.au/parents">esafety.gov.au/parents</a></p>
   <div class="pause"><button class="btn" type="button" id="tostart">Back to the start</button></div>
  </div>
@@ -1395,13 +1465,13 @@ body.frozen *{animation-play-state:paused!important;transition:none!important}
 .card em{font-size:14px;opacity:.7}
 </style>
 <button id="open" type="button" aria-controls="idx" aria-expanded="false">Contents</button>
-<div id="idx" hidden role="dialog" aria-modal="true" aria-labelledby="idxh"><button id="close" type="button">Close</button><h2 id="idxh">All 24 pages.</h2><p>Six sittings, a few pages each. Don't do it all in one go. Jump to any page.</p><div class="cards" id="cards"></div><div class="wipebox" style="width:min(1180px,100%);margin:34px auto 0"><p class="small">Names, notes, jar questions and your place are saved on this device only.</p><button class="wipeall" type="button">Clear everything</button></div></div>
+<div id="idx" hidden role="dialog" aria-modal="true" aria-labelledby="idxh"><button id="close" type="button">Close</button><h2 id="idxh">All 24 pages.</h2><p>Six sittings, a few pages each. Don't do it all in one go. Jump to any page.</p><div class="cards" id="cards"></div><div class="wipebox" style="width:min(1180px,100%);margin:34px auto 0"><p class="small">Names, jar questions and your place are saved on this device only.</p><button class="wipeall" type="button">Clear everything</button></div></div>
 <div id="bar" aria-hidden="true"></div>
 <div id="rotate" role="dialog" aria-labelledby="roth"><div><div class="ph" aria-hidden="true"></div><h2 id="roth">Turn your phone sideways.</h2><p>This book is made for a bigger screen. It works best on a laptop or tablet, or a phone held sideways.</p><button type="button" id="rotok">Carry on upright anyway</button></div></div>
 <button id="fnext" type="button" hidden></button><div id="hudbg" aria-hidden="true"></div><div id="hud"><span id="mark">your body has a yes<b>.</b></span><button type="button" id="crumb" title="Play">Start</button></div><button id="watch" type="button" aria-pressed="false">Watch</button><div id="turn" role="status"><b id="who">Together</b><button type="button" id="stop">Pause here</button><button type="button" id="jarbtn">Question jar<span id="jarn"></span></button><button type="button" id="helpbtn">Help</button></div>
 <div id="sos" hidden role="dialog" aria-labelledby="sosh"><h2 id="sosh" tabindex="-1" style="outline:0">Need someone else?</h2><p>If anyone has touched you, hurt you or scared you, it isn't your fault, even if they're family. You can tell a different grown-up, like a teacher, or talk to someone now.</p><p id="sosfive" hidden></p><p><strong>Kids Helpline <a href="tel:1800551800">1800 55 1800</a></strong><br>Free, day or night, about anything. Webchat at <a href="https://kidshelpline.com.au">kidshelpline.com.au</a></p><p><strong><a href="tel:000">000</a></strong> if you're in danger right now.</p><button class="btn" type="button" id="sosx" style="margin:0">Close</button></div>
 <div id="jar" hidden role="dialog" aria-labelledby="jarh"><h2 id="jarh">Question jar</h2><p>Questions to come back to. Saved on this device only.</p><textarea id="jarin" autocomplete="off" placeholder="A question for later" aria-label="A question for later"></textarea><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="go" type="button" id="jaradd" style="margin:0">Put it in the jar</button><button class="btn" type="button" id="jarclose" style="margin:0;color:inherit">Close</button></div><div id="jarl"></div></div>
-<div id="back" hidden><div><h2>Welcome back.</h2><p id="backmsg">Pick up where you left off?</p><button class="go" type="button" id="resume">Carry on</button><br><button class="btn" type="button" id="restart" style="color:var(--bone)">Start from the beginning</button><div class="wipebox" style="margin-top:26px"><p class="small">Names, notes, jar questions and your place are saved on this device only.</p><button class="wipeall" type="button">Clear everything</button></div></div></div>
+<div id="back" hidden><div><h2>Welcome back.</h2><p id="backmsg">Pick up where you left off?</p><button class="go" type="button" id="resume">Carry on</button><br><button class="btn" type="button" id="restart" style="color:var(--bone)">Start from the beginning</button><div class="wipebox" style="margin-top:26px"><p class="small">Names, jar questions and your place are saved on this device only.</p><button class="wipeall" type="button">Clear everything</button></div></div></div>
 
 <script src="js/app.js"></script>
 <script src="js/book2.js"></script>

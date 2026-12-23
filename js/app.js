@@ -12,6 +12,7 @@ const NAMES=[['Angry','hot face, fists, chest'],['Worried','tight chest, flutter
 const torso='M186 72 L156 76 Q142 80 146 104 C153 140 163 162 165 179 C157 198 152 215 154 238 L246 238 C248 215 243 198 235 179 C237 162 247 140 254 104 Q258 80 244 76 L214 72 Z';
 const limbs=[[150,87,133,226,20],[250,87,267,226,20],[178,232,175,372,32],[222,232,225,372,32]];
 const shape=(col,grow)=>limbs.map(([a,b,c,d,w])=>`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="${col}" stroke-width="${w+grow}" stroke-linecap="round"/>`).join('')+`<path d="${torso}" fill="${col}" stroke="${col}" stroke-width="${grow||.01}" stroke-linejoin="round"/><rect x="189" y="50" width="22" height="30" fill="${col}" stroke="${col}" stroke-width="${grow||.01}"/><circle cx="200" cy="32" r="28" fill="${col}" stroke="${col}" stroke-width="${grow||.01}"/>`;
+window.YBbody={shape,COLS};
 const defs='<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>'+COLS.map(c=>`<radialGradient id="g${c}"><stop offset="0" stop-color="#${c}" stop-opacity=".95"/><stop offset=".55" stop-color="#${c}" stop-opacity=".6"/><stop offset="1" stop-color="#${c}" stop-opacity="0"/></radialGradient>`).join('')+'</defs></svg>';
 const figs=BLOBS.map((bl,i)=>`<button class="fig" type="button" aria-expanded="false" data-n="${NAMES[i][0]}" data-d="${NAMES[i][1]}"><svg viewBox="0 0 292 236" aria-hidden="true"><g transform="translate(36,4) scale(0.55)">${shape('#111',7)}${shape('#fff',0)}<defs><mask id="m${i}">${shape('#fff',0)}</mask></defs><g mask="url(#m${i})">${bl.map(([x,y,rx,ry,c])=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="url(#g${c})"/>`).join('')}</g></g></svg><b></b><small></small></button>`).join('');
 document.getElementById('figslot').outerHTML=defs+'<div class="figs" id="figs">'+figs+'</div>';
@@ -166,7 +167,7 @@ function frame(now){
  plates.forEach(c=>{if(!live(c))return;const a=arch(c);if(a)tgt=a;else if(!tgt){const r=c.getBoundingClientRect();if(r.top<=h*.5&&r.bottom>=h*.5)tgt=plateTarget(c)||{x:D.x,y:D.y,s:0}}});
  T.hop=tgt?tgt.hop:undefined;if(tgt){T.x=tgt.x;T.y=tgt.y;T.s=tgt.s}else T.s=0;
  const k=window.YB&&window.YB.freeze?0:1-Math.pow(T.hop===undefined?.78:.14,dt/16);D.x+=(T.x-D.x)*k;D.y+=(T.y-D.y)*k;D.s+=(T.s-D.s)*k;
- dotEl.style.transform=`translate(${D.x}px,${D.y}px) scale(${D.s/16*(1+(T.hop||0)*.22)},${D.s/16*(1-(T.hop||0)*.22)})`;
+ dotEl.style.transform=`translate(${D.x}px,${D.y}px) scale(${D.s/96*(1+(T.hop||0)*.22)},${D.s/96*(1-(T.hop||0)*.22)})`;
  // HUD follows whatever is under it
  const at=y=>chunks.find(c=>live(c)&&(()=>{const r=c.getBoundingClientRect();return r.top<=y&&r.bottom>y})());
  const top=at(30),mid=at(h*.5);
@@ -196,7 +197,7 @@ function nextStop(c){
  if(y&&t&&/^Try this/.test(y.textContent))L.push([y,'Try this']);
  if(t)L.push([t,'Talk about it']);
  const end=scrollY+VH()>=document.documentElement.scrollHeight-4;
- for(const[el,label]of L){if(seenStop.has(el))continue;const r=el.getBoundingClientRect();if(r.top<VH()*.62||end)seenStop.add(el);else return{el,label}}
+ for(const[el,label]of L){if(seenStop.has(el))continue;const r=el.getBoundingClientRect();if(r.top<120||r.top<VH()*.62&&(el===y||r.bottom<VH()-40)||end)seenStop.add(el);else return{el,label}}
  return null}
 function fbUpdate(mid){
  $('#turn').style.visibility=mid&&mid.id==='intro'?'hidden':'';
