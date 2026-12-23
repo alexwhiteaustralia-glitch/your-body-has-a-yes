@@ -162,7 +162,9 @@ let last=performance.now();
 function frame(now){
  const dt=Math.min(64,now-last);last=now;const h=VH();
  let tgt=null;
- scenes.forEach(o=>{if(!live(o.sec)||!o.dur)return;const r=o.sec.getBoundingClientRect();if(r.top<h*.35&&r.bottom>h*.65&&o.t<o.dur)o.t+=dt/1000;});
+ scenes.forEach(o=>{if(!live(o.sec)||!o.dur)return;const r=o.sec.getBoundingClientRect();
+  if(r.bottom<=0||r.top>=h)o.t=0; // off screen: rewind, so it plays again when you come back
+  else if(r.top<h*.35&&r.bottom>h*.65&&o.t<o.dur)o.t+=dt/1000;});
  scenes.forEach(o=>{if(!live(o.sec))return;const t=sceneFrame(o);if(t&&!tgt){const r=o.sec.getBoundingClientRect();if(r.top<=h*.5&&r.bottom>=h*.5)tgt=t}});
  plates.forEach(c=>{if(!live(c))return;const a=arch(c);if(a)tgt=a;else if(!tgt){const r=c.getBoundingClientRect();if(r.top<=h*.5&&r.bottom>=h*.5)tgt=plateTarget(c)||{x:D.x,y:D.y,s:0}}});
  T.hop=tgt?tgt.hop:undefined;if(tgt){T.x=tgt.x;T.y=tgt.y;T.s=tgt.s}else T.s=0;

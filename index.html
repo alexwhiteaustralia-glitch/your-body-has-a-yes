@@ -175,13 +175,13 @@ button{font:inherit;color:inherit;cursor:pointer}
 .say button{display:grid;grid-template-columns:7.5em 1fr;gap:10px;text-align:left;background:rgba(255,255,255,.28);border:0;border-radius:14px;padding:14px 16px;min-height:52px}
 .say button{position:relative}
 .say button[aria-pressed=true]{background:var(--ink);color:var(--coral)}
-/* "said it" ticks: an empty ring waiting at the end of each line, then a big coral tick. Right-or-wrong marks (.mk) look different on purpose */
+/* "said it" ticks: an empty ring waiting at the end of each line, then a big green tick. Right-or-wrong marks (.mk) look different on purpose */
 .say button,.vows button{padding-right:84px!important}
 .say button::before,.vows button::before,.say button[aria-pressed=true]::after,.vows button[aria-pressed=true]::after{content:"";position:absolute;top:50%;right:18px;width:48px;height:48px;margin-top:-24px;border-radius:50%;box-sizing:border-box}
 .say button{min-height:64px;align-items:center}.vows button{min-height:60px}
 @media (max-width:959px){.say button{grid-template-columns:1fr;gap:2px}}
 .say button::before,.vows button::before{border:3px dashed currentColor;opacity:.55}
-.say button[aria-pressed=true]::after,.vows button[aria-pressed=true]::after{background:#FF5A36 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23141213' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5.500 12.800 L10 17.200 L18.500 7.500'/%3E%3C/svg%3E") center/80% no-repeat;animation:said .35s cubic-bezier(.3,1.7,.5,1)}
+.say button[aria-pressed=true]::after,.vows button[aria-pressed=true]::after{box-shadow:0 0 0 2px #F4EDE1;background:#00804F url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5.500 12.800 L10 17.200 L18.500 7.500'/%3E%3C/svg%3E") center/80% no-repeat;animation:said .35s cubic-bezier(.3,1.7,.5,1)}
 .say button[aria-pressed=true]::before,.vows button[aria-pressed=true]::before{opacity:0}
 @keyframes said{from{transform:scale(.2)}}
 .vows button{position:relative}
@@ -452,7 +452,7 @@ footer a{color:var(--sun)}
 .names button[aria-pressed=true]{background:#F4EDE1;color:#1F3BFF}
 .names button,.goods button{display:inline-flex;align-items:center;gap:9px}
 .names button::after,.goods button::after{content:"";flex:none;width:22px;height:22px;border-radius:50%;box-sizing:border-box;border:2px dashed currentColor;opacity:.6;margin-right:-5px}
-.names button[aria-pressed=true]::after,.goods button[aria-pressed=true]::after{border:0;opacity:1;background:#FF5A36 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23141213' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5.500 12.800 L10 17.200 L18.500 7.500'/%3E%3C/svg%3E") center/86% no-repeat;animation:said .35s cubic-bezier(.3,1.7,.5,1)}
+.names button[aria-pressed=true]::after,.goods button[aria-pressed=true]::after{border:0;opacity:1;box-shadow:0 0 0 2px #F4EDE1;background:#00804F url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5.500 12.800 L10 17.200 L18.500 7.500'/%3E%3C/svg%3E") center/86% no-repeat;animation:said .35s cubic-bezier(.3,1.7,.5,1)}
 #ncount{font-style:italic}
 .scanrow{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
 #scanmsg{font-size:20px;min-height:1.6em}
@@ -568,7 +568,7 @@ footer a{color:var(--sun)}
 .talk .first{font-style:italic;opacity:.8}
 .talk .done{margin-top:2px!important;padding:6px 14px!important;min-height:38px!important;font-size:15px}
 .talk .first{margin:4px 0 0;font-size:15px}
-.talk .done[aria-pressed=true]::after{content:"";display:inline-block;vertical-align:-5px;margin-left:8px;width:22px;height:22px;border-radius:50%;background:#FF5A36 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23141213' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5.500 12.800 L10 17.200 L18.500 7.500'/%3E%3C/svg%3E") center/86% no-repeat;animation:said .35s cubic-bezier(.3,1.7,.5,1)}
+.talk .done[aria-pressed=true]::after{content:"";display:inline-block;vertical-align:-5px;margin-left:8px;width:22px;height:22px;border-radius:50%;box-shadow:0 0 0 2px #F4EDE1;background:#00804F url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5.500 12.800 L10 17.200 L18.500 7.500'/%3E%3C/svg%3E") center/86% no-repeat;animation:said .35s cubic-bezier(.3,1.7,.5,1)}
 .sort{background:#141213;color:#F4EDE1;border-radius:22px;overflow:hidden;margin:12px 0}
 .dst{display:block;width:100%;height:auto;max-height:min(34vh,230px);background:var(--ds,rgba(255,255,255,.14))}
 .dst .tx{font-family:"Archivo Black",sans-serif;fill:#F4EDE1;text-anchor:middle}
@@ -1230,7 +1230,7 @@ body.frozen *{animation-play-state:paused!important;transition:none!important}
 
 <!-- ============ 21 MAKING A BABY ============ -->
 <section class="chunk locked scene inter" data-fx="race" data-hold="3.5" data-side data-b=".3" data-len="340" data-bg="#201E1F" data-fg="#F4EDE1" data-who="Kid reads" data-crumb="Between pages">
- <div class="stick top"><div class="stagex" aria-hidden="true" id="racer"><div id="egg" style="position:absolute;right:12vw;top:58%;width:22vmin;height:22vmin;margin-top:-11vmin;border-radius:50%;background:#C9B6FF;opacity:.9"></div><div class="fill" id="racefill" style="background:#C9B6FF"></div></div>
+ <div class="stick top"><div class="stagex" aria-hidden="true" id="racer"><div id="egg" style="position:absolute;right:12vw;top:58%;width:22vmin;height:22vmin;margin-top:-11vmin;border-radius:50%;background:#C9B6FF;opacity:.9"></div></div>
   <div class="wrap" style="position:relative"><p class="kar">the world's slowest race.</p><p class="kar">millions start. one gets in.</p></div>
  </div>
 </section>

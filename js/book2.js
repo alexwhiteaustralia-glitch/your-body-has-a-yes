@@ -347,7 +347,7 @@ targets.push(c=>{if(!c.querySelector('#fries'))return;if(!lastFry)return hide;co
 /* ---------- 21 the race: a loose crowd that wanders, stalls and thins out ---------- */
 {
 const racer=$('#racer'),cv=document.createElement('canvas'),g=cv.getContext('2d'),still=matchMedia('(prefers-reduced-motion:reduce)').matches,TAU=Math.PI*2;
-css(cv,{position:'absolute',inset:0,width:'100%',height:'100%'});racer.insertBefore(cv,$('#racefill'));
+css(cv,{position:'absolute',inset:0,width:'100%',height:'100%'});racer.append(cv);
 const rnd=(a,b)=>a+Math.random()*(b-a),turnTo=(a,b)=>((b-a+Math.PI*3)%TAU)-Math.PI;
 let S=[],W=0,H=0,last=0,one=null,wasP=1;
 function start(w,h){
@@ -392,13 +392,14 @@ FX.race=(o,p)=>{const w=vw(),h=VH(),egg=$('#egg'),box=racer.getBoundingClientRec
  g.clearRect(0,0,w,h);g.fillStyle=g.strokeStyle='#F4EDE1';g.lineCap='round';g.lineJoin='round';
  // ripples run out through the egg once someone is in
  if(g1>0&&!still)for(let i=0;i<3;i++){const q=cl(g1*1.7-i*.3);if(q>0&&q<1){g.globalAlpha=(1-q)*.8;g.lineWidth=5*(1-q)+1;g.strokeStyle='#F4EDE1';g.beginPath();g.arc(ex,ey,R*(.25+q*1.5),0,TAU);g.stroke()}}
+ // and it holds there, quietly pulsing, for as long as you want to look
+ if(p>=.99&&!still){const q=(T*.32)%1;g.globalAlpha=(1-q)*.45;g.lineWidth=3;g.strokeStyle='#C9B6FF';g.beginPath();g.arc(ex,ey,R*(1.12+q*.9),0,TAU);g.stroke()}
  g.strokeStyle='#F4EDE1';S.forEach(swimmer);g.globalAlpha=1;
  const b=still?0:1,wb=n=>50+b*3.2*Math.sin(T*1.1+n)+b*g1*(1-g1)*14*Math.sin(T*9+n*2);
  egg.style.borderRadius=`${wb(0)}% ${100-wb(0)}% ${wb(2)}% ${100-wb(2)}% / ${wb(4)}% ${wb(1)}% ${100-wb(1)}% ${100-wb(4)}%`;
  egg.style.boxShadow=`0 0 0 ${R*.09}px rgba(201,182,255,.22),0 0 ${g1*80}px ${g1*20}px #C9B6FF`;egg.style.transform=`scale(${1+g1*.16})`;
- $('#racefill').style.opacity=cl((p-.93)/.07);
  // the dot waits in the middle of the egg
- return{x:box.left+ex,y:box.top+ey,s:p>.985?0:15+(still?0:Math.sin(T*2)*1.2)+Math.sin(Math.PI*cl((p-.8)/.12))*14}};
+ return{x:box.left+ex,y:box.top+ey,s:15+(still?0:Math.sin(T*2)*1.2)+g1*7+Math.sin(Math.PI*cl((p-.8)/.12))*14}};
 }
 {
 // true scale: every month is drawn at the same zoom, PX pixels to a centimetre
