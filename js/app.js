@@ -311,7 +311,9 @@ $$('.talk').forEach((t,i)=>{const pg=t.closest('[data-page]')?.dataset.page||'x'
  ps0(t);let lv=0;const q=t.querySelector('.q'),done=t.querySelector('.done'),ps=t.querySelector('.pass'),mark=()=>{ps.textContent='Pass';const d=!!(talks[pg]&&talks[pg][lv]);done.setAttribute('aria-pressed',d);done.textContent=d?(lv===2?'Brave one done':'Talked about'):'We talked about this one'};
  t.querySelectorAll('.lv button').forEach((b,j)=>b.addEventListener('click',()=>{lv=j;t.querySelectorAll('.lv button').forEach(x=>x.setAttribute('aria-pressed',x===b));q.textContent=L[j][1];mark()}));
  done.addEventListener('click',()=>{talks[pg]=talks[pg]||{};talks[pg][lv]=1;try{localStorage.setItem(TK,JSON.stringify(talks))}catch(e){}mark();tally()});mark()});
-$$('[data-scn]').forEach(s=>s.querySelectorAll('.opts button').forEach(b=>b.addEventListener('click',()=>{s.querySelectorAll('.opts button').forEach(x=>x.setAttribute('aria-pressed',x===b));s.querySelector('.res').textContent=b.dataset.r})));
+$$('[data-scn]').forEach(s=>{const bs=[...s.querySelectorAll('.opts button')],res=s.querySelector('.res');bs.forEach(b=>b.addEventListener('click',()=>{const ok='ok' in b.dataset;
+ if(ok)bs.forEach(x=>x.setAttribute('aria-pressed',x===b));else b.classList.add('out');
+ YB.mark(b,ok);res.className='res '+(ok?'yes':'no');res.innerHTML=YB.sign(ok)+`<span><b>${ok?'Yes.':'Try again.'}</b> ${b.dataset.r}</span>`}))});
 function drawJar(){$('#jarl').innerHTML=jar.map((q,i)=>`<p><span>${esc(q)}</span><button type="button" data-i="${i}">Answered</button></p>`).join('');
  $$('#jarl button').forEach(b=>b.addEventListener('click',()=>{jar.splice(+b.dataset.i,1);saveJar()}));
  const l=$('#jarlist24');if(l)l.innerHTML=jar.length?jar.map(q=>`<p>${esc(q)}</p>`).join(''):'<p>Nothing in the jar. Add one with the jar button at the bottom of the screen.</p>';tally()}
@@ -324,4 +326,7 @@ drawJar();
 $('#helpbtn').addEventListener('click',()=>{const h=$('#sos');h.hidden=!h.hidden;$('#jar').hidden=true;if(!h.hidden){$('#sosh').focus({preventScroll:true});h.scrollTop=0}});
 $('#sosx').addEventListener('click',()=>{$('#sos').hidden=true;$('#helpbtn').focus()});
 window.YB={FX,targets,cl,eio,vw,VH,svgPt,D,$,$$,store,live,chunks,unlock,freeze:false};
+// a tick or a cross on the corner of an answer
+YB.sign=ok=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ok?'M6 12.500 L10.500 17 L18 8':'M7.500 7.500 L16.500 16.500 M16.500 7.500 L7.500 16.500'}"/></svg>`;
+YB.mark=(b,ok)=>{b.querySelector('.mk')?.remove();b.setAttribute('aria-label',`${b.textContent}, ${ok?'yes':'not this one'}`);b.insertAdjacentHTML('beforeend',`<span class="mk ${ok?'ok':'no'}" aria-hidden="true">${YB.sign(ok)}</span>`)};
 }

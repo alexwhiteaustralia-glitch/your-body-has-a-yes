@@ -111,7 +111,7 @@ FX.strike=(o,p)=>{const k0=cl((p-.34)/.46)*SWAPS.length;let tgt=null;
 const SHARE=[['Nipples',1],['Belly button',1],['Urethra',1],['Anus',1],['Pubic hair',1],['Uterus',0],['Testicles',0],['Bottom',1]];
 const sh=$('#share12');sh.className='goods';
 sh.innerHTML=SHARE.map(([n])=>`<button type="button" aria-pressed="false">${n}</button>`).join('')+'<p id="sharemsg" style="flex-basis:100%;margin:4px 0 0;font-style:italic" aria-live="polite"></p>';
-$$('#share12 button').forEach((b,i)=>b.addEventListener('click',()=>{b.setAttribute('aria-pressed','true');$('#sharemsg').textContent=SHARE[i][1]?`${SHARE[i][0]}: on both maps.`:`${SHARE[i][0]}: only on one map.`}));
+$$('#share12 button').forEach((b,i)=>b.addEventListener('click',()=>{b.setAttribute('aria-pressed','true');YB.mark(b,!!SHARE[i][1]);$('#sharemsg').textContent=SHARE[i][1]?`${SHARE[i][0]}: on both maps.`:`${SHARE[i][0]}: only on one map.`}));
 
 /* ---------- 13 periods ---------- */
 FX.drop=(o,p)=>{const h=VH(),w=vw(),fall=cl((p-.5)/.22),spread=eio(cl((p-.72)/.28));
@@ -121,23 +121,29 @@ FX.drop=(o,p)=>{const h=VH(),w=vw(),fall=cl((p-.5)/.22),spread=eio(cl((p-.72)/.2
 {
 // one position t runs 1 to 30, where 30 is day 1 again
 const N=29,PHA=[
- ['Period',1,5,'#FF5C8A','The lining leaves, with some blood, out through the vagina. Day 1 is the first day of bleeding.'],
- ['Build up',6,13,'#9EE6C9','The lining grows back, soft and thick. In one ovary, an egg gets ready.'],
- ['Egg day',14,16,'#FFE14D','An ovary lets go of one tiny egg. It heads into the tube.'],
- ['Wait',17,29,'#8FD3FF','The lining waits for a fertilised egg. None this time, so soon it will leave, and round we go again.']];
+ ['Period',1,5,'#FF5C8A','The lining leaves, with some blood, out through the vagina. Day 1 is the first day of bleeding.','feeling crampy or tired, and wanting rest and warmth. Some get a lift once it starts.'],
+ ['Build up',6,13,'#9EE6C9','The lining grows back, soft and thick. In one ovary, an egg gets ready.','more energy, and feeling a bit brighter.'],
+ ['Egg day',14,16,'#FFE14D','An ovary lets go of one tiny egg. The soft fingers on the end of the tube sweep it in.','feeling upbeat and chatty, or a small ache low down on one side.'],
+ ['Wait',17,29,'#8FD3FF','The lining waits for a fertilised egg. None this time, so soon it will leave, and round we go again.','feeling tired, touchy or teary, or sore breasts, in the week or two before the next period.']];
+// rest and warmth, energy sprouting, sunny, slowing down
+const ICON=['<path d="M-9 -27 H9 V-17 Q26 -14 26 2 V20 Q26 31 14 31 H-14 Q-26 31 -26 20 V2 Q-26 -14 -9 -17Z" fill="#FF5C8A"/><path d="M-12 -28 H12" stroke-width="9"/><path d="M0 20 C-20 6 -9 -8 0 2 C9 -8 20 6 0 20Z" fill="#F4EDE1" stroke-width="3"/>',
+ '<path d="M0 30 V-4" stroke="#9EE6C9" stroke-width="7"/><path d="M0 0 C-4 -20 -20 -26 -34 -22 C-32 -6 -18 4 0 0Z M0 -8 C4 -28 20 -34 34 -30 C32 -14 18 -4 0 -8Z" fill="#9EE6C9"/><path d="M-26 31 H26" stroke="#9EE6C9" stroke-width="7"/>',
+ '<g stroke="#FFE14D" stroke-width="7">'+[0,45,90,135,180,225,270,315].map(a=>`<path transform="rotate(${a})" d="M0 -24 V-32"/>`).join('')+'</g><circle r="17" fill="#FFE14D"/>',
+ '<path d="M8 -30 A30 30 0 1 0 28 14 A24 24 0 0 1 8 -30Z" fill="#8FD3FF"/>'];
 const clk=$('#clk'),womb=$('#womb'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const R=148,ang=t=>((t-1)/N*360-90)*Math.PI/180,pol=(t,r)=>[200+Math.cos(ang(t))*r,200+Math.sin(ang(t))*r];
 const arcP=(a,b,r)=>{const [x,y]=pol(a,r),[u,v]=pol(b,r);return`M${x} ${y} A${r} ${r} 0 ${(b-a)/N>.5?1:0} 1 ${u} ${v}`};
 const G=.18; // gap between arcs, in days
 clk.innerHTML=PHA.map(([n,a,b,c],i)=>`<path d="${arcP(a+G,b+1-G,R)}" fill="none" stroke="${c}" stroke-width="44" data-p="${i}" class="seg"/>`).join('')
  +Array.from({length:N},(_,i)=>{const [x,y]=pol(i+1.5,R);return`<text x="${x}" y="${y+5}" font-size="14" style="fill:#141213">${i+1}</text>`}).join('')
- +`<text id="cday" x="200" y="196" font-size="40"></text><text id="cname" x="200" y="230" font-size="24"></text>`
+ +`<text id="cday" x="200" y="172" font-size="40"></text><text id="cname" x="200" y="204" font-size="24"></text><g id="cicon" transform="translate(200 258)" fill="none" stroke="#141213" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"></g>`
  +`<circle class="grab" cx="200" cy="200" r="${R}" fill="none" stroke="#000" stroke-opacity="0" stroke-width="80" pointer-events="stroke"/>`
  +`<g class="hand grab" id="hand" tabindex="0" role="slider" aria-label="Day of the cycle" aria-valuemin="1" aria-valuemax="${N}"><circle class="foc" r="35" fill="none" stroke="transparent" stroke-width="4"/><circle r="27" fill="none" stroke="#F4EDE1" stroke-width="6"/></g>`;
 
 /* same drawing style as Inside on page 11 */
 const TUBE='M366 150 C394 118 440 100 466 124 C482 140 480 160 470 176',O='#141213';
-const side=(f)=>`<g${f?' transform="matrix(-1 0 0 1 640 0)"':''}><path d="M368 232 Q400 226 424 226" fill="none" stroke="#B9596A" stroke-width="6"/><path d="${TUBE}" fill="none" stroke="${O}" stroke-width="25" stroke-linecap="round"/>${[[444,196],[454,199],[464,202],[474,199],[484,196]].map(([x,y])=>`<path d="M470 172 L${x} ${y}" stroke="${O}" stroke-width="10" stroke-linecap="round"/>`).join('')}<path d="${TUBE}" fill="none" stroke="#E58F93" stroke-width="19" stroke-linecap="round"/>${[[444,196],[454,199],[464,202],[474,199],[484,196]].map(([x,y])=>`<path d="M470 172 L${x} ${y}" stroke="#E58F93" stroke-width="5" stroke-linecap="round"/>`).join('')}<ellipse cx="446" cy="234" rx="31" ry="22" fill="#F4E3C8" stroke="${O}" stroke-width="3"/>${[[430,228,4],[458,226,4.5],[436,244,3.5],[461,241,3]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#E8B84A" stroke="${O}" stroke-width="1.4"/>`).join('')}</g>`;
+// the fringe reaches over the ovary; its outer finger touches it, and a ligament ties the ovary to the uterus
+const side=(f)=>`<g${f?' transform="matrix(-1 0 0 1 640 0)"':''}><path d="M364 236 Q394 230 420 232" fill="none" stroke="#141213" stroke-width="13" stroke-linecap="round"/><path d="M364 236 Q394 230 420 232" fill="none" stroke="#C9727F" stroke-width="7.5" stroke-linecap="round"/><path d="${TUBE}" fill="none" stroke="${O}" stroke-width="25" stroke-linecap="round"/><ellipse cx="446" cy="234" rx="31" ry="22" fill="#F4E3C8" stroke="${O}" stroke-width="3"/>${[[430,228,4],[458,226,4.5],[436,244,3.5],[461,241,3]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#E8B84A" stroke="${O}" stroke-width="1.4"/>`).join('')}<path d="M466 164 C460 184 437 194 421 211 C416 219 426 225 431 218 L444 204 L436 220 C433 230 445 232 447 223 L454 206 L451 224 C451 234 463 234 463 224 L466 206 L468 224 C470 233 481 231 480 221 L478 206 L480 238 C482 248 493 246 493 235 C495 208 491 186 484 162" fill="#E58F93" stroke="#141213" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="${TUBE}" fill="none" stroke="#E58F93" stroke-width="19" stroke-linecap="round"/></g>`;
 const CAV='M320 146 C332 146 350 146 360 150 C370 154 371 164 367 178 C362 198 346 222 338 244 C331 264 327 288 326 310 L325 340 L315 340 L314 310 C313 288 309 264 302 244 C294 222 278 198 273 178 C269 164 270 154 280 150 C290 146 308 146 320 146Z';
 womb.innerHTML=`<defs><clipPath id="cavc"><path d="${CAV}"/></clipPath><clipPath id="linc"><rect x="240" y="100" width="160" height="196"/></clipPath></defs>${side(1)}${side(0)}
 <path d="M346 318 C355 323 349 335 350 350 L351 410 L354 468 C355 481 361 483 356 486 C350 490 332 490 320 490 C308 490 290 490 284 486 C278 483 285 481 286 468 L289 410 L290 350 C291 335 285 323 294 318Z" fill="#F7C6C2" stroke="${O}" stroke-width="3"/>
@@ -145,7 +151,7 @@ womb.innerHTML=`<defs><clipPath id="cavc"><path d="${CAV}"/></clipPath><clipPath
 <path d="${CAV}" fill="#5A1228" stroke="${O}" stroke-width="2"/>
 <g clip-path="url(#cavc)"><g clip-path="url(#linc)"><path id="lin" d="${CAV}" fill="none" stroke="#FF5C8A" stroke-linejoin="round"/></g></g>
 <g id="flow" fill="#C3123F" stroke="${O}" stroke-width="1.4">${[0,1,2,3,4].map(i=>`<path d="M0 -9 C5 -2 7 2 7 5 A7 7 0 0 1 -7 5 C-7 2 -5 -2 0 -9Z" data-i="${i}"/>`).join('')}</g>
-<path id="tubep" d="M464 200 C468 190 474 180 474 170 C478 150 480 136 466 124 C440 100 394 118 366 150" fill="none"/>
+<path id="tubep" d="M462 214 C466 196 472 184 474 170 C478 150 480 136 466 124 C440 100 394 118 366 150" fill="none"/>
 <circle id="foll" cx="446" cy="229" fill="#FFE14D" stroke="${O}" stroke-width="2"/><circle id="egg13" r="10" fill="#FFE14D" stroke="${O}" stroke-width="2.5"/>
 <g><path d="M236 292 L300 262" stroke="#F4EDE1" stroke-width="2"/><circle cx="296" cy="264" r="4" fill="#F4EDE1"/><text x="230" y="300" text-anchor="end">lining</text>
 <text x="392" y="322">uterus</text><path d="M390 310 L366 254" stroke="#F4EDE1" stroke-width="2"/><circle cx="366" cy="254" r="4" fill="#F4EDE1"/>
@@ -169,7 +175,7 @@ function draw(){
  if(d!==draw.d){draw.d=d;const i=PHA.findIndex(p=>d>=p[1]&&d<=p[2]),p=PHA[i];
   $('#cday').textContent='Day '+d;$('#cname').textContent=p[0];$('#cname').style.fill=p[3];
   const h=$('#hand');h.setAttribute('aria-valuenow',d);h.setAttribute('aria-valuetext',`Day ${d}, ${p[0]}`);
-  if(i!==draw.i){draw.i=i;$('#cphase').textContent=p[0];$('#cphase').style.color=p[3];$('#cmsg').textContent=p[4];$$('#phs [data-i]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===i))}}}
+  if(i!==draw.i){draw.i=i;$('#cphase').textContent=p[0];$('#cphase').style.color=p[3];$('#cmsg').textContent=p[4];$('#cfeel').textContent=p[5];$('#cicon').innerHTML=ICON[i];$$('#phs [data-i]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===i))}}}
 let was=0;
 function tick(n){const dt=Math.min(50,n-was||16);was=n;
  if(playing){t+=dt/1000*N/16;if(t>=play.end){t=wrap(play.end);stopPlay()}to=t}
@@ -338,15 +344,62 @@ let lastFry=null;
 $$('#fries .fry').forEach(b=>b.addEventListener('click',()=>{b.setAttribute('aria-pressed','true');lastFry=b;const all=$$('#fries .fry[aria-pressed=true]').length===5;$('#frymsg').innerHTML=`<strong>${b.textContent}:</strong> ${FR[b.textContent]}`+(all?'<br><strong>All five: that\'s a real yes. Served hot.</strong>':'')}));
 targets.push(c=>{if(!c.querySelector('#fries'))return;if(!lastFry)return hide;const r=lastFry.getBoundingClientRect();return onScreen(r)?{x:r.left+r.width/2,y:r.top-10,s:12}:hide});
 
-/* ---------- 21 the race ---------- */
-const racer=$('#racer');for(let i=0;i<22;i++){const e=document.createElement('i');css(e,{position:'absolute',width:'7px',height:'7px',borderRadius:'50%',background:'#F4EDE1',left:0,top:0,opacity:0});e.dataset.v=(.55+Math.random()*.4).toFixed(3);e.dataset.y=(Math.random()*2-1).toFixed(3);e.dataset.ph=(Math.random()*6).toFixed(2);racer.append(e)}
-const swimmers=$$('#racer i');
-FX.race=(o,p)=>{const w=vw(),h=VH(),eg=rectC($('#egg')),t=cl((p-.28)/.5);
- swimmers.forEach(e=>{const v=+e.dataset.v,x=w*.04+(eg.x-w*.04-eg.r.width*.6)*Math.min(1,t/v)*v,y=eg.y+(+e.dataset.y)*h*.22*(1-t*.5)+Math.sin(t*20+(+e.dataset.ph))*8;css(e,{transform:`translate(${x}px,${y}px)`,opacity:cl(t*8)*(1-cl((p-.8)/.08))})});
- const g=cl((p-.8)/.1);$('#egg').style.boxShadow=`0 0 ${g*80}px ${g*20}px #C9B6FF`;$('#egg').style.transform=`scale(${1+g*.25})`;
- $('#racefill').style.opacity=cl((p-.9)/.1);
- if(t<=0)return null;if(p>.8)return{x:eg.x,y:eg.y,s:g>.6?0:16};
- return{x:w*.04+(eg.x-w*.04)*eio(t),y:eg.y+Math.sin(t*18)*10,s:14}};
+/* ---------- 21 the race: a loose crowd that wanders, stalls and thins out ---------- */
+{
+const racer=$('#racer'),cv=document.createElement('canvas'),g=cv.getContext('2d'),still=matchMedia('(prefers-reduced-motion:reduce)').matches,TAU=Math.PI*2;
+css(cv,{position:'absolute',inset:0,width:'100%',height:'100%'});racer.insertBefore(cv,$('#racefill'));
+const rnd=(a,b)=>a+Math.random()*(b-a),turnTo=(a,b)=>((b-a+Math.PI*3)%TAU)-Math.PI;
+let S=[],W=0,H=0,last=0,one=null,wasP=1;
+function start(w,h){
+ const dpr=Math.min(2,devicePixelRatio||1);W=w;H=h;cv.width=w*dpr;cv.height=h*dpr;g.setTransform(dpr,0,0,dpr,0,0);one=null;
+ const n=w<900?48:76,z=Math.max(.95,Math.min(w,h*1.6)/980);
+ S=Array.from({length:n},(_,i)=>{const r=Math.random(),far=still?Math.random():0;
+  return{x:still?w*(.05+far*.62):-rnd(6,w*.24),y:h*(.6+rnd(-.1,.28)*(1-far*.5)),a:rnd(-.5,.5),v:w*rnd(.17,.27),k:z*rnd(.8,1.2),ph:rnd(0,TAU),beat:rnd(9,16),
+   // most swim, some go round in circles, some keep stopping, some head off
+   way:r<.6?'swim':r<.73?'ring':r<.88?'stall':'drift',spin:rnd(1.5,2.6)*(Math.random()<.5?-1:1),off:rnd(-.9,.9),w1:rnd(.5,1.3),w2:rnd(1.7,3),
+   // when this one gives up, as a share of the race; about a third are still there at the end
+   quit:i%3?rnd(.3,.95):2,al:0,turn:0,go:1}})}
+function step(dt,T,eg,R,race,after){
+ for(const f of S){
+  const dx=eg.x-f.x,dy=eg.y-f.y,d=Math.hypot(dx,dy)||1,near=d<R*2.2;
+  if(f===one){f.a+=turnTo(f.a,Math.atan2(dy,dx))*Math.min(1,dt*9);const v=Math.min(d*4,R*2.1);f.x+=dx/d*v*dt;f.y+=dy/d*v*dt;f.ph+=dt*13;f.turn*=.9;f.al=d<R*.16?Math.max(0,f.al-dt*6):1;continue}
+  let want=Math.atan2(dy,dx)+Math.sin(T*f.w1+f.ph)*.55+Math.sin(T*f.w2+f.ph*2)*.3,go=1;
+  if(f.way==='drift')want+=f.off*(1+race*1.6);
+  if(f.way==='stall')go=.25+.75*cl(Math.sin(T*1.6+f.ph)*1.6+.5);
+  if(f.x<W*.6&&f.y<H*.49)f.y+=(H*.49-f.y)*dt*5; // keep clear of the words
+  if(after)want+=Math.PI*.8*(f.off<0?-1:1);
+  let tr=f.way==='ring'&&!near?f.spin+Math.sin(T+f.ph)*.6:turnTo(f.a,want)*2.6;
+  if(f.way==='ring'&&Math.sin(T*.7+f.ph)>.35)tr=turnTo(f.a,want)*2;
+  for(const o of S)if(o!==f&&o.al>.2){const ox=f.x-o.x,oy=f.y-o.y,q=ox*ox+oy*oy,m=15*f.k;if(q<m*m&&q>0){const l=Math.sqrt(q),p=(m-l)/m;f.x+=ox/l*p*26*dt;f.y+=oy/l*p*26*dt;tr+=turnTo(f.a,Math.atan2(oy,ox))*p*1.6}}
+  const gone=race>f.quit||after;if(gone)go*=.35;
+  f.go+=(go-f.go)*Math.min(1,dt*4);f.turn+=(tr-f.turn)*Math.min(1,dt*6);f.a+=f.turn*dt;
+  const v=f.v*f.go*(.86+.14*Math.sin(f.ph*2))*(near?.45:1);f.x+=Math.cos(f.a)*v*dt;f.y+=Math.sin(f.a)*v*dt;f.ph+=dt*f.beat*(.35+.65*f.go);
+  // the egg is solid: they nose along the outside
+  const ex=f.x-eg.x,ey=f.y-eg.y,e=Math.hypot(ex,ey)||1,rim=R+7*f.k;if(e<rim){f.x=eg.x+ex/e*rim;f.y=eg.y+ey/e*rim}
+  f.al+=((gone?0:.95)-f.al)*Math.min(1,dt*(gone?1.5:4))}}
+function swimmer(f){if(f.al<.02)return;
+ const k=f.k,n=9,len=25*k;g.save();g.translate(f.x,f.y);g.rotate(f.a);g.globalAlpha=f.al;
+ g.beginPath();g.moveTo(-3*k,0);for(let i=1;i<=n;i++){const u=i/n,amp=(.6+4.4*u)*k*(.4+.6*f.go);g.lineTo(-3*k-len*u,Math.sin(f.ph-u*5.2)*amp-Math.sin(f.ph)*.6*k-f.turn*u*u*5*k)}
+ g.lineWidth=1.7*k;g.stroke();
+ g.rotate(Math.sin(f.ph)*.09);g.beginPath();g.ellipse(0,0,4.9*k,3.3*k,0,0,TAU);g.fill();g.restore()}
+FX.race=(o,p)=>{const w=vw(),h=VH(),egg=$('#egg'),box=racer.getBoundingClientRect(),R=egg.offsetWidth/2,ex=egg.offsetLeft+R,ey=egg.offsetTop+R,eg={x:ex,y:ey},now=performance.now();
+ if(W!==w||H!==h||p<wasP-.05||!S.length)start(w,h);wasP=p;
+ const race=cl((p-.2)/.54),after=p>.8,g1=cl((p-.82)/.14),T=now/1000;let dt=Math.min(.04,(now-last)/1000);last=now;
+ // whoever happens to be at the egg when it opens, not the fastest or the strongest
+ if(p>.7&&!one){const at=S.filter(f=>f.al>.3&&f.quit>1).sort((a,b)=>Math.abs(Math.hypot(a.x-ex,a.y-ey)-R)-Math.abs(Math.hypot(b.x-ex,b.y-ey)-R));one=at[Math.min(2,at.length-1)]||S[0]}
+ if(still){S.forEach(f=>f.al=p>.12?(race>f.quit?.15:.95):0);if(one)Object.assign(one,{x:ex-R*.45,y:ey,a:0,al:1})}
+ else if(p>.16)step(dt,T,eg,R,race,after);
+ g.clearRect(0,0,w,h);g.fillStyle=g.strokeStyle='#F4EDE1';g.lineCap='round';g.lineJoin='round';
+ // ripples run out through the egg once someone is in
+ if(g1>0&&!still)for(let i=0;i<3;i++){const q=cl(g1*1.7-i*.3);if(q>0&&q<1){g.globalAlpha=(1-q)*.8;g.lineWidth=5*(1-q)+1;g.strokeStyle='#F4EDE1';g.beginPath();g.arc(ex,ey,R*(.25+q*1.5),0,TAU);g.stroke()}}
+ g.strokeStyle='#F4EDE1';S.forEach(swimmer);g.globalAlpha=1;
+ const b=still?0:1,wb=n=>50+b*3.2*Math.sin(T*1.1+n)+b*g1*(1-g1)*14*Math.sin(T*9+n*2);
+ egg.style.borderRadius=`${wb(0)}% ${100-wb(0)}% ${wb(2)}% ${100-wb(2)}% / ${wb(4)}% ${wb(1)}% ${100-wb(1)}% ${100-wb(4)}%`;
+ egg.style.boxShadow=`0 0 0 ${R*.09}px rgba(201,182,255,.22),0 0 ${g1*80}px ${g1*20}px #C9B6FF`;egg.style.transform=`scale(${1+g1*.16})`;
+ $('#racefill').style.opacity=cl((p-.93)/.07);
+ // the dot waits in the middle of the egg
+ return{x:box.left+ex,y:box.top+ey,s:p>.985?0:15+(still?0:Math.sin(T*2)*1.2)+Math.sin(Math.PI*cl((p-.8)/.12))*14}};
+}
 {
 // true scale: every month is drawn at the same zoom, PX pixels to a centimetre
 const PX=38,O='#141213',g=(s,w=4)=>`<g fill="none" stroke="${O}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round">${s}</g>`;
