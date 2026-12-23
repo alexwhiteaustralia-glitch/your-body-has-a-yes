@@ -99,7 +99,7 @@ const D={x:vw()/2,y:VH()/2,s:16},T={x:vw()/2,y:VH()/2,s:16};
 const live=c=>!c.classList.contains('locked');
 
 // reading pace: each word gets time for its length, with a beat at commas and full stops
-function pace(o){let t=.2;o.on=o.words.map(w=>{const x=w.textContent,at=t;t+=.13+Math.min(10,x.length)*.016+(/[.?!]$/.test(x)?.26:/[,:;]$/.test(x)?.1:0);return at});o.end=t;o.dur=t+(o.win?3.6:1.4+(1-o.b)*3)}
+function pace(o){let t=.2;o.on=o.words.map(w=>{const x=w.textContent,at=t;t+=.13+Math.min(10,x.length)*.016+(/[.?!]$/.test(x)?.26:/[,:;]$/.test(x)?.1:0);return at});o.end=t;o.dur=t+(o.win?3.6:1.4+(1-o.b)*3)+(+o.sec.dataset.hold||0)}
 function beat(o){const N=o.words.length,t=o.t;if(!N)return[cl(t/o.dur),0];
  if(t<.2)return[.04*t/.2,t/.2-1];
  if(t>=o.end)return[o.b+(1-o.b)*cl((t-o.end)/(o.dur-o.end)),N];

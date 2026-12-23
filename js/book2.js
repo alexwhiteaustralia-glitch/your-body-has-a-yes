@@ -95,6 +95,13 @@ $('#cyc').addEventListener('input',cyc);cyc();
 targets.push(c=>{if(!c.querySelector('#cring'))return;const d=+$('#cyc').value,s=ring.children[d-1].getBoundingClientRect();return onScreen(s)?{x:s.left+s.width/2,y:s.top-12,s:12}:hide});
 $('#halfpause').addEventListener('click',()=>{$('#stop').click();$('#halfpause').textContent='Saved. Page 14 next time.'});
 
+/* ---------- between 11 and 12: one bump, two builds ---------- */
+FX.same=(o,p)=>{const q=n=>cl(n),grow=back2(q(p/.12)),[L,Rr]=$$('#same12 .slot'),gap=Rr.offsetLeft-L.offsetLeft,go=eio(q((p-.47)/.2)),mix=q((p-.62)/.16),end=q((p-.8)/.14);
+ [[L,1],[Rr,-1]].forEach(([f,s])=>{f.querySelector('.mor').style.transform=`translateX(${s*gap/2*(1-go)}px) scale(${.35+.65*grow})`;f.querySelector('.mor').style.opacity=q(p*14);
+  f.querySelector('.m0').style.opacity=1-mix;f.querySelector('.m1').style.opacity=mix;f.querySelector('.m1').style.transform=`scale(${.8+.2*mix})`;f.querySelector('figcaption').style.opacity=q((p-.74)/.12)});
+ $('.sameend').style.opacity=end;return p>.7?hide:null};
+const back2=t=>1+3.2*(t-1)**3+2.2*(t-1)**2;
+
 /* ---------- 14 weather ---------- */
 FX.weather=(o,p)=>{const storm=cl(1-(p-.3)/.25),sun=eio(cl((p-.45)/.3));
  $('#sky').style.background=`linear-gradient(#2A2F3A,${storm>0?'#3B4250':'#5B4BA8'})`;$('#sky').style.opacity=cl(p*6)*(1-cl((p-.85)/.15));
