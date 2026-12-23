@@ -9,7 +9,7 @@ const css=(e,o)=>Object.assign(e.style,o);
 /* ---------- 9 life loop ---------- */
 const STAGES=['baby','kid','puberty','adult','maybe babies','elder'];
 const loopL=$('#loopl'),loopC=$('#loopc'),loopSvg=$('#loopsvg');
-loopL.innerHTML=STAGES.map((s,i)=>{const a=(i*60-90)*Math.PI/180,x=Math.cos(a)*188,y=Math.sin(a)*188;return`<text x="${x}" y="${y+6}" text-anchor="${Math.abs(x)<10?'middle':x>0?'start':'end'}" font-family="Archivo Black" font-size="19" fill="#F4EDE1" opacity="0">${s}</text>`}).join('')+`<text x="0" y="8" text-anchor="middle" font-family="Newsreader" font-style="italic" font-size="22" fill="#FFE14D" opacity="0" id="youhere">you are here</text>`;
+loopL.innerHTML=STAGES.map((s,i)=>{const a=(i*60-90)*Math.PI/180,x=Math.cos(a)*188,y=Math.sin(a)*188;return`<text x="${x}" y="${y+6}" text-anchor="${Math.abs(x)<10?'middle':x>0?'start':'end'}" font-family="Archivo Black" font-size="26" fill="#F4EDE1" opacity="0">${s}</text>`}).join('')+`<text x="0" y="8" text-anchor="middle" font-family="Newsreader" font-style="italic" font-size="22" fill="#FFE14D" opacity="0" id="youhere">you are here</text>`;
 const loopTxt=[...loopL.querySelectorAll('text')];
 FX.loop=(o,p)=>{
  const d=cl((p-.06)/.42);loopC.style.strokeDashoffset=942*(1-d);
@@ -22,9 +22,9 @@ FX.loop=(o,p)=>{
  return d>0?{...pt,s:p>.7?22:16}:null};
 const CRIT={You:[STAGES,"You're here: puberty. And you're the only one on this list who gets CHOICE about what comes next."],Sunflower:[['seed','sprout','bud','flower','new seeds','wilts'],"A sunflower runs its whole loop in about one summer."],Salmon:[['egg','fry','smolt','ocean adult','swims home','spawns'],"Salmon swim all the way back to the river they hatched in."],Puppy:[['newborn','puppy','teen dog','adult','maybe puppies','old dog'],"Dogs hit their puberty at around six months to a year old."]};
 const l9=$('#loop9l'),l9s=$('#loop9');
-function drawLoop(k){const [st,msg]=CRIT[k];l9.innerHTML=st.map((s,i)=>{const a=(i*60-90)*Math.PI/180,x=Math.cos(a)*140,y=Math.sin(a)*140;return`<circle cx="${x}" cy="${y}" r="${i===2?14:9}" fill="${i===2?'#FFE14D':'#F4EDE1'}"/><text x="${Math.cos(a)*176}" y="${Math.sin(a)*176+6}" text-anchor="${Math.abs(x)<10?'middle':x>0?'start':'end'}" font-family="Archivo Black" font-size="17" fill="#F4EDE1">${s}</text>`}).join('');$('#critmsg').textContent=msg}
+function drawLoop(k){const [st,msg]=CRIT[k];l9.innerHTML=st.map((s,i)=>{const a=(i*60-90)*Math.PI/180,x=Math.cos(a)*120,y=Math.sin(a)*120;return`<circle cx="${x}" cy="${y}" r="${i===2?14:9}" fill="${i===2?'#FFE14D':'#F4EDE1'}"/><text x="${Math.cos(a)*152}" y="${Math.sin(a)*(Math.abs(x)<10?160:144)+9}" text-anchor="${Math.abs(x)<10?'middle':x>0?'start':'end'}" font-family="Archivo Black" font-size="25" fill="#F4EDE1">${s}</text>`}).join('');$('#critmsg').textContent=msg}
 $$('#crit button').forEach(b=>b.addEventListener('click',()=>{$$('#crit button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawLoop(b.textContent)}));drawLoop('You');
-targets.push(c=>{if(!c.querySelector('#loop9'))return;const a=(120-90)*Math.PI/180,pt=svgPt(l9s,Math.cos(a)*140+300,Math.sin(a)*140+235);return{...pt,s:12}});
+targets.push(c=>{if(!c.querySelector('#loop9'))return;const a=(120-90)*Math.PI/180,pt=svgPt(l9s,Math.cos(a)*120+340,Math.sin(a)*120+196);return{...pt,s:12}});
 
 /* ---------- 10 lights on ---------- */
 const SW10=['hair','sweat','moods','voice','crushes'];
@@ -46,7 +46,7 @@ const hbCalc=()=>{const a=+$('#hb1').value,b=+$('#hb2').value;if(!a)return;$('#h
 ['#hb1','#hb2'].forEach(s=>$(s).addEventListener('input',hbCalc));
 
 /* ---------- 11 strike: slang to real words ---------- */
-const SWAPS=[['front bottom','vulva'],['down there','vagina'],['willy','penis'],['privates','the real names']];
+const SWAPS=[['front bottom','vulva'],['willy','penis'],['balls','testicles'],['down there','the real names']];
 $('#swaps').innerHTML=SWAPS.map(([a,b])=>`<div class="swp"><s>${a}</s><b>${b}</b></div>`).join('');
 const swps=$$('#swaps .swp');
 FX.strike=(o,p)=>{const k0=cl((p-.34)/.46)*SWAPS.length;let tgt=null;

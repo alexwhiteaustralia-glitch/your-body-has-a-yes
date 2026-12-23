@@ -40,6 +40,11 @@ chunks.forEach((c,i)=>c.querySelectorAll('.next').forEach(b=>b.addEventListener(
 
 // pause and resume
 $('#stop').addEventListener('click',()=>{store.set({reached,at:cur});$('#who').textContent='Saved. Come back any time.'});
+// clear everything saved on this device: two taps, no pop-up
+$$('.wipeall').forEach(b=>{let t;b.addEventListener('click',()=>{
+ if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Tap again to clear it all';t=setTimeout(()=>{delete b.dataset.sure;b.textContent='Clear everything'},5000);return}
+ clearTimeout(t);[localStorage,sessionStorage].forEach(s=>{try{Object.keys(s).filter(k=>k.startsWith('ybhay')).forEach(k=>s.removeItem(k))}catch(e){}});
+ try{history.scrollRestoration='manual'}catch(e){}location.reload()})});
 const saved=store.get();
 if(saved&&saved.reached>0){$('#back').hidden=false;$('#resume').focus()}
 $('#resume').addEventListener('click',()=>{$('#back').hidden=true;unlock(saved.reached,false);const t=chunks[Math.min(saved.at??saved.reached,saved.reached)];requestAnimationFrame(()=>t.scrollIntoView())});
@@ -183,19 +188,30 @@ function watchStep(dt){
  const th=chunks[cur];if(th&&th.classList.contains('thinking')){const tr=th.querySelector('.think').getBoundingClientRect();if(tr.top<VH()*.45){setWatch(false,true);fb.classList.remove('pulse');void fb.offsetWidth;fb.classList.add('pulse');return}}
  scrollBy(0,VH()*(inPlate?.36:.3)*dt/1000)}
 const fb=$('#fnext');let fbKey='',fbGo=null;
+// Next takes you to Try this and Talk about it before it takes you off the page
+const seenStop=new WeakSet();
+function nextStop(c){
+ const t=c.querySelector('.talk'),y=c.querySelector('.pause h3'),x=c.querySelector('[data-stop]'),L=[];
+ if(x)L.push([x,x.dataset.stop]);
+ if(y&&t&&/^Try this/.test(y.textContent))L.push([y,'Try this']);
+ if(t)L.push([t,'Talk about it']);
+ const end=scrollY+VH()>=document.documentElement.scrollHeight-4;
+ for(const[el,label]of L){if(seenStop.has(el))continue;const r=el.getBoundingClientRect();if(r.top<VH()*.62||end)seenStop.add(el);else return{el,label}}
+ return null}
 function fbUpdate(mid){
  $('#turn').style.visibility=mid&&mid.id==='intro'?'hidden':'';
  if(!mid||mid.id==='intro'){if(!fb.hidden){fb.hidden=true;fbKey=''}return}
  const i=chunks.indexOf(mid),g=mid.querySelector('.next:not(.skip)'),nx=chunks[i+1],gate=g&&nx&&!live(nx);
  const think=mid.classList.contains('thinking');
- const mode=think?'gate':gate?'gate':nx?'go':'top',dis=!think&&gate&&g.disabled;
- const label=think?'We\'ve both guessed. Show me':dis?'Say all three lines first':gate?g.textContent:mode==='go'?'Next page':'Back to the start';
+ const stop=think?null:nextStop(mid);
+ const mode=think||stop?'gate':gate?'gate':nx?'go':'top',dis=!think&&!stop&&gate&&g.disabled;
+ const label=think?'We\'ve both guessed. Show me':stop?stop.label:dis?'Say all three lines first':gate?g.textContent:mode==='go'?'Next page':'Back to the start';
  const key=label+mode+mid.dataset.bg;if(key===fbKey)return;
  const changed=fbKey&&fb.textContent!==label;fbKey=key;
  fb.hidden=false;fb.textContent=label;fb.disabled=dis;fb.dataset.mode=mode;
  fb.style.setProperty('--fb',mid.dataset.fg);fb.style.setProperty('--ff',mid.dataset.bg);
  if(changed){fb.classList.remove('swap');void fb.offsetWidth;fb.classList.add('swap')}
- fbGo=think?()=>{mid.classList.remove('thinking');fbKey=''}:mode==='gate'?()=>g.click():mode==='go'?()=>{const t=chunks.slice(i+1).find(c=>live(c)&&c.classList.contains('plate'))||nx;t.scrollIntoView({behavior:reduce?'auto':'smooth'})}:()=>scrollTo({top:0,behavior:reduce?'auto':'smooth'})}
+ fbGo=think?()=>{mid.classList.remove('thinking');fbKey=''}:stop?()=>scrollBy({top:stop.el.getBoundingClientRect().top-92,behavior:reduce?'auto':'smooth'}):mode==='gate'?()=>g.click():mode==='go'?()=>{const t=chunks.slice(i+1).find(c=>live(c)&&c.classList.contains('plate'))||nx;t.scrollIntoView({behavior:reduce?'auto':'smooth'})}:()=>scrollTo({top:0,behavior:reduce?'auto':'smooth'})}
 fb.addEventListener('click',()=>{fb.classList.remove('pulse');fbGo&&fbGo()});
 wb.addEventListener('click',()=>setWatch(!watching));
 $('#crumb').addEventListener('click',()=>setWatch(true));
@@ -306,8 +322,8 @@ $('#jarbtn').addEventListener('click',()=>{const j=$('#jar');j.hidden=!j.hidden;
 $('#jarclose').addEventListener('click',()=>{$('#jar').hidden=true;$('#jarbtn').focus()});
 $('#jaradd').addEventListener('click',()=>{const v=$('#jarin').value.trim();if(!v)return;jar.push(v);$('#jarin').value='';saveJar()});
 drawJar();
-['6','10','17','20'].forEach(n=>{const p=$(`.chunk[data-page="${n}"] .pause`);const d=document.createElement('div');d.className='restp';d.innerHTML='<p>Good place to stop for today.</p><button class="btn" type="button">Save our place</button>';d.querySelector('button').addEventListener('click',e=>{$('#stop').click();e.target.textContent='Saved. See you next time.'});p.append(d)});
-$('#helpbtn').addEventListener('click',()=>{const h=$('#sos');h.hidden=!h.hidden;$('#jar').hidden=true;if(!h.hidden)$('#sosx').focus()});
+['6','10','17','20b'].forEach(n=>{const p=$(`.chunk[data-page="${n}"] .pause`);const d=document.createElement('div');d.className='restp';d.innerHTML='<p>Good place to stop for today.</p><button class="btn" type="button">Save our place</button>';d.querySelector('button').addEventListener('click',e=>{$('#stop').click();e.target.textContent='Saved. See you next time.'});p.append(d)});
+$('#helpbtn').addEventListener('click',()=>{const h=$('#sos');h.hidden=!h.hidden;$('#jar').hidden=true;if(!h.hidden){$('#sosh').focus({preventScroll:true});h.scrollTop=0}});
 $('#sosx').addEventListener('click',()=>{$('#sos').hidden=true;$('#helpbtn').focus()});
 window.YB={FX,targets,cl,eio,vw,VH,svgPt,D,$,$$,store,live,chunks,unlock,freeze:false};
 }

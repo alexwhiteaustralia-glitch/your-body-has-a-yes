@@ -7,6 +7,13 @@
 <meta name="description" content="A feelings-first, plain language walkthrough about bodies, puberty, pleasure, sex, porn and sensing your no. For ages 10 to 13+ and a grown-up, side by side.">
 <meta property="og:title" content="Your body has a yes">
 <meta property="og:description" content="A feelings-first, plain language walkthrough about bodies, puberty, pleasure, sex, porn and sensing your no. For ages 10 to 13+ and a grown-up, side by side.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://your-body-has-a-yes.vercel.app/">
+<meta property="og:image" content="https://your-body-has-a-yes.vercel.app/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Your body has a yes, in big yellow, pink, white and green letters.">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
 <style>
@@ -36,7 +43,6 @@ button{font:inherit;color:inherit;cursor:pointer}
  .plate .wrap>.fx{grid-column:2;grid-row:1/span 40;padding-top:8px}
  .inter .wrap,#intro .wrap{width:min(1080px,100% - 80px)}
 }
-@media (min-width:900px) and (min-height:640px){.plate .wrap>.fx{position:sticky;top:96px}}
 /* short screens, like a phone held sideways: size by height */
 #intro h1{font-size:clamp(44px,min(19vw,17vh),168px)!important}
 .inter .kar{font-size:clamp(24px,min(5.6vw,8.6vh),64px)!important}
@@ -143,14 +149,15 @@ button{font:inherit;color:inherit;cursor:pointer}
    <li><b>5</b><span>Pass on any question, no reason needed. Stop any time. This screen remembers where you got to.</span></li>
   </ol>
   <p><strong>Grown-ups:</strong> you don't need to be an expert. Stay calm, tell the truth, and say "let's find out" when you don't know.</p>
+  <div class="serious0"><strong>If your kid tells you something serious,</strong> at any page, stay calm and don't quiz them. Say: "Thank you for telling me. I believe you. It's not your fault. I'm here." Then tap Help, at the bottom of every page.</div>
   <div class="fx"><div class="five">
    <h3>First, pick your people. Up to five.</h3>
    <p>Kid, name the grown-ups you could go to with personal stuff. One or two is great. Five is the most. Each one is:</p>
    <ul><li>over 18</li><li>easy to see or call</li><li>someone you feel okay telling private things</li></ul>
    <p>If you can, include someone who doesn't live with you. If asking your parents feels like too much, you still have options.</p>
    <div class="fivein"><label><span>1</span><input id="t1" type="text" autocomplete="off" aria-label="Trusted grown-up 1"></label><label><span>2</span><input id="t2" type="text" autocomplete="off" aria-label="Trusted grown-up 2"></label><label><span>3</span><input id="t3" type="text" autocomplete="off" aria-label="Trusted grown-up 3"></label><label><span>4</span><input id="t4" type="text" autocomplete="off" aria-label="Trusted grown-up 4"></label><label><span>5</span><input id="t5" type="text" autocomplete="off" aria-label="Trusted grown-up 5"></label></div>
-   <p class="small">Leave the rest blank. You can add more any time. Names stay on this screen.</p>
-   <p class="gsay"><strong>Grown-up, say this out loud:</strong> "It's okay if I'm not the first one you tell."</p>
+   <p class="small">Leave the rest blank. You can add more any time. Names are saved on this device only. Clear them any time in Contents.</p>
+   <p class="gsay" data-stop="One more thing"><strong>Grown-up, say this out loud:</strong> "It's okay if I'm not the first one you tell."</p>
   </div></div>
   <div class="pause"><button class="next" type="button">Ready for page 1</button></div>
  </div>
@@ -491,7 +498,7 @@ footer a{color:var(--sun)}
   <div class="pause">
    <h3>Try this</h3>
    <p>Stand up. Feel out your bubble in the air with both arms. Grown-up walks slowly towards you. Say "stop" the moment it's close enough. Swap. Then make your bubble as big as the room, then tiny, then dance in it.</p>
-   <div class="talk" data-easy="What kind of spaces do you most like playing in?" data-deeper="What's one time your bubble felt thin? What made it strong again?" data-brave="Has anyone, even someone nice, ever squashed your bubble?" data-first="Grown-up first."></div>
+   <div class="talk" data-easy="What kind of spaces do you most like playing in?" data-deeper="What's one time your bubble felt thin? What made it strong again?" data-brave="What could you say or do if someone, even someone nice, squashed your bubble?" data-first="Grown-up first."></div>
    <button class="next" type="button">Ready for page 9</button> <button class="next skip" type="button">Skip for now</button>
   </div>
  </div>
@@ -550,7 +557,7 @@ footer a{color:var(--sun)}
  </div>
 </section>
 <style>
-#loop9{width:min(380px,100%);display:block;margin:0 auto}
+#loop9{width:min(540px,100%);display:block;margin:0 auto}
 .crit{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0}
 .crit button{border:2px solid #F4EDE1;background:transparent;border-radius:999px;padding:8px 16px;min-height:44px;font-weight:600}
 .crit button[aria-pressed=true]{background:#F4EDE1;color:#3D1C5C}
@@ -563,7 +570,7 @@ footer a{color:var(--sun)}
   <div class="think"><p class="tl">Think first. Both guess out loud.</p><p class="tq">What do you reckon puberty is actually for?</p><p class="ta">Short answer: it's your body switching on adult mode, so one day you could make new life if you choose to. Read on.</p></div>
   <p>You're an animal: a walking, talking body with a big brain on top, built to grow, explore, connect and maybe make new life. Every living thing runs the same loop.</p>
   <div class="fx">
-   <svg id="loop9" viewBox="-300 -235 600 470" role="img" aria-label="The life loop"><circle r="140" fill="none" stroke="#F4EDE1" stroke-width="3" stroke-dasharray="6 8"/><g id="loop9l"></g></svg>
+   <svg id="loop9" viewBox="-340 -196 680 392" role="img" aria-label="The life loop"><circle r="120" fill="none" stroke="#F4EDE1" stroke-width="3" stroke-dasharray="6 8"/><g id="loop9l"></g></svg>
    <div class="crit" id="crit" role="group" aria-label="Pick a living thing"><button type="button" aria-pressed="true">You</button><button type="button" aria-pressed="false">Sunflower</button><button type="button" aria-pressed="false">Salmon</button><button type="button" aria-pressed="false">Puppy</button></div>
    <p id="critmsg" aria-live="polite" style="text-align:center"></p>
   </div>
@@ -605,7 +612,7 @@ footer a{color:var(--sun)}
  <div class="wrap">
   <p class="pg">Page 10, bodies change</p>
   <h2>Lights on.</h2>
-  <div class="think"><p class="tl">Think first. Both guess out loud.</p><p class="tq">What age is "normal" for puberty to start?</p><p class="ta">Usually somewhere between 8 and 14, so friends the same age can be years apart. If it starts before 8, or there's no sign of it by 14, see a GP, just to check.</p></div>
+  <div class="think"><p class="tl">Think first. Both guess out loud.</p><p class="tq">What age is "normal" for puberty to start?</p><p class="ta">Usually somewhere between 8 and 14, so friends the same age can be years apart. See a GP, just to check, if it starts before 8 for girls or 9 for boys, or there's no sign of it by 13 for girls or 14 for boys.</p></div>
   <p>Puberty is your body lighting up: hormones flicking switches and turning on new systems, on your own timeline.</p>
   <div class="fx">
    <p style="margin:0 0 8px">Flick a switch to see what it turns on.</p>
@@ -647,6 +654,7 @@ footer a{color:var(--sun)}
 .tabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}
 .tabs button{border:2px solid #141213;background:transparent;border-radius:999px;padding:8px 14px;min-height:44px;font-weight:600}
 .tabs button[aria-pressed=true]{background:#141213;color:#FFF7F1}
+@media (max-height:520px){.bmap .term,.wipe .term{font-size:21px}.bmap .msub,.wipe .msub{font-size:18px}}
 .mapwrap.hide .term,.mapwrap.hide .msub{opacity:0;transition:opacity .3s}
 .mapwrap .term.flash{animation:flash 1.2s ease 2}
 @keyframes flash{50%{fill:#E8175D}}
@@ -1079,13 +1087,32 @@ body.frozen *{animation-play-state:paused!important;transition:none!important}
 #frymsg{background:#141213;color:#F4EDE1;border-radius:18px;padding:14px 16px;margin-top:10px;min-height:4.2em}
 .good{background:#141213;color:#F4EDE1;border-radius:18px;padding:16px 18px;margin:14px 0}
 </style>
-<section class="chunk locked plate thinking" data-page="20" data-bg="#FFE14D" data-fg="#141213" data-who="Grown-up reads" data-crumb="Page 20, sex, plainly" style="--pb:#FFE14D;--pf:#141213">
+<section class="chunk locked plate" data-page="20" data-bg="#FFE14D" data-fg="#141213" data-who="Grown-up reads" data-crumb="Page 20, sex, plainly" style="--pb:#FFE14D;--pf:#141213">
  <div class="wrap">
   <p class="pg">Page 20, the big one</p>
   <h2>Sex, plainly.</h2>
-  <div class="think"><p class="tl">Think first. Both guess out loud.</p><p class="tq">What makes a yes a real yes?</p><p class="ta">It's freely given, reversible, informed, enthusiastic and specific. A real yes is FRIES.</p></div>
   <p>Sex is when people share their bodies for pleasure, fun and closeness. It's also how many babies are made: sperm meets egg. It isn't only a penis and a vagina meeting. It's lots of kissing and touching, between people of any gender who trust each other and both want to be close.</p>
   <p><strong>It's for much later</strong>, when you're ready and your whole body says yes.</p>
+  <p><strong>The law backs you up.</strong> In Australia you have to be 16 before you can legally agree to sex (17 in South Australia and Tasmania). A grown-up doing anything sexual with a kid is always wrong, always against the law, and never the kid's fault.</p>
+  <div class="fx">
+  <p class="good"><strong>One day, in the future: what good sex feels like.</strong> Definitely not what porn shows. Good sex is slow enough to talk. It's laughing, checking in, being silly. Saying "more of this," "let's change that" or "let's stop," and being heard. If it stops feeling good for anyone, it stops. Safe sex also means staying healthy: condoms, contraception, check-ups. Ask us when you're ready.</p>
+  </div>
+  <div class="pause">
+   <h3>Try this</h3>
+   <p>Each think of one question about sex. Say it, or put it in the question jar if it's too awkward out loud. Answer one now.</p>
+   <div class="talk" data-easy="What had you already heard about sex? Which bits were right?" data-deeper="Grown-up, what did you believe about sex at this age that turned out to be wrong?" data-brave="Kid, ask the question you're most curious about. Grown-up, answer it straight." data-first="Grown-up first."></div>
+   <button class="next" type="button">Ready for part two</button>
+  </div>
+ </div>
+</section>
+
+<!-- page 20, part two -->
+<section class="chunk locked plate thinking" data-page="20b" data-enter="cut" data-bg="#FFE14D" data-fg="#141213" data-who="Kid reads" data-crumb="Page 20, a real yes" style="--pb:#FFE14D;--pf:#141213">
+ <div class="wrap">
+  <p class="pg">Page 20, part two</p>
+  <h2>A real yes.</h2>
+  <div class="think"><p class="tl">Think first. Both guess out loud.</p><p class="tq">What makes a yes a real yes?</p><p class="ta">It's freely given, reversible, informed, enthusiastic and specific. A real yes is FRIES.</p></div>
+  <p>FRIES works now, too: for hugs, tickling, wrestling, or posting someone's photo.</p>
   <div class="fx">
    <p style="margin:0">A real yes is FRIES. Tap each one.</p>
    <div class="fries" id="fries"><button class="fry" type="button" aria-pressed="false">F</button><button class="fry" type="button" aria-pressed="false">R</button><button class="fry" type="button" aria-pressed="false">I</button><button class="fry" type="button" aria-pressed="false">E</button><button class="fry" type="button" aria-pressed="false">S</button></div>
@@ -1094,11 +1121,10 @@ body.frozen *{animation-play-state:paused!important;transition:none!important}
   </div>
   <p style="margin-top:14px"><strong>Is it a real yes?</strong></p>
   <div class="sort" data-opts="Real yes|Not a yes" data-items='[["They said yes yesterday, but today they&#39;ve gone quiet.","Not a yes","Reversible and enthusiastic: check in again."],["They said yes to a hug, so you tickle them too.","Not a yes","Specific: yes to one thing isn&#39;t yes to all."],["“Yes! Again!” with a big grin.","Real yes",""],["They said yes after you asked five times.","Not a yes","Freely given: asking over and over is pressure."],["“Sure, I guess…” and they look away.","Not a yes","Enthusiastic: a real yes is clear."]]'></div>
-  <p class="good"><strong>One day, in the future: what good sex feels like.</strong> Definitely not what porn shows. Good sex is slow enough to talk. It's laughing, checking in, being silly. Saying "more of this," "let's change that" or "let's stop," and being heard. If it stops feeling good for anyone, it stops. Safe sex also means staying healthy: condoms, contraception, check-ups. Ask us when you're ready.</p>
-  <p><strong>The law backs you up.</strong> In Australia you have to be 16 before you can legally agree to sex (17 in South Australia and Tasmania). A grown-up doing anything sexual with a kid is always wrong, always against the law, and never the kid's fault.</p>
-  <p>FRIES works now, too: for hugs, tickling, wrestling, or posting someone's photo.</p>
   <div class="pause">
-   <div class="talk" data-easy="Which letter of FRIES matters most to you?" data-deeper="Where could you use FRIES this week? Hugs, tickling, posting photos?" data-brave="Kid, ask the question you're most curious about. Grown-up, answer it straight." data-first="Kid asks, grown-up answers."></div>
+   <h3>Try this</h3>
+   <p>Ask each other for a high five, a hug or a chip. Answer yes, no or not yet, and mean it. Swap.</p>
+   <div class="talk" data-easy="Which letter of FRIES matters most to you?" data-deeper="Where could you use FRIES this week? Hugs, tickling, posting photos?" data-brave="When is it hard to say no to someone you like? What could you say?" data-first="Kid first."></div>
    <button class="next" type="button">Ready for page 21</button>
   </div>
  </div>
@@ -1164,7 +1190,7 @@ body.frozen *{animation-play-state:paused!important;transition:none!important}
 .three{display:grid;gap:8px;margin:12px 0}
 .three p{margin:0;background:rgba(0,0,0,.2);border-radius:14px;padding:10px 14px}
 .three b{font-family:"Archivo Black",sans-serif;font-weight:400;margin-right:8px}
-.five{background:#FFE14D;border-radius:22px;padding:22px 24px}.five h3{font-size:28px;margin-bottom:8px}.five ul{margin:0 0 10px;padding-left:1.2em}.fivein{display:grid;gap:4px;margin:6px 0 10px}.fivein label{display:grid;grid-template-columns:24px minmax(0,1fr);align-items:center;font-weight:600}.fivein input{font:inherit;font-weight:400;border:0;border-bottom:2px solid currentColor;background:transparent;color:inherit;padding:6px 0;min-height:40px;border-radius:0}.gsay{margin:0}
+.five{background:#FFE14D;border-radius:22px;padding:22px 24px}.five h3{font-size:28px;margin-bottom:8px}.five ul{margin:0 0 10px;padding-left:1.2em}.fivein{display:grid;gap:4px;margin:6px 0 10px}.fivein label{display:grid;grid-template-columns:24px minmax(0,1fr);align-items:center;font-weight:600}.fivein input{font:inherit;font-weight:400;border:0;border-bottom:2px solid currentColor;background:transparent;color:inherit;padding:6px 0;min-height:40px;border-radius:0}.gsay{margin:0}.serious0{background:#141213;color:#F4EDE1;border-radius:18px;padding:16px 18px;margin:14px 0}.serious a,.help a,#sos a,footer a{white-space:nowrap}.wipeall{border:2px solid currentColor;background:transparent;border-radius:999px;padding:10px 20px;min-height:46px;font-weight:600}.wipebox p{margin:0 0 8px}
 .names3{display:grid;gap:8px;margin:10px 0}
 .names3 input{font:inherit;border:0;border-bottom:2px solid #F4EDE1;background:transparent;color:#F4EDE1;padding:6px 0}
 </style>
@@ -1179,17 +1205,33 @@ body.frozen *{animation-play-state:paused!important;transition:none!important}
   <div class="fx">
    <p style="margin:0">Practise the drill. Something you didn't want pops up.</p>
    <div class="phone" id="phone"></div>
+   <div class="three"><p><b>1</b>Close it. Even if you're curious.</p><p><b>2</b>Breathe. Curious, grossed out, tingly? Normal.</p><p><b>3</b>Tell your grown-up. You're not in trouble.</p></div>
   </div>
-  <div class="three"><p><b>1</b>Close it. Even if you're curious.</p><p><b>2</b>Breathe. Curious, grossed out, tingly? Normal.</p><p><b>3</b>Tell your grown-up. You're not in trouble.</p></div>
-  <p style="margin-top:14px"><strong>Surprise or secret?</strong> Surprises get told soon and make people happy. Secrets about touching never get kept, even if it's someone in your family. If the first person you tell doesn't help, tell another one.</p>
-  <div class="sort" data-opts="Surprise, fine|Secret, tell someone" data-items='[["A birthday present you&#39;re hiding till Saturday.","Surprise, fine",""],["“Don&#39;t tell anyone I touched you there.”","Secret, tell someone","Touch secrets are never okay, even if the person is nice or family. It is never your fault."],["Someone online asks you to send a photo and keep it between you.","Secret, tell someone","Don&#39;t send. Screenshot, block, tell us. You&#39;re not in trouble."],["Planning a party for Mum.","Surprise, fine",""],["A grown-up shows you sexual pictures and says it&#39;s your secret.","Secret, tell someone","Tell a grown-up you trust straight away."]]'></div>
-  <p><strong>Asked for a photo?</strong> Don't send. If someone threatens you, don't pay. Screenshot it, block, and tell us. You're not in trouble. Sharing a sexual image of anyone under 18 is serious, even between kids.</p>
   <div class="pause">
    <h3>Try this: the digital pause</h3>
    <p>One breath before you click, send or post. Ask: yes, no, or not yet?</p>
-   <p style="margin:12px 0 4px"><strong>Your people.</strong> Still the right people? Change anyone you like.</p>
+   <div class="talk" data-easy="If something popped up, what would you do first?" data-deeper="What would make it easy to tell us if you saw something online?" data-brave="Have you seen something online that confused you? You can say yes without saying what. You're not in trouble." data-first="Kid first."></div>
+   <button class="next" type="button">Ready for part two</button>
+  </div>
+ </div>
+</section>
+
+<!-- page 22, part two -->
+<section class="chunk locked plate" data-page="22b" data-enter="cut" data-bg="#D62D20" data-fg="#F4EDE1" data-who="Grown-up reads" data-crumb="Page 22, surprise or secret" style="--pb:#D62D20;--pf:#F4EDE1">
+ <div class="wrap">
+  <p class="pg">Page 22, part two</p>
+  <h2>Surprise or secret?</h2>
+  <p>Surprises get told soon and make people happy. Secrets about touching never get kept, even if it's someone in your family. If the first person you tell doesn't help, tell another one.</p>
+  <p><strong>Asked for a photo?</strong> Don't send. If someone threatens you, don't pay. Screenshot it, block, and tell us. You're not in trouble. Sharing a sexual image of anyone under 18 is serious, even between kids.</p>
+  <div class="fx">
+   <p style="margin:0">Sort them. Which ones do you tell?</p>
+   <div class="sort" data-opts="Surprise, fine|Secret, tell someone" data-items='[["A birthday present you&#39;re hiding till Saturday.","Surprise, fine",""],["“Don&#39;t tell anyone I touched you there.”","Secret, tell someone","Touch secrets are never okay, even if the person is nice or family. It is never your fault."],["Someone online asks you to send a photo and keep it between you.","Secret, tell someone","Don&#39;t send. Screenshot, block, tell us. You&#39;re not in trouble."],["Planning a party for Mum.","Surprise, fine",""],["A grown-up shows you sexual pictures and says it&#39;s your secret.","Secret, tell someone","Tell a grown-up you trust straight away."]]'></div>
+  </div>
+  <div class="pause">
+   <h3>Try this: your people</h3>
+   <p>Still the right people? Change anyone you like.</p>
    <div class="fivein"><label><span>1</span><input id="g1" type="text" autocomplete="off" aria-label="Trusted grown-up 1"></label><label><span>2</span><input id="g2" type="text" autocomplete="off" aria-label="Trusted grown-up 2"></label><label><span>3</span><input id="g3" type="text" autocomplete="off" aria-label="Trusted grown-up 3"></label><label><span>4</span><input id="g4" type="text" autocomplete="off" aria-label="Trusted grown-up 4"></label><label><span>5</span><input id="g5" type="text" autocomplete="off" aria-label="Trusted grown-up 5"></label></div>
-   <div class="talk" data-easy="Out of your people, who would you tell first, and why them?" data-deeper="What would make it easy to tell us if you saw something online?" data-brave="Have you seen something online that confused you? You can say yes without saying what. You're not in trouble." data-first="Kid first."></div>
+   <div class="talk" data-easy="Out of your people, who would you tell first, and why them?" data-deeper="What's the difference between private and secret?" data-brave="What might make it hard to tell someone? What would help?" data-first="Kid first."></div>
    <button class="next" type="button">Ready for page 23</button>
   </div>
  </div>
@@ -1210,7 +1252,7 @@ body.frozen *{animation-play-state:paused!important;transition:none!important}
 .qpick button{border:2px solid #F4EDE1;background:transparent;border-radius:999px;padding:8px 14px;min-height:44px;font-size:15px}
 .qpick button[aria-pressed=true]{background:#FFE14D;color:#14213D;border-color:#FFE14D}
 #tq{font-family:"Archivo Black",sans-serif;font-size:22px;color:#FFE14D;min-height:1.3em}
-.serious{background:#F4EDE1;color:#14213D;border-radius:18px;padding:16px 18px;margin:14px 0}
+.serious a{color:inherit}.serious{background:#F4EDE1;color:#14213D;border-radius:18px;padding:16px 18px;margin:14px 0}
 .tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin:12px 0}
 .tips p{margin:0;background:rgba(255,255,255,.08);border-radius:14px;padding:12px 14px}
 </style>
@@ -1225,7 +1267,7 @@ body.frozen *{animation-play-state:paused!important;transition:none!important}
    <p id="tq" aria-live="polite"></p>
    <ol class="formula" id="formula"></ol>
   </div>
-  <div class="serious"><strong>If they tell you something more serious:</strong> "Thank you for telling me. I believe you. It's not your fault. I'm here." Then stay calm, don't interrogate, and get support. Kids Helpline 1800 55 1800. 1800RESPECT 1800 737 732. Danger right now: 000.</div>
+  <div class="serious"><strong>If they tell you something more serious:</strong> "Thank you for telling me. I believe you. It's not your fault. I'm here." Then stay calm, don't interrogate, and get support. Kids Helpline <a href="tel:1800551800">1800 55 1800</a>. 1800RESPECT <a href="tel:1800737732">1800 737 732</a>. Danger right now: <a href="tel:000">000</a>.</div>
   <div class="tips"><p><strong>Mean it:</strong> "You can say no, even to me."</p><p><strong>Knock</strong> before you go in. Ask them to knock too.</p><p><strong>Lost it? Repair it.</strong> "I got overwhelmed. You didn't do anything wrong."</p><p><strong>Not knowing is fine.</strong> "I'll find out" is a complete answer.</p><p><strong>Get help early.</strong> A counsellor before things get hard beats one after. For them and for you.</p></div>
   <div class="pause">
    <div class="talk" data-easy="Grown-up: what's your go-to calm phrase?" data-deeper="Grown-up, answer out loud: what do you wish someone had told you at their age?" data-brave="Kid: what's one thing grown-ups do that makes these talks harder?" data-first="Grown-up first."></div>
@@ -1286,7 +1328,7 @@ body.frozen *{animation-play-state:paused!important;transition:none!important}
 .help div{background:rgba(255,255,255,.08);border-radius:16px;padding:14px 16px}
 .help h4{font-family:"Archivo Black",sans-serif;font-weight:400;font-size:20px;margin:0 0 4px;color:#FFE14D}
 .help p{margin:0;font-size:16px}
-.help a{color:#F4EDE1}
+.help a{color:#F4EDE1}.help h4 a{color:inherit}
 .notes{display:grid;gap:12px;margin-top:10px}
 .notes label{display:grid;gap:4px;font-weight:600}
 .notes textarea{font:inherit;font-weight:400;min-height:70px;background:rgba(255,255,255,.06);color:#F4EDE1;border:2px solid rgba(244,237,225,.4);border-radius:12px;padding:10px}
@@ -1297,25 +1339,26 @@ body.frozen *{animation-play-state:paused!important;transition:none!important}
   <h2>Where to get help.</h2>
   <p>Get help early. You don't need a crisis to talk to a counsellor. Going sooner is smart, not dramatic. For kids and for grown-ups.</p>
   <div class="help">
-   <div><h4>000</h4><p>Danger right now. Police, ambulance, fire.</p></div>
-   <div><h4>Kids Helpline 1800 55 1800</h4><p>Free, any time, ages 5 to 25. Phone or webchat at <a href="https://kidshelpline.com.au">kidshelpline.com.au</a>. About anything.</p></div>
+   <div><h4><a href="tel:000">000</a></h4><p>Danger right now. Police, ambulance, fire.</p></div>
+   <div><h4>Kids Helpline <a href="tel:1800551800">1800 55 1800</a></h4><p>Free, any time, ages 5 to 25. Phone or webchat at <a href="https://kidshelpline.com.au">kidshelpline.com.au</a>. About anything.</p></div>
    <div><h4>headspace</h4><p>Counselling for ages 12 to 25, in person or online. <a href="https://headspace.org.au">headspace.org.au</a></p></div>
    <div><h4>eSafety</h4><p>Report nudes being shared, sextortion or online abuse. <a href="https://www.esafety.gov.au">esafety.gov.au</a></p></div>
-   <div><h4>1800RESPECT 1800 737 732</h4><p>Sexual, domestic or family violence. For anyone, including worried grown-ups.</p></div>
+   <div><h4>1800RESPECT <a href="tel:1800737732">1800 737 732</a></h4><p>Sexual, domestic or family violence. For anyone, including worried grown-ups.</p></div>
    <div><h4>Your GP or school counsellor</h4><p>Ask your own questions. You can ask for time without your grown-up in the room.</p></div>
   </div>
   <h3 style="font-size:26px;margin-top:22px">Our notes</h3>
-  <p class="small">These stay on this screen only.</p>
+  <p class="small">Saved on this device only.</p>
   <div class="notes">
-   <label for="n1">Things to remember<textarea id="n1"></textarea></label>
-   <label for="n2">Words our family uses<textarea id="n2"></textarea></label>
+   <label for="n1">Things to remember<textarea id="n1" autocomplete="off"></textarea></label>
+   <label for="n2">Words our family uses<textarea id="n2" autocomplete="off"></textarea></label>
   </div>
+  <div class="wipebox" style="margin-top:18px"><p class="small">Names, notes, jar questions and your place are saved on this device only.</p><button class="wipeall" type="button">Clear everything</button></div>
   <p style="margin-top:16px" class="small">For grown-ups: <a href="https://sexedrescue.com">sexedrescue.com</a> · <a href="https://www.esafety.gov.au/parents">esafety.gov.au/parents</a></p>
   <div class="pause"><button class="btn" type="button" id="tostart">Back to the start</button></div>
  </div>
 </section>
 <div class="scene" style="padding-bottom:1px"><footer class="wrap">
-  <p>If something feels wrong and you need to talk to someone now, Kids Helpline is free, any time, any reason: <strong>1800 55 1800</strong> or <a href="https://kidshelpline.com.au">kidshelpline.com.au</a>.</p>
+  <p>If something feels wrong and you need to talk to someone now, Kids Helpline is free, any time, any reason: <strong><a href="tel:1800551800">1800 55 1800</a></strong> or <a href="https://kidshelpline.com.au">kidshelpline.com.au</a>.</p>
   <p class="small">Your Body Has a Yes, by Alex White. Also a printed book.</p>
  </footer></div>
 
@@ -1331,7 +1374,7 @@ body.frozen *{animation-play-state:paused!important;transition:none!important}
 #jarn{font-weight:700;margin-left:4px}
 #turn button{border:0;background:transparent;border-radius:999px;padding:8px 12px;min-height:40px;font-size:15px;text-decoration:underline}
 #bar{position:fixed;top:0;left:0;height:4px;background:var(--coral);z-index:6;transition:width .6s,background .9s}
-#back{position:fixed;inset:0;background:rgba(32,30,31,.92);color:var(--bone);display:grid;place-items:center;z-index:9;padding:24px;text-align:center}
+#back{overflow:auto;position:fixed;inset:0;background:rgba(32,30,31,.92);color:var(--bone);display:grid;place-items:center;z-index:9;padding:24px;text-align:center}
 #back[hidden]{display:none}
 #back h2{font-size:34px;margin-bottom:18px}
 </style>
@@ -1352,13 +1395,13 @@ body.frozen *{animation-play-state:paused!important;transition:none!important}
 .card em{font-size:14px;opacity:.7}
 </style>
 <button id="open" type="button" aria-controls="idx" aria-expanded="false">Contents</button>
-<div id="idx" hidden role="dialog" aria-modal="true" aria-labelledby="idxh"><button id="close" type="button">Close</button><h2 id="idxh">All 24 pages.</h2><p>Six sittings, a few pages each. Don't do it all in one go. Jump to any page.</p><div class="cards" id="cards"></div></div>
+<div id="idx" hidden role="dialog" aria-modal="true" aria-labelledby="idxh"><button id="close" type="button">Close</button><h2 id="idxh">All 24 pages.</h2><p>Six sittings, a few pages each. Don't do it all in one go. Jump to any page.</p><div class="cards" id="cards"></div><div class="wipebox" style="width:min(1180px,100%);margin:34px auto 0"><p class="small">Names, notes, jar questions and your place are saved on this device only.</p><button class="wipeall" type="button">Clear everything</button></div></div>
 <div id="bar" aria-hidden="true"></div>
 <div id="rotate" role="dialog" aria-labelledby="roth"><div><div class="ph" aria-hidden="true"></div><h2 id="roth">Turn your phone sideways.</h2><p>This book is made for a bigger screen. It works best on a laptop or tablet, or a phone held sideways.</p><button type="button" id="rotok">Carry on upright anyway</button></div></div>
 <button id="fnext" type="button" hidden></button><div id="hudbg" aria-hidden="true"></div><div id="hud"><span id="mark">your body has a yes<b>.</b></span><button type="button" id="crumb" title="Play">Start</button></div><button id="watch" type="button" aria-pressed="false">Watch</button><div id="turn" role="status"><b id="who">Together</b><button type="button" id="stop">Pause here</button><button type="button" id="jarbtn">Question jar<span id="jarn"></span></button><button type="button" id="helpbtn">Help</button></div>
-<div id="sos" hidden role="dialog" aria-labelledby="sosh"><h2 id="sosh">Need someone else?</h2><p>If anyone has touched you, hurt you or scared you, it isn't your fault, even if they're family. You can tell a different grown-up, like a teacher, or talk to someone now.</p><p id="sosfive" hidden></p><p><strong>Kids Helpline 1800 55 1800</strong><br>Free, day or night, about anything. Webchat at <a href="https://kidshelpline.com.au">kidshelpline.com.au</a></p><p><strong>000</strong> if you're in danger right now.</p><button class="btn" type="button" id="sosx" style="margin:0">Close</button></div>
-<div id="jar" hidden role="dialog" aria-labelledby="jarh"><h2 id="jarh">Question jar</h2><p>Questions to come back to. They stay on this screen.</p><textarea id="jarin" placeholder="A question for later" aria-label="A question for later"></textarea><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="go" type="button" id="jaradd" style="margin:0">Put it in the jar</button><button class="btn" type="button" id="jarclose" style="margin:0;color:inherit">Close</button></div><div id="jarl"></div></div>
-<div id="back" hidden><div><h2>Welcome back.</h2><p id="backmsg">Pick up where you left off?</p><button class="go" type="button" id="resume">Carry on</button><br><button class="btn" type="button" id="restart" style="color:var(--bone)">Start from the beginning</button></div></div>
+<div id="sos" hidden role="dialog" aria-labelledby="sosh"><h2 id="sosh" tabindex="-1" style="outline:0">Need someone else?</h2><p>If anyone has touched you, hurt you or scared you, it isn't your fault, even if they're family. You can tell a different grown-up, like a teacher, or talk to someone now.</p><p id="sosfive" hidden></p><p><strong>Kids Helpline <a href="tel:1800551800">1800 55 1800</a></strong><br>Free, day or night, about anything. Webchat at <a href="https://kidshelpline.com.au">kidshelpline.com.au</a></p><p><strong><a href="tel:000">000</a></strong> if you're in danger right now.</p><button class="btn" type="button" id="sosx" style="margin:0">Close</button></div>
+<div id="jar" hidden role="dialog" aria-labelledby="jarh"><h2 id="jarh">Question jar</h2><p>Questions to come back to. Saved on this device only.</p><textarea id="jarin" autocomplete="off" placeholder="A question for later" aria-label="A question for later"></textarea><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="go" type="button" id="jaradd" style="margin:0">Put it in the jar</button><button class="btn" type="button" id="jarclose" style="margin:0;color:inherit">Close</button></div><div id="jarl"></div></div>
+<div id="back" hidden><div><h2>Welcome back.</h2><p id="backmsg">Pick up where you left off?</p><button class="go" type="button" id="resume">Carry on</button><br><button class="btn" type="button" id="restart" style="color:var(--bone)">Start from the beginning</button><div class="wipebox" style="margin-top:26px"><p class="small">Names, notes, jar questions and your place are saved on this device only.</p><button class="wipeall" type="button">Clear everything</button></div></div></div>
 
 <script src="js/app.js"></script>
 <script src="js/book2.js"></script>
