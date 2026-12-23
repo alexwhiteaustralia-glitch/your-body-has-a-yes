@@ -1,0 +1,305 @@
+{
+const CARDS=[[1, "-2.2", "#FF5A36", "#141213", "Threshold"], [2, "1.4", "#FFE14D", "#141213", "Yes. No. Not yet."], [3, "-0.8", "#F4EDE1", "#141213", "Where feelings live"], [4, "2", "#9EE6C9", "#141213", "Feeling words"], [5, "-1.6", "#2B2D8C", "#F4EDE1", "Big feelings"], [6, "0.9", "#FFFFFF", "#141213", "Your feelings map"], [7, "-2.2", "#1F3BFF", "#F4EDE1", "All of it is yours"], [8, "1.4", "#00A86B", "#141213", "Your bubble"], [9, "-0.8", "#3D1C5C", "#F4EDE1", "Life's big loop"], [10, "2", "#FF8FC7", "#141213", "Lights on"], [11, "-1.6", "#FFE3D3", "#141213", "Body map: female"], [12, "0.9", "#DDEFE6", "#141213", "Body map: male"], [13, "-2.2", "#E8175D", "#F4EDE1", "Periods, for everyone"], [14, "1.4", "#6B2FE0", "#F4EDE1", "Butterflies or alarm bells"], [15, "-0.8", "#00B3B3", "#141213", "Who's steering?"], [16, "2", "#8FD3FF", "#141213", "Freeze is not yes"], [17, "-1.6", "#FF9E6B", "#141213", "Hot face"], [18, "0.9", "#FFB000", "#141213", "Your pleasure"], [19, "-2.2", "#B6F03C", "#141213", "The slow road"], [20, "1.4", "#FFE14D", "#141213", "Sex, plainly"], [21, "-0.8", "#C9B6FF", "#141213", "Making a baby"], [22, "2", "#D62D20", "#F4EDE1", "Porn is bad education"], [23, "-1.6", "#14213D", "#F4EDE1", "Your turn, grown-up"], [24, "0.9", "#F4EDE1", "#141213", "Completion"]];
+const SIT={1:'Noticing',7:'Your body and your bubble',11:'Body maps and periods',14:'Other people',18:'Pleasure and sex',21:'Babies, screens and finishing up'};
+document.getElementById('cards').innerHTML=CARDS.map(([pg,t,bg,fg,ct])=>(SIT[pg]?`<h3 class="sit">Sitting ${Object.keys(SIT).indexOf(String(pg))+1}: ${SIT[pg]}</h3>`:'')+`<button class="card" type="button" data-pg="${pg}" style="--t:${t}deg"><span class="pic" style="background:${bg};color:${fg}">${pg}</span><span class="ct">${ct}</span></button>`).join('');
+}
+
+{
+// the six feeling bodies, drawn from data
+const COLS=['FF3B1F','FF8A00','FFD000','2E7BFF','FF4FA3','7BC62D'];
+const BLOBS=[[[200,30,50,46,"FF3B1F"],[200,118,70,62,"FF3B1F"],[138,205,28,40,"FF3B1F"],[262,205,28,40,"FF3B1F"],[200,180,40,30,"FF8A00"]],[[200,118,62,52,"FF8A00"],[200,118,34,30,"FF3B1F"],[200,178,40,30,"FFD000"],[200,28,30,26,"FFD000"]],[[200,112,46,40,"FFD000"],[200,30,30,26,"FFD000"],[142,175,34,62,"2E7BFF"],[258,175,34,62,"2E7BFF"],[200,310,60,90,"2E7BFF"]],[[200,170,140,230,"FFD000"],[200,110,70,70,"FF8A00"],[200,30,40,36,"FF8A00"]],[[200,30,42,38,"FF4FA3"],[200,130,72,90,"FF4FA3"],[200,130,40,50,"FF3B1F"],[200,228,36,28,"FF4FA3"]],[[200,58,26,26,"7BC62D"],[200,42,22,16,"7BC62D"],[200,178,50,42,"7BC62D"],[200,178,26,22,"FFD000"]]];
+const NAMES=[['Angry','hot face, fists, chest'],['Worried','tight chest, fluttery belly'],['Sad','heavy chest, quiet arms and legs'],['Happy','warm all over'],['Loved','warm head, chest and belly'],['Grossed out','throat and belly']];
+const torso='M186 72 L156 76 Q142 80 146 104 C153 140 163 162 165 179 C157 198 152 215 154 238 L246 238 C248 215 243 198 235 179 C237 162 247 140 254 104 Q258 80 244 76 L214 72 Z';
+const limbs=[[150,87,133,226,20],[250,87,267,226,20],[178,232,175,372,32],[222,232,225,372,32]];
+const shape=(col,grow)=>limbs.map(([a,b,c,d,w])=>`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="${col}" stroke-width="${w+grow}" stroke-linecap="round"/>`).join('')+`<path d="${torso}" fill="${col}" stroke="${col}" stroke-width="${grow||.01}" stroke-linejoin="round"/><rect x="189" y="50" width="22" height="30" fill="${col}" stroke="${col}" stroke-width="${grow||.01}"/><circle cx="200" cy="32" r="28" fill="${col}" stroke="${col}" stroke-width="${grow||.01}"/>`;
+const defs='<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>'+COLS.map(c=>`<radialGradient id="g${c}"><stop offset="0" stop-color="#${c}" stop-opacity=".95"/><stop offset=".55" stop-color="#${c}" stop-opacity=".6"/><stop offset="1" stop-color="#${c}" stop-opacity="0"/></radialGradient>`).join('')+'</defs></svg>';
+const figs=BLOBS.map((bl,i)=>`<button class="fig" type="button" aria-expanded="false" data-n="${NAMES[i][0]}" data-d="${NAMES[i][1]}"><svg viewBox="0 0 292 236" aria-hidden="true"><g transform="translate(36,4) scale(0.55)">${shape('#111',7)}${shape('#fff',0)}<defs><mask id="m${i}">${shape('#fff',0)}</mask></defs><g mask="url(#m${i})">${bl.map(([x,y,rx,ry,c])=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="url(#g${c})"/>`).join('')}</g></g></svg><b></b><small></small></button>`).join('');
+document.getElementById('figslot').outerHTML=defs+'<div class="figs" id="figs">'+figs+'</div>';
+}
+
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const chunks=$$('.chunk'),KEY='ybhay-noticing';
+let reached=0,cur=0;
+const store={get(){try{return JSON.parse(localStorage.getItem(KEY))||null}catch(e){return null}},set(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}};
+
+
+
+function unlock(n,scroll){
+ for(let i=0;i<=n&&i<chunks.length;i++)chunks[i].classList.remove('locked');
+ reached=Math.max(reached,n);
+ $('#bar').style.width=(reached/(chunks.length-1)*100)+'%';
+ store.set({reached});
+ if(scroll)requestAnimationFrame(()=>chunks[n].scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}));
+}
+chunks.forEach((c,i)=>c.querySelectorAll('.next').forEach(b=>b.addEventListener('click',()=>{
+ // an interlude needs no button: open it and the plate after it together
+ let n=i+1;if(chunks[n]&&chunks[n].classList.contains('inter')&&chunks[n+1])unlock(n+1,false);
+ unlock(n,true);
+})));
+
+// pause and resume
+$('#stop').addEventListener('click',()=>{store.set({reached,at:cur});$('#who').textContent='Saved. Come back any time.'});
+const saved=store.get();
+if(saved&&saved.reached>0){$('#back').hidden=false;$('#resume').focus()}
+$('#resume').addEventListener('click',()=>{$('#back').hidden=true;unlock(saved.reached,false);const t=chunks[Math.min(saved.at??saved.reached,saved.reached)];requestAnimationFrame(()=>t.scrollIntoView())});
+$('#restart').addEventListener('click',()=>{$('#back').hidden=true;store.set({reached:0})});
+
+// page 1: the dot
+const dot=$('#touchdot'),felt=$('#felt');let held;
+dot.addEventListener('pointerdown',()=>{dot.classList.remove('felt');void dot.offsetWidth;dot.classList.add('felt');felt.textContent='Feel exactly where your skin meets the glass.';held=setTimeout(()=>felt.textContent='Not the idea of it. The actual contact. You just noticed a feeling.',1800)});
+dot.addEventListener('click',e=>{if(e.detail===0){dot.classList.add('felt');felt.textContent='Not the idea of it. The actual contact. You just noticed a feeling.'}});
+['pointerup','pointerleave'].forEach(t=>dot.addEventListener(t,()=>clearTimeout(held)));
+$$('#say button').forEach(b=>b.addEventListener('click',()=>{b.setAttribute('aria-pressed','true');$('#letsgo').disabled=!$$('#say button').every(x=>x.getAttribute('aria-pressed')==='true')}));
+
+// page 2: compass
+$$('#compass button').forEach(b=>b.addEventListener('click',()=>{$$('#compass button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#cread').innerHTML='<ul>'+b.dataset.r.split('. ').map(t=>'<li>'+t.replace(/\.$/,'')+'</li>').join('')+'</ul>';$('#needle').style.transform='rotate('+({Yes:55,No:-55,'Not yet':0})[b.textContent]+'deg)'}));
+$('#needle').style.transform='rotate(-80deg)';
+
+// page 3: guess the feeling
+$$('.fig').forEach(f=>f.addEventListener('click',()=>{const on=f.getAttribute('aria-expanded')!=='true';f.setAttribute('aria-expanded',on);f.querySelector('b').textContent=on?f.dataset.n:'';f.querySelector('small').textContent=on?f.dataset.d:''}));
+
+// page 4: feeling words
+const F=[['Sad',['meh','a bit down'],['sad','gloomy'],['heartbroken','crushed']],['Angry',['annoyed','grumpy'],['frustrated','cranky'],['furious','raging']],['Scared',['uneasy','jittery'],['worried','nervous'],['terrified','panicky']],['Hurt',['let down','stung'],['hurt','left out'],['betrayed','gutted']],['Embarrassed',['awkward','sheepish'],['embarrassed','guilty'],['ashamed','mortified']],['Lonely',['a bit left out'],['lonely','ignored'],['invisible','alone in it']],['Tired',['sleepy','low battery'],['worn out','drained'],['exhausted','flat out']],['Confused',['unsure','puzzled'],['confused','torn'],['lost','overwhelmed']],['Glad',['calm','relieved'],['happy','proud'],['thrilled','buzzing']]];
+let fam=8,lvl=1;
+$('#fam').innerHTML=F.map((f,i)=>`<button type="button" aria-pressed="${i===fam}">${f[0]}</button>`).join('');
+function words(){const w=F[fam][lvl+1];$('#words').innerHTML=w.map((x,i)=>`<button type="button" aria-pressed="${i===0}">${x}</button>`).join('');$('#fw').textContent=w[0];
+ $$('#words button').forEach(b=>b.addEventListener('click',()=>{$$('#words button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#fw').textContent=b.textContent}))}
+$$('#fam button').forEach((b,i)=>b.addEventListener('click',()=>{fam=i;$$('#fam button').forEach(x=>x.setAttribute('aria-pressed',x===b));words()}));
+$$('#lvl button').forEach((b,i)=>b.addEventListener('click',()=>{lvl=i;$$('#lvl button').forEach(x=>x.setAttribute('aria-pressed',x===b));words()}));
+words();
+{const ALL=F.flatMap(f=>f.slice(1).flat());let shown=false;$('#swap').addEventListener('click',()=>{const e=$('#secret');if(shown){e.textContent='';$('#swap').textContent='Give me a secret word';shown=false;return}e.textContent=ALL[Math.floor(Math.random()*ALL.length)];$('#swap').textContent='Hide it, then act it out';shown=true})}
+
+// page 5: big feelings and the five steps
+const B=[['Angry',"Says something isn't okay. Often a no that got ignored.",'Hot face, tight fists, fast breath.','Say no out loud. Stomp, push a wall, run it off.'],['Sad','Shows you something mattered.','Heavy chest, lump in your throat, tears.',"Cry. It's built in for a reason. Then a hug or a blanket."],['Worried','An alarm checking what\'s ahead.','Tight chest, fluttery belly, busy head.','Breathe out longer than you breathe in. Plan one small step.'],['Left out','Tells you that you need your people.','An ache in the chest, like a bruise.','It passes. Their no is about them, not your worth. Find someone who gets you.']];
+$('#big').innerHTML=B.map(b=>`<details><summary>${b[0]}</summary><dl><dt>Its job</dt><dd>${b[1]}</dd><dt>Feels like</dt><dd>${b[2]}</dd><dt>Use it</dt><dd>${b[3]}</dd></dl></details>`).join('');
+$$('#big details').forEach(d=>d.addEventListener('toggle',()=>{if(d.open)$$('#big details').forEach(x=>x!==d&&(x.open=false))}));
+const S=[['Name it','Which family is it? Say the word out loud.'],['Find it','Where is it in your body? Point to it.'],['Breathe it','In through your nose. Then out, slower than you breathed in.'],['Move it','Shake your hands, stretch up high, or walk to the door and back.'],['Tell it','Tell someone you trust. Right now, that\'s the person next to you.']];
+$('#loud').innerHTML=S.map((s,i)=>`<li><button type="button"><span>${i+1}</span>${s[0]}</button></li>`).join('');
+let bt=[];
+function step(i){
+ $$('#loud button').forEach((b,j)=>{j===i?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current');b.parentElement.classList.toggle('on',j===i)});
+ const st=$('#stage5');st.hidden=false;st.classList.toggle('big',i===2);$$('#loud li')[i].append(st);
+ bt.forEach(clearTimeout);bt=[];const br=$('#breath'),cue=$('#scue');br.hidden=i!==2;br.className='';
+ cue.textContent=S[i][1];
+ if(i===2){let n=0;const cycle=()=>{if(n++>=3){cue.textContent='Nice. Tap step 4 when you\'re ready.';return}br.className='in';cue.textContent='Breathe in…';bt.push(setTimeout(()=>{br.className='out';cue.textContent='…and out, slowly.';bt.push(setTimeout(cycle,6000))},4000))};bt.push(setTimeout(cycle,300))}
+}
+$$('#loud button').forEach((b,i)=>b.addEventListener('click',()=>step(i)));
+// ---------- the scene engine: scroll drives words, arches and the dot
+const vw=()=>innerWidth,VH=()=>innerHeight,cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const back=t=>{const c=2.9;return 1+(c+1)*(t-1)**3+c*(t-1)**2},eio=t=>t<.5?2*t*t:1-((-2*t+2)**2)/2;
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function split(p,arr){[...p.childNodes].forEach(n=>{
+ if(n.nodeType===3){const f=document.createDocumentFragment();n.textContent.split(/(\s+)/).forEach(t=>{if(!t)return;if(/^\s+$/.test(t)){f.append(t);return}const w=document.createElement('span');w.className='w';w.textContent=t;f.append(w);arr.push(w)});n.replaceWith(f)}
+ else if(n.nodeType===1&&!n.classList.contains('w')){const tmp=[];split(n,tmp);tmp.forEach(w=>n.className.split(' ').forEach(c=>c&&w.classList.add(c)));arr.push(...tmp)}})}
+const scenes=$$('.chunk.scene').map(sec=>{const o={sec,words:[],win:sec.querySelector('.win'),tail:sec.querySelector('.tail'),stop:sec.querySelector('.stop')};sec.style.height='100svh';sec.querySelectorAll('.kar').forEach(p=>split(p,o.words));o.b=o.win?.5:o.tail?.66:.86;o.t=0;return o});
+const plates=$$('.chunk.plate');
+const dotEl=document.createElement('div');dotEl.id='dot';dotEl.setAttribute('aria-hidden','true');document.body.append(dotEl);
+const D={x:vw()/2,y:VH()/2,s:16},T={x:vw()/2,y:VH()/2,s:16};
+const live=c=>!c.classList.contains('locked');
+
+function sceneFrame(o){
+ const r=o.sec.getBoundingClientRect(),h=VH();
+ if(r.bottom<0||r.top>h)return null;
+ const N=o.words.length,p=cl(o.t/o.dur),k=(p-.04)/(o.b-.04)*N;
+ o.words.forEach((w,i)=>{const t=k-i,e=cl(t*1.5);w.style.opacity=e;
+  let tr=`translateY(${(1-back(e))*-.7}em)`;
+  if(w.classList.contains('fx-loud'))tr+=` scale(${1+cl(t-1,0,1.6)*1.4})`;
+  w.style.transform=tr});
+ if(o.tail){o.tail.classList.toggle('on',p>.72);o.sec.querySelector('.hint')?.classList.toggle('off',p>.08)}
+ if(o.win){const q=cl((p-.46)/.54);o.win.style.opacity=cl(q*4);
+  const a=q*360;o.win.style.backgroundImage=`radial-gradient(circle at ${30+Math.sin(a/57)*25}% ${45+Math.cos(a/40)*20}%,#FF3B1F,transparent 34%),radial-gradient(circle at ${70+Math.cos(a/50)*20}% 40%,#FF8A00,transparent 30%),radial-gradient(circle at 50% ${70-q*40}%,#FFD000,transparent 32%),radial-gradient(circle at ${15+q*70}% 85%,#2E7BFF,transparent 30%)`;
+  const z=cl((q-.72)/.28);o.win.style.transform=`scale(${1+z*z*2.2})`;o.win.style.opacity=cl(q*4)*(1-z*.85);o.win.style.transformOrigin='42% 55%'}
+ if(o.fx&&FX[o.fx]){const t=FX[o.fx](o,p);if(t)return t}
+ // dot: hop along the words like a bouncing ball
+ if(k<0){const f=o.words[0]?.getBoundingClientRect();return f?{x:o.tail?vw()/2:f.left+8,y:o.tail?h/2-cl(-k)*0:f.top-14,s:16}:null}
+ if(k>=N){if(o.stop){const s=o.stop.getBoundingClientRect();const fs=parseFloat(getComputedStyle(o.stop).fontSize);return{x:s.left+s.width*.5,y:s.bottom-fs*.2,s:fs*.19}}
+  if(o.win&&p>.5)return{x:vw()/2,y:h*.18,s:o.win.style.opacity>0?10:16};
+  const l=o.words[N-1].getBoundingClientRect();return{x:l.right+12,y:l.bottom-l.height*.32,s:12}}
+ const ci=Math.min(N-1,Math.floor(k)),fr=k-ci,w=o.words[ci].getBoundingClientRect();
+ return{x:w.left+w.width/2,y:w.top-10-Math.sin(Math.PI*fr)*Math.min(58,w.height*.8),s:14}
+}
+const targets=[];
+function plateTarget(c){
+ const t78=plateTarget78(c);if(t78!==undefined)return t78;
+ for(const f of targets){const t=f(c);if(t!==undefined)return t}
+ const pick=sel=>{const e=c.querySelector(sel);return e&&e.getBoundingClientRect()};
+ let r=null,s=14,mode='c';
+ if(c.querySelector('#touchdot')){r=pick('#touchdot');s=14*(1+4*(.5-.5*Math.cos(performance.now()/2600*Math.PI*2)))}
+ else if(c.querySelector('#dial'))r=pick('#tip');
+ else if(c.querySelector('#figs')){const f=c.querySelector('.fig[aria-expanded=false] svg');if(f){r=f.getBoundingClientRect();mode='chest'}}
+ else if(c.querySelector('#words')){r=pick('#words button[aria-pressed=true]');mode='corner'}
+ else if(c.querySelector('#loud')){const b=c.querySelector('#breath');if(b&&!b.hidden){r=b.getBoundingClientRect();s=r.width*.62}else r=pick('#loud button[aria-current]')||pick('#loud button');mode=b&&!b.hidden?'c':'corner'}
+ else if(c.querySelector('.lines')){const i=[...c.querySelectorAll('.lines input')].find(x=>!x.value);if(i){r=i.getBoundingClientRect();mode='left'}}
+ if(!r||r.bottom<0||r.top>VH())return null;
+ const x=mode==='corner'?r.right-6:mode==='left'?r.left-14:r.left+r.width/2;
+ const y=mode==='chest'?r.top+r.height*.3:mode==='corner'?r.top+4:mode==='top'?r.top-12:mode==='left'?r.top+r.height/2:r.top+r.height/2;
+ return{x,y,s}
+}
+function arch(c){if(c.dataset.enter==='cut'){c.style.clipPath='none';return null}const r=c.getBoundingClientRect(),h=VH(),w=vw();
+ if(c.dataset.enter==='side'){if(r.top>=h||r.top<=0){c.style.clipPath=r.top<=0?'none':'inset(0 0 0 100%)';return null}const q=eio(cl((h-r.top)/h));c.style.clipPath=`inset(0 0 0 ${(1-q)*100}%)`;return q>.02&&q<.98?{x:w*(1-q),y:h*.5,s:16}:null}
+ if(r.top>=h){c.style.clipPath='circle(0px at 50% 0px)';return null}
+ if(r.top<=0){c.style.clipPath='none';return null}
+ const q=eio(cl((h-r.top)/h)),rx=Math.max(1,.8*w*q),ry=Math.max(1,1.45*h*q);
+ c.style.clipPath=`ellipse(${rx}px ${ry}px at 50% ${h-r.top}px)`;
+ return q>.02&&q<.98?{x:w/2,y:Math.max(70,h-ry),s:16}:null}
+
+let last=performance.now();
+function frame(now){
+ const dt=Math.min(64,now-last);last=now;const h=VH();
+ let tgt=null;
+ scenes.forEach(o=>{if(!live(o.sec)||!o.dur)return;const r=o.sec.getBoundingClientRect();if(r.top<h*.35&&r.bottom>h*.65&&o.t<o.dur)o.t+=dt/1000;});
+ scenes.forEach(o=>{if(!live(o.sec))return;const t=sceneFrame(o);if(t&&!tgt){const r=o.sec.getBoundingClientRect();if(r.top<=h*.5&&r.bottom>=h*.5)tgt=t}});
+ plates.forEach(c=>{if(!live(c))return;const a=arch(c);if(a)tgt=a;else if(!tgt){const r=c.getBoundingClientRect();if(r.top<=h*.5&&r.bottom>=h*.5)tgt=plateTarget(c)||{x:D.x,y:D.y,s:0}}});
+ if(tgt){T.x=tgt.x;T.y=tgt.y;T.s=tgt.s}else T.s=0;
+ const k=window.YB&&window.YB.freeze?0:1-Math.pow(.78,dt/16);D.x+=(T.x-D.x)*k;D.y+=(T.y-D.y)*k;D.s+=(T.s-D.s)*k;
+ dotEl.style.transform=`translate(${D.x}px,${D.y}px) scale(${D.s/16})`;
+ // HUD follows whatever is under it
+ const at=y=>chunks.find(c=>live(c)&&(()=>{const r=c.getBoundingClientRect();return r.top<=y&&r.bottom>y})());
+ const top=at(30),mid=at(h*.5);
+ if(top){const R=document.documentElement.style;R.setProperty('--hb',top.dataset.bg);R.setProperty('--hf',top.dataset.fg)}
+ if(mid){cur=chunks.indexOf(mid);if(!saving){$('#who').textContent=mid.dataset.who}$('#crumb').textContent=mid.dataset.crumb}
+ fbUpdate(mid);
+ if(watching)watchStep(dt);
+ requestAnimationFrame(frame)}
+let saving=false;
+
+// watch mode: scrolls for you, stops at every Ready button
+let watching=false,watchWanted=false;const wb=$('#watch');
+function setWatch(on,keep){watching=on&&!reduce;if(on)watchWanted=true;else if(!keep)watchWanted=false;wb.textContent=watching?'Stop':'Watch';wb.setAttribute('aria-pressed',watching)}
+function watchStep(dt){
+ const lastLive=chunks.filter(live).at(-1),r=lastLive.getBoundingClientRect();
+ if(r.bottom<=VH()+4){setWatch(false,true);fb.classList.remove('pulse');void fb.offsetWidth;fb.classList.add('pulse');fb.focus({preventScroll:true});return}
+ const sc=scenes.find(o=>o.sec===chunks[cur]);if(sc&&sc.t<sc.dur){const r=sc.sec.getBoundingClientRect();if(Math.abs(r.top)<4)return;scrollBy(0,Math.sign(r.top)*Math.min(Math.abs(r.top),VH()*.6*dt/1000));return}
+ const inPlate=chunks[cur]?.classList.contains('plate');
+ const th=chunks[cur];if(th&&th.classList.contains('thinking')){const tr=th.querySelector('.think').getBoundingClientRect();if(tr.top<VH()*.45){setWatch(false,true);fb.classList.remove('pulse');void fb.offsetWidth;fb.classList.add('pulse');return}}
+ scrollBy(0,VH()*(inPlate?.36:.3)*dt/1000)}
+const fb=$('#fnext');let fbKey='',fbGo=null;
+function fbUpdate(mid){
+ $('#turn').style.visibility=mid&&mid.id==='intro'?'hidden':'';
+ if(!mid||mid.id==='intro'){if(!fb.hidden){fb.hidden=true;fbKey=''}return}
+ const i=chunks.indexOf(mid),g=mid.querySelector('.next:not(.skip)'),nx=chunks[i+1],gate=g&&nx&&!live(nx);
+ const think=mid.classList.contains('thinking');
+ const mode=think?'gate':gate?'gate':nx?'go':'top',dis=!think&&gate&&g.disabled;
+ const label=think?'We\'ve both guessed. Show me':dis?'Say all three lines first':gate?g.textContent:mode==='go'?'Next page':'Back to the start';
+ const key=label+mode+mid.dataset.bg;if(key===fbKey)return;
+ const changed=fbKey&&fb.textContent!==label;fbKey=key;
+ fb.hidden=false;fb.textContent=label;fb.disabled=dis;fb.dataset.mode=mode;
+ fb.style.setProperty('--fb',mid.dataset.fg);fb.style.setProperty('--ff',mid.dataset.bg);
+ if(changed){fb.classList.remove('swap');void fb.offsetWidth;fb.classList.add('swap')}
+ fbGo=think?()=>{mid.classList.remove('thinking');fbKey=''}:mode==='gate'?()=>g.click():mode==='go'?()=>{const t=chunks.slice(i+1).find(c=>live(c)&&c.classList.contains('plate'))||nx;t.scrollIntoView({behavior:reduce?'auto':'smooth'})}:()=>scrollTo({top:0,behavior:reduce?'auto':'smooth'})}
+fb.addEventListener('click',()=>{fb.classList.remove('pulse');fbGo&&fbGo()});
+wb.addEventListener('click',()=>setWatch(!watching));
+$('#crumb').addEventListener('click',()=>setWatch(true));
+const resumeWatch=()=>{if(watchWanted&&!watching)setTimeout(()=>{if(watchWanted)setWatch(true)},1100)};
+document.addEventListener('click',e=>{if(e.target.closest('.next,#fnext'))resumeWatch()});
+['wheel','touchstart','keydown'].forEach(t=>addEventListener(t,e=>{if(watching&&!(t==='keydown'&&(e.target===wb||e.target===fb)))setWatch(false)},{passive:true}));
+$('#stop').addEventListener('click',()=>{saving=true;setTimeout(()=>saving=false,2500)});
+requestAnimationFrame(frame);
+
+// ---------- page 7 and 8 scenes
+const PARTS=[['Eyes',100,44,'Seeing. Taking in the world. Winking.'],['Mouth',100,64,'Eating, talking. Singing. Kissing.'],['Hands',34,236,'Touching and holding. Wrestling.'],['Heart',110,142,'Pumping blood. And sensing.'],['Pelvis',100,252,'Pee, poo, pleasure, baby-making. Dancing. A lot goes on here.'],['Feet',75,402,'Walking, kicking. Standing up. Leaving, when you need to.']];
+const svgPt=(svg,x,y)=>{const r=svg.getBoundingClientRect(),vb=svg.viewBox.baseVal;return{x:r.left+x/vb.width*r.width,y:r.top+y/vb.height*r.height}};
+const drawSvg=$('#draw'),bos=[...drawSvg.querySelectorAll('.bo')];
+$('#lbls7').innerHTML=PARTS.map(([n,x,y],i)=>`<text class="lbl7" x="${x<100?x-14:x===100?x+44:x+18}" y="${y+5}" text-anchor="${x<100?'end':'start'}">${n.toLowerCase()}</text>`).join('');
+const lbls=[...drawSvg.querySelectorAll('.lbl7')];
+const FX={
+ draw(o,p){ // outline draws itself, parts light up, then the camera pushes into the heart
+  const d=cl((p-.08)/.3);bos.forEach((b,i)=>{b.style.strokeDasharray='1';b.style.strokeDashoffset=1-cl(d*1.6-i*.6)});
+  const l=cl((p-.4)/.3)*PARTS.length;lbls.forEach((t,i)=>t.style.opacity=cl(l-i));
+  const z=cl((p-.74)/.26),hx=110,hy=142,h7=$('#heart7');h7.setAttribute('opacity',z>0?1:0);
+  drawSvg.style.transformOrigin=`${hx/200*100}% ${hy/420*100}%`;drawSvg.style.transform=`scale(${1+z**2.4*260})`;
+  o.sec.querySelector('.drawtxt').style.opacity=1-z*3;
+  if(z>0)return{...svgPt(drawSvg,hx,hy),s:z>.15?0:16};
+  if(l>0&&l<PARTS.length+.5){const i=Math.min(PARTS.length-1,Math.floor(l)),pt=svgPt(drawSvg,PARTS[i][1],PARTS[i][2]);return{...pt,s:14}}
+  return null},
+ bubble(o,p){ // the dot inflates into a bubble, someone walks in, the bubble fills the room
+  const h=VH(),w=vw(),A=$('#figA'),B=$('#figB'),bub=$('#bubA');
+  const fh=A.getBoundingClientRect().height||260,fw=fh*200/420,ax=w>760?w*.66:w*.45,ay=h*.68;
+  A.style.transform=`translate(${ax-fw/2}px,${ay-fh/2}px)`;
+  const R0=Math.min(w,h)*(w>760?.25:.21),g=cl((p-.06)/.22),walk=cl((p-.3)/.16),push=cl((p-.44)/.08),back=cl((p-.56)/.08),fill=cl((p-.7)/.3);
+  const edge=ax+R0;let bx=w+fw-(w+fw-(edge+fw*.55))*eio(walk)-push*R0*.35+back*R0*.35;
+  B.style.transform=`translate(${bx-fw/2}px,${ay-fh/2}px)`;
+  const dent=push*(1-back);let R=R0*eio(g);
+  const big=Math.hypot(w,h)*1.1;R=R+(big-R)*fill**2;
+  bub.style.width=bub.style.height=2*R+'px';bub.style.transform=`translate(${ax-R}px,${ay-R}px) scaleX(${1-dent*.18})`;bub.style.transformOrigin='left center';
+  bub.style.background=`rgba(0,168,107,${.32+.68*fill})`;
+  o.sec.querySelector('.bubtxt').style.opacity=1-cl((fill-.3)*3);
+  if(g<.15)return{x:ax,y:ay-fh*.1,s:16+g*120};
+  if(fill>.2)return{x:D.x,y:D.y,s:0};
+  return{x:ax,y:ay-R+(dent*6),s:14}}
+};
+scenes.forEach(o=>{o.fx=o.sec.dataset.fx;if(o.sec.dataset.b)o.b=+o.sec.dataset.b;o.dur=(o.words.length*.42+.6)/(o.b-.04)});
+
+// page 7: tap a part, say the names, body scan
+const body7=$('#body7'),bsvg=body7.querySelector('svg');let part7=0,scanIdx=-1,scanT=null;
+body7.insertAdjacentHTML('beforeend',PARTS.map(([n,x,y],i)=>`<button type="button" class="hot${x<100||n==='Mouth'?' l':''}${n==='Pelvis'?' far':''}" style="left:${x/2}%;top:${y/4.2}%" aria-pressed="${i===0}"><span>${n}</span></button>`).join(''));
+const hots=[...body7.querySelectorAll('.hot')];
+function showPart(i){part7=i;hots.forEach((h,j)=>h.setAttribute('aria-pressed',j===i));$('#job7').innerHTML=`<h3>${PARTS[i][0]}</h3><p>${PARTS[i][3]}</p>`}
+hots.forEach((h,i)=>h.addEventListener('click',()=>{stopScan();showPart(i)}));showPart(0);
+const NAMES=['vulva','vagina','clitoris','labia','penis','testicles','scrotum','anus','breasts','nipples'];
+$('#names').innerHTML=NAMES.map(n=>`<button type="button" aria-pressed="false">${n}</button>`).join('');
+$$('#names button').forEach(b=>b.addEventListener('click',()=>{b.setAttribute('aria-pressed','true');const k=$$('#names button[aria-pressed=true]').length;$('#ncount').textContent=k===10?'All ten said out loud. Now say them all again, twice. Laugh it up.':`Said out loud: ${k} of 10`}));
+function stopScan(){clearTimeout(scanT);scanIdx=-1;$('#scan').textContent='Start the body scan';$('#scanmsg').textContent=''}
+function scanStep(){scanIdx++;if(scanIdx>=PARTS.length){stopScan();$('#scanmsg').textContent='Done. Can you feel them all?';return}showPart(scanIdx);$('#scanmsg').textContent=`One slow breath on your ${PARTS[scanIdx][0].toLowerCase()}…`;scanT=setTimeout(scanStep,5500)}
+$('#scan').addEventListener('click',()=>{if(scanIdx>=0){stopScan();return}$('#scan').textContent='Stop the scan';scanStep()});
+
+// page 8: four ways bubbles meet
+const MODES={Giving:["Giving comes from a strong bubble: a real offer, made from a confident space. Both bubbles stay whole.",'Okay',30,70],Taking:["Taking is someone reaching into your space and pulling from it without asking. Your bubble goes thin.",'Not okay',31,52],Sharing:["Sharing is two strong bubbles choosing to overlap. That's friendship. Lots of happy overlap and care: that's love.",'Okay',41,59],Forcing:["Forcing is someone pushing their space over yours until you feel stuck. Never okay, never your fault.",'Never okay',23,60]};
+const setMode=b=>{$$('#modes button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#bubs').dataset.m=b.textContent.toLowerCase();const M=MODES[b.textContent];$('#mode8').textContent=M[0];const v=$('#verdict8');v.textContent=M[1];v.classList.toggle('bad',M[1]!=='Okay');$('#w8a').style.left=M[2]+'%';$('#w8b').style.left=M[3]+'%'};
+$$('#modes button').forEach(b=>b.addEventListener('click',()=>setMode(b)));setMode($('#modes button'));
+function plateTarget78(c){
+ if(c.querySelector('#body7')){
+  if(scanIdx>=0){const pt=svgPt(bsvg,PARTS[part7][1],PARTS[part7][2]);const br=(Math.sin(performance.now()/5500*Math.PI*2-Math.PI/2)+1)/2;return{...pt,s:14+br*30}}
+  return{...svgPt(bsvg,PARTS[part7][1],PARTS[part7][2]),s:14}}
+ if(c.querySelector('#bubs')){const m=$('#bubs').dataset.m,a=$('#b1').getBoundingClientRect(),b=$('#b2').getBoundingClientRect();
+  const ca={x:a.left+a.width/2,y:a.top+a.height/2},cb={x:b.left+b.width/2,y:b.top+b.height/2};
+  if(m==='sharing')return{x:(ca.x+cb.x)/2,y:ca.y,s:16};
+  if(m==='forcing')return{x:cb.x,y:cb.y-a.height*.6,s:16};
+  const t=(performance.now()%2600)/2600,e=eio(cl(t*1.4));
+  if(m==='taking'){const e2=eio(cl(t*1.2));return{x:ca.x+(cb.x-ca.x)*e2,y:ca.y,s:16-e2*6}}
+  return{x:ca.x+(cb.x-ca.x)*e,y:ca.y-Math.sin(Math.PI*e)*60,s:16}}
+ return undefined}
+
+// upright phone prompt
+try{if(sessionStorage.getItem('ybhay-upright'))$('#rotate').classList.add('gone')}catch(e){}
+$('#rotok').addEventListener('click',()=>{$('#rotate').classList.add('gone');try{sessionStorage.setItem('ybhay-upright','1')}catch(e){}});
+// contents
+const idx=$('#idx'),op=$('#open');
+op.addEventListener('click',()=>{idx.hidden=false;op.setAttribute('aria-expanded',true);$('#close').focus()});
+const shut=()=>{idx.hidden=true;op.setAttribute('aria-expanded',false);op.focus()};
+$('#close').addEventListener('click',shut);addEventListener('keydown',e=>{if(e.key==='Escape'&&!idx.hidden)shut()});
+$$('.card[data-pg]').forEach(c=>c.addEventListener('click',()=>{const n=chunks.indexOf($(`.chunk[data-page="${c.dataset.pg}"]`));if(n<0)return;idx.hidden=true;unlock(Math.max(reached,n),false);requestAnimationFrame(()=>chunks[n].scrollIntoView())}));
+
+// ---------- conversation pieces: think first, talk cards, sorters, scenarios, question jar
+$$('.think').forEach(t=>{const b=document.createElement('button');b.type='button';b.className='tgo';b.textContent="We've both guessed. Show me";b.addEventListener('click',()=>{t.closest('.plate').classList.remove('thinking');fbKey=''});t.append(b)});
+const TK='ybhay-talks',JK='ybhay-jar';let talks={},jar=[];
+try{talks=JSON.parse(localStorage.getItem(TK))||{}}catch(e){}try{jar=JSON.parse(localStorage.getItem(JK))||[]}catch(e){}
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const passes0=()=>{try{return +localStorage.getItem('ybhay-pass')||0}catch(e){return 0}};
+function tally(){let n=0,b=0;Object.values(talks).forEach(o=>{Object.keys(o).forEach(k=>{n++;if(k==='2')b++})});
+ const set=(id,v)=>{const e=$(id);if(e)e.textContent=v};set('#tTalk',n);set('#tBrave',typeof passes0==='function'?passes0():b);set('#tJar',jar.length);$('#jarn').textContent=jar.length?' '+jar.length:''}
+let passes=0;try{passes=+localStorage.getItem('ybhay-pass')||0}catch(e){}
+const ps0=t=>t.querySelector('.pass').addEventListener('click',e=>{if(e.target.textContent!=='Pass')return;e.target.textContent='Passed. No reason needed.';passes++;try{localStorage.setItem('ybhay-pass',passes)}catch(x){}tally()});
+$$('.talk').forEach((t,i)=>{const pg=t.closest('[data-page]')?.dataset.page||'x'+i,L=[['Easy',t.dataset.easy],['Deeper',t.dataset.deeper],['Brave',t.dataset.brave]];
+ t.innerHTML=`<div class="hd"><h3>Talk about it</h3><div class="lv" role="group" aria-label="Pick a level">${L.map(([n],j)=>`<button type="button" aria-pressed="${j===0}">${n}</button>`).join('')}</div></div><p class="first">Kid picks the level. ${esc(t.dataset.first||'')}</p><p class="q" aria-live="polite">${esc(L[0][1])}</p><button class="btn done" type="button" aria-pressed="false">We talked about this one</button> <button class="btn done pass" type="button">Pass</button>`;
+ ps0(t);let lv=0;const q=t.querySelector('.q'),done=t.querySelector('.done'),ps=t.querySelector('.pass'),mark=()=>{ps.textContent='Pass';const d=!!(talks[pg]&&talks[pg][lv]);done.setAttribute('aria-pressed',d);done.textContent=d?(lv===2?'Brave one done':'Talked about'):'We talked about this one'};
+ t.querySelectorAll('.lv button').forEach((b,j)=>b.addEventListener('click',()=>{lv=j;t.querySelectorAll('.lv button').forEach(x=>x.setAttribute('aria-pressed',x===b));q.textContent=L[j][1];mark()}));
+ done.addEventListener('click',()=>{talks[pg]=talks[pg]||{};talks[pg][lv]=1;try{localStorage.setItem(TK,JSON.stringify(talks))}catch(e){}mark();tally()});mark()});
+$$('.sort').forEach(s=>{const opts=s.dataset.opts.split('|'),items=JSON.parse(s.dataset.items);
+ s.innerHTML=items.map(([t])=>`<div class="it"><p>${t}</p><div class="op">${opts.map(o=>`<button type="button" aria-pressed="false">${o}</button>`).join('')}</div><p class="fb" aria-live="polite"></p></div>`).join('');
+ [...s.children].forEach((it,i)=>it.querySelectorAll('.op button').forEach(b=>b.addEventListener('click',()=>{it.querySelectorAll('.op button').forEach(x=>x.setAttribute('aria-pressed',x===b));const [,a,n]=items[i];it.classList.add('answered');it.querySelector('.fb').textContent=(b.textContent===a?'Yes. ':'Actually: '+a.toLowerCase()+'. ')+(n||'')})))});
+$$('[data-scn]').forEach(s=>s.querySelectorAll('.opts button').forEach(b=>b.addEventListener('click',()=>{s.querySelectorAll('.opts button').forEach(x=>x.setAttribute('aria-pressed',x===b));s.querySelector('.res').textContent=b.dataset.r})));
+function drawJar(){$('#jarl').innerHTML=jar.map((q,i)=>`<p><span>${esc(q)}</span><button type="button" data-i="${i}">Answered</button></p>`).join('');
+ $$('#jarl button').forEach(b=>b.addEventListener('click',()=>{jar.splice(+b.dataset.i,1);saveJar()}));
+ const l=$('#jarlist24');if(l)l.innerHTML=jar.length?jar.map(q=>`<p>${esc(q)}</p>`).join(''):'<p>Nothing in the jar. Add one with the jar button at the bottom of the screen.</p>';tally()}
+const saveJar=()=>{try{localStorage.setItem(JK,JSON.stringify(jar))}catch(e){}drawJar()};
+$('#jarbtn').addEventListener('click',()=>{const j=$('#jar');j.hidden=!j.hidden;$('#sos').hidden=true;if(!j.hidden)$('#jarin').focus()});
+$('#jarclose').addEventListener('click',()=>{$('#jar').hidden=true;$('#jarbtn').focus()});
+$('#jaradd').addEventListener('click',()=>{const v=$('#jarin').value.trim();if(!v)return;jar.push(v);$('#jarin').value='';saveJar()});
+drawJar();
+['6','10','17','20'].forEach(n=>{const p=$(`.chunk[data-page="${n}"] .pause`);const d=document.createElement('div');d.className='restp';d.innerHTML='<p>Good place to stop for today.</p><button class="btn" type="button">Save our place</button>';d.querySelector('button').addEventListener('click',e=>{$('#stop').click();e.target.textContent='Saved. See you next time.'});p.append(d)});
+$('#helpbtn').addEventListener('click',()=>{const h=$('#sos');h.hidden=!h.hidden;$('#jar').hidden=true;if(!h.hidden)$('#sosx').focus()});
+$('#sosx').addEventListener('click',()=>{$('#sos').hidden=true;$('#helpbtn').focus()});
+window.YB={FX,targets,cl,eio,vw,VH,svgPt,D,$,$$,store,live,chunks,unlock,freeze:false};
+}
