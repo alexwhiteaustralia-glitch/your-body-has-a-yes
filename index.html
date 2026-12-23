@@ -1398,7 +1398,7 @@ body.frozen *{animation-play-state:paused!important;transition:none!important}
 
 <!-- ============ 24 COMPLETION ============ -->
 <section class="chunk locked scene inter" data-fx="callback" data-b=".4" data-len="300" data-bg="#201E1F" data-fg="#F4EDE1" data-who="Together" data-crumb="Between pages">
- <div class="stick"><div class="wrap"><p class="kar">you walked into this book as you.</p><p class="kar">you're walking out as you with more choices.</p><h1 id="cbtitle" style="font-size:clamp(48px,min(12vw,13vh),120px);text-transform:lowercase;line-height:.86;letter-spacing:-.05em;margin-top:.4em;opacity:0">your body<br>has a yes<span class="stop2" style="display:inline-block;width:.2em"></span></h1></div></div>
+ <div class="stick"><div class="wrap"><p class="kar">twenty-four pages.</p><p class="kar">one thing to remember.</p><h1 id="cbtitle" style="font-size:clamp(48px,min(12vw,13vh),120px);text-transform:lowercase;line-height:.86;letter-spacing:-.05em;margin-top:.4em;opacity:0">your body<br>has a yes<span class="stop2" style="display:inline-block;width:.2em"></span></h1></div></div>
 </section>
 <style>
 .vows{list-style:none;padding:0;margin:10px 0;display:grid;gap:6px}
@@ -1408,8 +1408,6 @@ body.frozen *{animation-play-state:paused!important;transition:none!important}
 .tally{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
 .tally div{background:#141213;color:#F4EDE1;border-radius:16px;padding:14px;text-align:center}
 .tally b{display:block;font-family:"Archivo Black",sans-serif;font-size:40px;line-height:1;color:#FFE14D}
-#clapbig{width:min(240px,70vw);aspect-ratio:1;border-radius:50%;border:0;background:#FF5A36;color:#141213;font-family:"Archivo Black",sans-serif;font-size:28px;display:block;margin:12px auto}
-.conf{position:fixed;width:14px;height:14px;border-radius:50%;pointer-events:none;z-index:30}
 .jarlist{display:grid;gap:6px;margin:8px 0}
 .jarlist p{margin:0;background:rgba(0,0,0,.08);border-radius:12px;padding:8px 12px}
 </style>
@@ -1417,7 +1415,6 @@ body.frozen *{animation-play-state:paused!important;transition:none!important}
  <div class="wrap">
   <p class="pg">Page 24, closing</p>
   <h2>Completion.</h2>
-  <p style="font-size:clamp(21px,2.2vw,26px);line-height:1.35">You walked into this book as you.<br>You're walking out as you with more choices.</p>
   <div class="fx">
    <p style="margin:0">Kid reads each one out loud. Tap it once it's said.</p>
    <ul class="vows" id="vows"></ul>
@@ -1433,10 +1430,7 @@ body.frozen *{animation-play-state:paused!important;transition:none!important}
     <button type="button" aria-pressed="false"><strong>Grown-up</strong><span>Ask me anything, any time. I won't freak out.</span></button>
     <button type="button" aria-pressed="false"><strong>Both</strong><span>Thank you, body.</span></button>
    </div>
-   <button id="clapbig" type="button">One last clap</button>
-   <p id="donemsg" aria-live="polite" style="text-align:center;font-family:'Archivo Black';font-size:28px"></p>
    <div class="talk" data-easy="What was your favourite page?" data-deeper="What's one thing you'll remember from this?" data-brave="What's one question you still have? Put it in the jar." data-first="Kid first."></div>
-   <p style="margin-top:14px">Next check-up: ask the doctor one question yourself.</p>
    <button class="next" type="button">Where to get help</button>
   </div>
  </div>
@@ -1465,13 +1459,37 @@ body.frozen *{animation-play-state:paused!important;transition:none!important}
   </div>
   <div class="wipebox" style="margin-top:18px"><p class="small">Names, jar questions and your place are saved on this device only.</p><button class="wipeall" type="button">Clear everything</button></div>
   <p style="margin-top:16px" class="small">For grown-ups: <a style="color:#FFE14D" href="https://sexedrescue.com">sexedrescue.com</a> · <a style="color:#FFE14D" href="https://www.esafety.gov.au/parents">esafety.gov.au/parents</a></p>
-  <div class="pause"><button class="btn" type="button" id="tostart">Back to the start</button></div>
+  <div class="pause"><button class="next" type="button">One last clap</button></div>
  </div>
 </section>
 <div class="scene" style="padding-bottom:1px"><footer class="wrap">
   <p>If something feels wrong and you need to talk to someone now, Kids Helpline is free, any time, any reason: <strong><a href="tel:1800551800">1800 55 1800</a></strong> or <a href="https://kidshelpline.com.au">kidshelpline.com.au</a>.</p>
   <p class="small">Your Body Has a Yes, by Alex White. Also a printed book.</p>
  </footer></div>
+
+<!-- ============ THE ENDING: ONE LAST CLAP (no page number) ============ -->
+<style>
+@media (max-height:520px){#cbtitle{font-size:11.5vh!important;margin-top:.1em!important}}
+#end{height:100svh;padding:0!important;overflow:hidden;text-align:center}
+#enddisc{position:absolute;left:-100px;top:-100px;width:200px;height:200px;border-radius:50%;background:#FF5A36;will-change:transform}
+#endcov{position:absolute;inset:0;background:#FF5A36;opacity:0}
+#endconf{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#endtxt{position:absolute;left:24px;right:24px;top:max(84px,14svh)}
+#end #endsay{font-size:clamp(32px,min(6vw,11svh),84px)!important;margin:0!important;line-height:1}
+#endsub{font-size:clamp(20px,min(2.6vw,5.6svh),32px);margin:.4em 0 0!important}
+#endclap{position:absolute;inset:0;width:100%;border:0;background:transparent;cursor:pointer}
+#endclap:focus-visible{outline:4px solid #F4EDE1;outline-offset:-10px}
+#endclap[hidden]{display:none}
+#endbye{position:absolute;inset:0 24px 12svh;display:grid;align-content:center;visibility:hidden;font-size:clamp(28px,min(4.6vw,10svh),66px);line-height:1.2}
+#endbye p{margin:0!important}#endstop{display:inline-block;width:.24em}
+body.ending:not(.ended) #fnext,body.ending #watch,body.ending #stop,body.ending #jarbtn{display:none}
+</style>
+<section class="chunk locked plate" id="end" data-enter="cut" data-bg="#201E1F" data-fg="#F4EDE1" data-who="Together" data-crumb="One last clap" style="--pb:#201E1F;--pf:#F4EDE1">
+ <div id="enddisc" aria-hidden="true"></div><div id="endcov" aria-hidden="true"></div><canvas id="endconf" aria-hidden="true"></canvas>
+ <div id="endtxt" aria-live="polite"><h2 id="endsay">Rub your hands together.</h2><p id="endsub"></p></div>
+ <div id="endbye"><p data-t="You walked into this book as you."></p><p data-t="You're walking out as you with more choices"><span id="endstop" aria-hidden="true"></span></p></div>
+ <button id="endclap" type="button" aria-label="Clap"></button>
+</section>
 
 <style>
 #hudbg{position:fixed;top:0;left:0;right:0;height:76px;z-index:6;pointer-events:none;background:linear-gradient(var(--hb) 58%,transparent);transition:background .6s}
