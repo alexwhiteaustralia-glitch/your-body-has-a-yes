@@ -68,6 +68,7 @@ FX.strike=(o,p)=>{const k0=cl((p-.34)/.46)*SWAPS.length;let tgt=null;
  bn.addEventListener('click',pick);
  targets.push(c=>{if(!c.contains(wrap))return;const t=wrap._t;if(!t)return hide;const r=t.getBoundingClientRect();return onScreen(r)?{x:r.left-12,y:r.top+r.height/2,s:12}:hide});
 });
+$('#clitgo').addEventListener('click',e=>{const on=$('#clitbox').classList.toggle('on');e.currentTarget.setAttribute('aria-pressed',on);e.currentTarget.textContent=on?'Hide the inside':"Show what's inside";$('#clitbox .clitans').hidden=!on});
 const SHARE=[['Nipples',1],['Belly button',1],['Urethra',1],['Anus',1],['Pubic hair',1],['Uterus',0],['Testicles',0],['Bottom',1]];
 const sh=$('#share12');sh.className='goods';
 sh.innerHTML=SHARE.map(([n])=>`<button type="button" aria-pressed="false">${n}</button>`).join('')+'<p id="sharemsg" style="flex-basis:100%;margin:4px 0 0;font-style:italic" aria-live="polite"></p>';

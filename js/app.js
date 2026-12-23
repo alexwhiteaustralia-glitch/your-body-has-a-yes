@@ -229,7 +229,7 @@ const FX={
   if(fill>.2)return{x:D.x,y:D.y,s:0};
   return{x:ax,y:ay-R+(dent*6),s:14}}
 };
-scenes.forEach(o=>{o.fx=o.sec.dataset.fx;if(o.sec.dataset.b)o.b=+o.sec.dataset.b;o.dur=(o.words.length*.42+.6)/(o.b-.04)});
+scenes.forEach(o=>{o.fx=o.sec.dataset.fx;if(o.sec.dataset.b)o.b=+o.sec.dataset.b;o.dur=(o.words.length*.31+.45)/(o.b-.04)});
 
 // page 7: tap a part, say the names, body scan
 const body7=$('#body7'),bsvg=body7.querySelector('svg');let part7=0,scanIdx=-1,scanT=null;
