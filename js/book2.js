@@ -52,9 +52,9 @@ FX.loop=(o,p)=>{
  return d>0?{...pt,s:p>.7?22:16}:null};
 const CRIT={You:[STAGES,"You're here: puberty. And you're the only one on this list who gets CHOICE about what comes next."],Sunflower:[['seed','sprout','bud','flower','new seeds','wilts'],"A sunflower runs its whole loop in about one summer."],Salmon:[['egg','fry','smolt','ocean adult','swims home','spawns'],"Salmon swim all the way back to the river they hatched in."],Puppy:[['newborn','puppy','teen dog','adult','maybe puppies','old dog'],"Dogs hit their puberty at around six months to a year old."]};
 const l9=$('#loop9l'),l9s=$('#loop9');
-function drawLoop(k){const [st,msg]=CRIT[k];l9.innerHTML=st.map((s,i)=>{const a=(i*60-90)*Math.PI/180,x=Math.cos(a)*120,y=Math.sin(a)*120;return`<circle cx="${x}" cy="${y}" r="${i===2?14:9}" fill="${i===2?'#FFE14D':'#F4EDE1'}"/><text x="${Math.cos(a)*152}" y="${Math.sin(a)*(Math.abs(x)<10?160:144)+9}" text-anchor="${Math.abs(x)<10?'middle':x>0?'start':'end'}" font-family="Archivo Black" font-size="25" fill="#F4EDE1">${s}</text>`}).join('');$('#critmsg').textContent=msg}
+function drawLoop(k){const [st,msg]=CRIT[k],art=(window.YBloop||{})[k];l9.innerHTML=st.map((s,i)=>{const a=(i*60-90)*Math.PI/180,x=Math.cos(a)*120,y=Math.sin(a)*120,mid=Math.abs(x)<10;return`<circle cx="${x}" cy="${y}" r="35" fill="${i===2?'#FFE14D':'#F4EDE1'}"/><g transform="translate(${x} ${y})" fill="none" stroke="#141213" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">${art?art[i]:''}</g><text x="${mid?0:x+(x>0?42:-42)}" y="${mid?(y<0?y-44:y+60):y+9}" text-anchor="${mid?'middle':x>0?'start':'end'}" font-family="Archivo Black" font-size="25" fill="#F4EDE1">${s}</text>`}).join('');$('#critmsg').textContent=msg}
 $$('#crit button').forEach(b=>b.addEventListener('click',()=>{$$('#crit button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawLoop(b.textContent)}));drawLoop('You');
-targets.push(c=>{if(!c.querySelector('#loop9'))return;const a=(120-90)*Math.PI/180,pt=svgPt(l9s,Math.cos(a)*120+340,Math.sin(a)*120+196);return{...pt,s:12}});
+targets.push(c=>{if(!c.querySelector('#loop9'))return;const a=(120-90)*Math.PI/180,pt=svgPt(l9s,Math.cos(a)*76+352,Math.sin(a)*76+206);return{...pt,s:12}});
 
 /* ---------- 10 lights on ---------- */
 const SW10=['hair','sweat','moods','voice','crushes'];
@@ -318,6 +318,11 @@ FX.road=(o,p)=>{const d=cl((p-.3)/.28),r=$('#roadsvg').getBoundingClientRect();
  const x=r.left+r.width*(.02+pos*.192),y=r.top+r.height/2-(f>=.55&&i<5?Math.sin(Math.PI*ff)*22:0);
  return{x,y,s:18}};
 $('#road').innerHTML=STOPS.map((s,i)=>`<li><button type="button">${s}<small>stop ${i+1}</small></button></li>`).join('');
+// the road itself, drawn to fit however tall the signs come out
+const roadArt=()=>{const q=$('.road').getBoundingClientRect(),W=q.width,H=q.height;if(!W)return;const pts=$$('#road li').map((l,i)=>[W*(i%2?.2:.8),l.offsetTop+l.offsetHeight/2+$('#road').offsetTop]);
+ let d=`M${W*.8} -20 L${pts[0]}`;for(let i=1;i<pts.length;i++){const [a,b]=pts[i-1],[x,y]=pts[i],m=(b+y)/2;d+=` C${a} ${m+8} ${x} ${m-8} ${x} ${y}`}d+=` V${H+20}`;
+ $('#roadart').setAttribute('viewBox',`0 0 ${W} ${H}`);$('#roadart').innerHTML=`<rect width="${W}" height="${H}" fill="#8FCB2B"/><path d="${d}" fill="none" stroke="#141213" stroke-width="58"/><path d="${d}" fill="none" stroke="#4A4446" stroke-width="50"/><path d="${d}" fill="none" stroke="#F4EDE1" stroke-width="4" stroke-dasharray="16 14"/>`};
+new ResizeObserver(roadArt).observe($('.road'));
 let stopI=-1;
 function goStop(i,rushed){stopI=i;$$('#road button').forEach((b,j)=>{b.toggleAttribute('aria-current',j===i);if(j===i)b.setAttribute('aria-current','step');b.classList.toggle('past',j<i)});
  const box=$('#rcheck');box.style.background=rushed?'#D62D20':'#141213';
@@ -325,7 +330,7 @@ function goStop(i,rushed){stopI=i;$$('#road button').forEach((b,j)=>{b.toggleAtt
  box.querySelectorAll('.opts button').forEach(b=>b.addEventListener('click',()=>{const m={Yes:'Good to know. That can change too.',No:'That\'s a full answer. You never need a reason.','Not yet':'That\'s your stop for now, and that\'s fine. Stops can be years apart.'};box.querySelector('.opts').outerHTML=`<p style="margin:8px 0 0">${m[b.textContent]}</p>`}))}
 $$('#road button').forEach((b,i)=>b.addEventListener('click',()=>goStop(i)));
 $('#rush').addEventListener('click',()=>goStop(5,true));
-targets.push(c=>{if(!c.querySelector('#road'))return;const b=$$('#road button')[Math.max(0,stopI)],r=b.getBoundingClientRect();return onScreen(r)?{x:r.left+12,y:r.top+r.height/2,s:stopI<0?0:14}:hide});
+targets.push(c=>{if(!c.querySelector('#road'))return;const i=Math.max(0,stopI),b=$$('#road button')[i],r=b.getBoundingClientRect(),q=$('.road').getBoundingClientRect();return onScreen(r)?{x:q.left+q.width*(i%2?.2:.8),y:r.top+r.height/2,s:22}:hide});
 
 /* ---------- 20 FRIES ---------- */
 const FR={F:'Freely given. No pressure, no guilt trips, no "if you liked me you would".',R:'Reversible. You can change your mind at any time, even halfway through.',I:'Informed. You know what you\'re agreeing to.',E:'Enthusiastic. A clear, happy yes. Not silence, not "I guess".',S:'Specific. Yes to one thing isn\'t yes to everything.'};

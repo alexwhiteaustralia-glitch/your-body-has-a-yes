@@ -258,7 +258,7 @@ scenes.forEach(o=>{o.fx=o.sec.dataset.fx;if(o.sec.dataset.b)o.b=+o.sec.dataset.b
 
 // page 7: tap a part, say the names, body scan
 const body7=$('#body7'),bsvg=body7.querySelector('svg');let part7=0,scanIdx=-1,scanT=null;
-body7.insertAdjacentHTML('beforeend',PARTS.map(([n,x,y],i)=>`<button type="button" class="hot${x<100||n==='Mouth'?' l':''}${n==='Pelvis'?' far':''}" style="left:${x/2}%;top:${y/4.2}%" aria-pressed="${i===0}"><span>${n}</span></button>`).join(''));
+body7.insertAdjacentHTML('beforeend',PARTS.map(([n,x,y],i)=>`<button type="button" class="hot${n==='Mouth'?' lfar':x<100?' l':''}${n==='Pelvis'||n==='Eyes'?' far':n==='Heart'?' xfar':''}" style="left:${x/2}%;top:${y/4.2}%" aria-pressed="${i===0}"><span>${n}</span></button>`).join(''));
 const hots=[...body7.querySelectorAll('.hot')];
 function showPart(i){part7=i;hots.forEach((h,j)=>h.setAttribute('aria-pressed',j===i));$('#job7').innerHTML=`<h3>${PARTS[i][0]}</h3><p>${PARTS[i][3]}</p>`}
 hots.forEach((h,i)=>h.addEventListener('click',()=>{stopScan();showPart(i)}));showPart(0);
@@ -311,9 +311,6 @@ $$('.talk').forEach((t,i)=>{const pg=t.closest('[data-page]')?.dataset.page||'x'
  ps0(t);let lv=0;const q=t.querySelector('.q'),done=t.querySelector('.done'),ps=t.querySelector('.pass'),mark=()=>{ps.textContent='Pass';const d=!!(talks[pg]&&talks[pg][lv]);done.setAttribute('aria-pressed',d);done.textContent=d?(lv===2?'Brave one done':'Talked about'):'We talked about this one'};
  t.querySelectorAll('.lv button').forEach((b,j)=>b.addEventListener('click',()=>{lv=j;t.querySelectorAll('.lv button').forEach(x=>x.setAttribute('aria-pressed',x===b));q.textContent=L[j][1];mark()}));
  done.addEventListener('click',()=>{talks[pg]=talks[pg]||{};talks[pg][lv]=1;try{localStorage.setItem(TK,JSON.stringify(talks))}catch(e){}mark();tally()});mark()});
-$$('.sort').forEach(s=>{const opts=s.dataset.opts.split('|'),items=JSON.parse(s.dataset.items);
- s.innerHTML=items.map(([t])=>`<div class="it"><p>${t}</p><div class="op">${opts.map(o=>`<button type="button" aria-pressed="false">${o}</button>`).join('')}</div><p class="fb" aria-live="polite"></p></div>`).join('');
- [...s.children].forEach((it,i)=>it.querySelectorAll('.op button').forEach(b=>b.addEventListener('click',()=>{it.querySelectorAll('.op button').forEach(x=>x.setAttribute('aria-pressed',x===b));const [,a,n]=items[i];it.classList.add('answered');it.querySelector('.fb').textContent=(b.textContent===a?'Yes. ':'Actually: '+a.toLowerCase()+'. ')+(n||'')})))});
 $$('[data-scn]').forEach(s=>s.querySelectorAll('.opts button').forEach(b=>b.addEventListener('click',()=>{s.querySelectorAll('.opts button').forEach(x=>x.setAttribute('aria-pressed',x===b));s.querySelector('.res').textContent=b.dataset.r})));
 function drawJar(){$('#jarl').innerHTML=jar.map((q,i)=>`<p><span>${esc(q)}</span><button type="button" data-i="${i}">Answered</button></p>`).join('');
  $$('#jarl button').forEach(b=>b.addEventListener('click',()=>{jar.splice(+b.dataset.i,1);saveJar()}));

@@ -314,6 +314,12 @@ button{font:inherit;color:inherit;cursor:pointer}
 .big details[open] summary::after{content:"–"}
 .big dl{margin:0 0 16px;display:grid;grid-template-columns:7em 1fr;gap:6px 12px}
 .big dt{font-style:italic;opacity:.75}.big dd{margin:0}
+#vol5{--lv:1;position:relative;height:118px;margin:0 0 12px;display:grid;place-items:center;background:rgba(0,0,0,.25);border-radius:18px;overflow:hidden}
+#vol5 .bars{position:absolute;inset:10px 16px;display:flex;gap:5px;align-items:center}
+#vol5 i{flex:1;height:calc(8% + 92%*var(--h)*var(--lv));background:#FFE14D;opacity:.38;border-radius:6px;transition:height .6s cubic-bezier(.3,1.4,.5,1)}
+#vol5 b{position:relative;font-family:"Archivo Black",sans-serif;font-weight:400;line-height:1;text-transform:uppercase;font-size:calc(22px + 48px*var(--lv));transition:font-size .6s cubic-bezier(.3,1.4,.5,1)}
+@media (prefers-reduced-motion:no-preference){#vol5 i{animation:hum .5s var(--d) infinite alternate ease-in-out}@keyframes hum{to{scale:1 .72}}}
+@media (min-width:760px) and (max-width:959px){#vol5 b{font-size:calc(18px + 34px*var(--lv))}}
 .loud{margin-top:30px}
 .loud ol{list-style:none;padding:0;margin:12px 0;display:grid;gap:6px}
 .loud li{border:2px solid var(--sun);border-radius:14px;overflow:hidden;transition:background .3s}
@@ -330,16 +336,18 @@ button{font:inherit;color:inherit;cursor:pointer}
  <div class="wrap">
   <p class="pg">Page 5, big feelings</p>
   <h2>Big feelings.</h2>
-  <p>Four that show up a lot around your age. Open one at a time.</p>
-  <div class="fx"><div class="big" id="big"></div>
+  <p>Four that show up a lot around your age. Tap one to hear what it's for.</p>
+  <div class="fx"><div id="vol5" aria-hidden="true"></div><div class="big" id="big"></div>
 </div>
   <div class="loud">
    <h3 style="font-size:24px">When one gets loud</h3>
-   <p>Pick a feeling that's around right now, even a small one. Tap each step in turn. Takes about thirty seconds.</p>
+   <p>Pick a feeling that's around right now, even a small one. Each step turns it down a notch. Still loud at the end? That's okay. Go round again.</p>
    <ol id="loud"></ol>
    <div class="stage" id="stage5" aria-live="polite" hidden><div id="breath" hidden></div><p id="scue"></p></div>
   </div>
   <div class="pause">
+   <h3>Try this</h3>
+   <p>Grown-up first. Pick something that annoyed you today and do all five steps out loud. Kid holds the volume. Then swap.</p>
    <div class="talk" data-easy="Which big feeling visits you most?" data-deeper="What helps it pass? What makes it worse?" data-brave="Grown-up, what's one time a big feeling got the better of you? What happened next?" data-first="Kid first."></div>
    <button class="next" type="button">Ready for page 6</button> <button class="next skip" type="button">Skip for now</button>
   </div>
@@ -427,7 +435,8 @@ footer a{color:var(--sun)}
 .hot{position:absolute;width:48px;height:48px;margin:-24px 0 0 -24px;border-radius:50%;border:2px dashed rgba(244,237,225,.6);background:transparent}
 .hot[aria-pressed=true]{border:2px solid #F4EDE1;background:rgba(244,237,225,.14)}
 .hot span{position:absolute;left:54px;top:12px;white-space:nowrap;font-family:"Archivo Black",sans-serif;font-size:14px}
-.hot.l span{left:auto;right:54px}.hot.far span{left:86px}
+.hot.l span{left:auto;right:54px}.hot.far span{left:86px}.hot.lfar span{left:auto;right:76px}.hot.xfar span{left:92px}
+@media (max-width:959px){.p7row{flex-direction:column!important;grid-template-columns:none!important;align-items:center}.p7row #job7{width:100%!important;max-width:none!important;min-height:0;margin-top:10px}}
 #job7{min-height:6.2em;background:rgba(0,0,0,.22);border-radius:18px;padding:16px 20px;margin-top:0}
 #job7 h3{font-size:24px;margin-bottom:4px}
 .names{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
@@ -459,7 +468,7 @@ footer a{color:var(--sun)}
   <div class="pause">
    <h3>Try this: body scan</h3>
    <p>Not the names above: six places on the body. Eyes, mouth, hands, heart, pelvis, feet. Follow the dot, take one slow breath on each, and just notice. Change nothing.</p>
-   <div class="scanrow"><button class="go" type="button" id="scan" style="margin:0">Start the body scan</button><span id="scanmsg" aria-live="polite"></span></div>
+   <div class="scanrow"><button class="go" type="button" id="scan" style="margin:0;color:#F4EDE1">Start the body scan</button><span id="scanmsg" aria-live="polite"></span></div>
    <div class="talk" data-easy="Which real name feels hardest to say?" data-deeper="Grown-up, what words were you taught as a kid?" data-brave="What would help you feel more at home in your body?" data-first="Kid first."></div>
    <button class="next" type="button">Ready for page 8</button> <button class="next skip" type="button">Skip for now</button>
   </div>
@@ -550,15 +559,21 @@ footer a{color:var(--sun)}
 .talk .done{margin-top:2px!important;padding:6px 14px!important;min-height:38px!important;font-size:15px}
 .talk .first{margin:4px 0 0;font-size:15px}
 .talk .done[aria-pressed=true]::after{content:" ✓"}
-.sort{display:grid;gap:8px;margin:14px 0}
-.sort .it{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;align-items:center;background:rgba(0,0,0,.1);border-radius:14px;padding:10px 12px}
-.sort .it p{margin:0}
+.sort{background:#141213;color:#F4EDE1;border-radius:22px;overflow:hidden;margin:12px 0}
+.dst{display:block;width:100%;height:auto;max-height:min(34vh,230px);background:var(--ds,rgba(255,255,255,.14))}
+.dst .tx{font-family:"Archivo Black",sans-serif;fill:#F4EDE1;text-anchor:middle}
+.dst .shove{transition:transform .4s,opacity .3s}
+.dcard{padding:14px 18px 16px}.dcard p{margin:0}
+.dq:focus{outline:0}.dq{font-family:"Archivo Black",sans-serif;font-size:21px;line-height:1.2;min-height:2.4em;margin-bottom:8px!important}
+.dnav{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:15px}.dnx{border:0;background:#FF5A36;color:#141213;border-radius:999px;padding:8px 20px;min-height:44px;font-weight:700}
+@media (prefers-reduced-motion:no-preference){.flap{animation:flap .5s infinite alternate}@keyframes flap{to{scale:.78 1}}.ring14{animation:ring14 .18s infinite alternate}@keyframes ring14{from{rotate:-7deg}to{rotate:7deg}}.wob{animation:wob .5s infinite alternate ease-in-out}@keyframes wob{from{transform:rotate(-8deg)}to{transform:rotate(8deg)}}.stmp{transform-origin:240px 100px;animation:stmp .3s cubic-bezier(.3,1.5,.5,1) both}@keyframes stmp{from{transform:scale(2.2) rotate(8deg);opacity:0}to{transform:rotate(-8deg)}}.shout{animation:wob0 .4s infinite alternate}@keyframes wob0{to{opacity:.35}}}
+@media (prefers-reduced-motion:reduce){.stmp{transform-origin:240px 100px;transform:rotate(-8deg)}}
+@media (max-height:520px){.dst{max-height:36vh}.dq{font-size:18px}.dcard{padding:10px 14px 12px}}
 .sort .op{display:flex;gap:6px;flex-wrap:wrap}
 @media (max-height:520px){#turn b{font-size:13px}#turn button{font-size:13px;padding:6px 8px}#fnext{padding:10px 18px;min-height:46px;font-size:16px}}
-.sort .op button{border:2px solid currentColor;background:transparent;border-radius:999px;padding:6px 12px;min-height:40px;font-size:15px;font-weight:600}
-.sort .op button[aria-pressed=true]{background:var(--pf);color:var(--pb)}
-.sort .fb{grid-column:1/-1;font-size:15px;font-style:italic;margin:0;display:none}
-.sort .it.answered .fb{display:block}
+.sort .op button{border:2px solid currentColor;background:transparent;border-radius:999px;padding:6px 14px;min-height:44px;font-size:15px;font-weight:600}
+.sort .op button[aria-pressed=true]{background:#F4EDE1;color:#141213}
+.sort .fb{font-size:16px;font-style:italic;line-height:1.35;min-height:2.7em;margin-top:8px!important}
 .cards2{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
 .cards2>div{background:rgba(0,0,0,.12);border-radius:16px;padding:14px 16px}
 .cards2 h4{font-family:"Archivo Black",sans-serif;font-weight:400;font-size:19px;margin:0 0 6px}
@@ -579,7 +594,7 @@ footer a{color:var(--sun)}
  </div>
 </section>
 <style>
-#loop9{width:min(540px,100%);display:block;margin:0 auto}
+@media (max-width:959px){#loop9 text{font-size:30px}}#loop9{overflow:visible}#loop9{width:min(580px,100%);display:block;margin:0 auto}
 .crit{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0}
 .crit button{border:2px solid #F4EDE1;background:transparent;border-radius:999px;padding:8px 16px;min-height:44px;font-weight:600}
 .crit button[aria-pressed=true]{background:#F4EDE1;color:#3D1C5C}
@@ -592,7 +607,7 @@ footer a{color:var(--sun)}
   <div class="think"><p class="tl">Think first. Both guess out loud.</p><p class="tq">What do you reckon puberty is actually for?</p><p class="ta">Short answer: it's your body switching on adult mode, so one day you could make new life if you choose to. Read on.</p></div>
   <p>You're an animal: a walking, talking body with a big brain on top, built to grow, explore, connect and maybe make new life. Every living thing runs the same loop.</p>
   <div class="fx">
-   <svg id="loop9" viewBox="-340 -196 680 392" role="img" aria-label="The life loop"><circle r="120" fill="none" stroke="#F4EDE1" stroke-width="3" stroke-dasharray="6 8"/><g id="loop9l"></g></svg>
+   <svg id="loop9" viewBox="-352 -206 704 412" role="img" aria-label="The life loop"><circle r="120" fill="none" stroke="#F4EDE1" stroke-width="3" stroke-dasharray="6 8"/><g id="loop9l"></g></svg>
    <div class="crit" id="crit" role="group" aria-label="Pick a living thing"><button type="button" aria-pressed="true">You</button><button type="button" aria-pressed="false">Sunflower</button><button type="button" aria-pressed="false">Salmon</button><button type="button" aria-pressed="false">Puppy</button></div>
    <p id="critmsg" aria-live="polite" style="text-align:center"></p>
   </div>
@@ -616,13 +631,16 @@ footer a{color:var(--sun)}
  </div>
 </section>
 <style>
-.board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.lit{display:grid;grid-template-columns:minmax(0,.36fr) minmax(0,1fr);gap:14px;align-items:center}.lit svg{width:100%;height:auto;max-height:400px;display:block}.lamp{opacity:0;transition:opacity .35s}.lamp.on{opacity:1}
+.board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+@media (max-width:959px){.board{gap:5px}.lit{gap:8px;grid-template-columns:minmax(0,.3fr) minmax(0,1fr)}.board .sw{font-size:14px!important;padding:8px 2px 9px!important;min-height:78px!important}}
 .board .sw{grid-template-columns:minmax(0,1fr);margin:0;font-size:16px;line-height:1.15;border:3px solid #141213;background:#FFFFFF;border-radius:16px;padding:10px 6px 12px;min-height:96px;display:grid;justify-items:center;gap:6px;font-weight:600}
 .board .sw i{display:block;width:26px;height:44px;border-radius:13px;background:#141213;position:relative}
 .board .sw i::after{content:"";position:absolute;left:4px;right:4px;bottom:4px;height:16px;border-radius:9px;background:#F4EDE1;transition:transform .25s}
 .board .sw[aria-pressed=true]{background:#FFE14D;box-shadow:0 0 0 4px #FFE14D,0 0 28px #FFE14D}
 .board .sw[aria-pressed=true] i::after{transform:translateY(-20px);background:#FF5A36}
 #swinfo{min-height:5.4em;background:#141213;color:#F4EDE1;border-radius:18px;padding:16px 18px;margin-top:12px}
+.aircon{background:#141213;color:#F4EDE1;border-radius:20px;padding:16px 18px;margin:12px 0}.aircon p{margin:0}.aircon svg{display:block;width:min(100%,300px);margin:6px auto 8px}#airb{display:flex;flex-wrap:wrap;gap:6px}#airb button{border:2px solid #F4EDE1;background:transparent;border-radius:999px;padding:6px 14px;min-height:44px;font-weight:600}#airb button[aria-pressed=true]{background:#F4EDE1;color:#141213}#airm{margin-top:10px!important;font-style:italic;min-height:2.8em}
 .hairs{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:12px 0}
 .hairs span{background:rgba(0,0,0,.1);border-radius:12px;padding:8px 12px;font-size:16px}
 .hb{display:grid;gap:10px;margin-top:12px}
@@ -637,8 +655,8 @@ footer a{color:var(--sun)}
   <div class="think"><p class="tl">Think first. Both guess out loud.</p><p class="tq">What age is "normal" for puberty to start?</p><p class="ta">Usually somewhere between 8 and 14, so friends the same age can be years apart. See a GP, just to check, if it starts before 8 for girls or 9 for boys, or there's no sign of it by 13 for girls or 14 for boys.</p></div>
   <p>Puberty is your body lighting up: hormones flicking switches and turning on new systems, on your own timeline.</p>
   <div class="fx">
-   <p style="margin:0 0 8px">Flick a switch to see what it turns on.</p>
-   <div class="board" id="board"></div>
+   <p style="margin:0 0 8px">Flick a switch and see where it lights up.</p>
+   <div class="lit"><svg id="lit10" viewBox="112 -8 176 408" role="img" aria-label="A plain body outline. Spots light up as you flick the switches."></svg><div class="board" id="board"></div></div>
    <div id="swinfo" aria-live="polite">Every body gets most of these. Not all at once, and not in the same order.</div>
   </div>
   <h3 style="font-size:22px;margin-top:22px">Hair: an incomplete field guide</h3>
@@ -723,7 +741,6 @@ footer a{color:var(--sun)}
    <p class="small" style="margin-top:8px">All drawn from grown-up bodies. Yours is still growing, and there's no right way to look.</p>
    <p class="small" style="margin-top:8px">Game: hide the labels. Grown-up reads the word, kid points to it. Swap.</p>
   </div>
-  <p class="factx"><strong>Three holes, not one.</strong> Urethra for wee, vagina for periods, anus for poo.</p>
   <p class="factx"><strong>The clitoris is an iceberg.</strong> The tip you can see is about the size of a pea. The rest is hiding. <button class="btn peek" type="button" id="clitpeek">See the rest</button></p>
   <p>Some parts feel ticklish, some feel private. That private feeling is your bubble talking.</p>
   <div class="pause">
@@ -769,7 +786,10 @@ footer a{color:var(--sun)}
    <div class="game" data-game="m"><button class="btn" type="button" data-act="hide">Hide the labels</button><span class="w2" hidden></span><button class="btn" type="button" data-act="show" hidden>Show me</button><button class="btn" type="button" data-act="next" hidden>Next word</button></div>
    <p class="small" style="margin-top:8px">All drawn from grown-up bodies. Yours is still growing, and there's no right way to look.</p>
   </div>
-  <p class="factx"><strong>Built-in air-con.</strong> Cold? The scrotum pulls them up. Hot? Down they drop. Cold swim, everything shrinks. Normal.</p>
+  <div class="aircon"><p><strong>Built-in air-con.</strong> The scrotum does the temperature control by itself. Try it.</p>
+   <svg id="air12" viewBox="0 0 300 180" role="img" aria-label="Cutaway of a scrotum moving up when cold and down when hot"></svg>
+   <div id="airb" role="group" aria-label="Pick a temperature"><button type="button" data-k="cold">Cold swim</button><button type="button" data-k="mild">Normal day</button><button type="button" data-k="hot">Hot bath</button></div>
+   <p id="airm" aria-live="polite"></p></div>
   <div class="pause">
    <h3>Try this</h3>
    <p>Spot what both maps share. Tap the ones you find.</p>
@@ -873,14 +893,14 @@ footer a{color:var(--sun)}
   <div class="think"><p class="tl">Think first. Both guess out loud.</p><p class="tq">Nervous-excited and uncomfortable can feel the same at first. How could you tell them apart?</p><p class="ta">Butterflies lean in: curious, giggly, wanting a bit more. Alarm bells want out: shrinking, going quiet, wanting to move away.</p></div>
   <p>Both make your heart race and your palms may sweat. The difference is which way your body leans.</p>
   <div class="fx">
-   <p style="margin:0">Sort the feelings. Leaning in, or wanting out?</p>
-   <div class="sort" data-opts="Leaning in|Wanting out|Could be both" data-items='[["Warm cheeks","Leaning in",""],["Tight throat or guts","Wanting out",""],["Heart racing","Could be both","That is why you check the rest of your body."],["Giggly","Leaning in",""],["Going quiet, shrinking","Wanting out",""],["Sweaty palms","Could be both","Same again. Look for leaning in or wanting out."],["Wanting a bit more","Leaning in",""],["Wanting to move away","Wanting out",""]]'></div>
+   <p style="margin:0">Which way does the body lean? Decide together, then tap.</p>
+   <div class="sort" data-stage="lean" data-opts="Leaning in|Wanting out|Could be both" data-items='[["Warm cheeks","Leaning in",""],["Tight throat or guts","Wanting out",""],["Heart racing","Could be both","That is why you check the rest of your body."],["Giggly","Leaning in",""],["Going quiet, shrinking","Wanting out",""],["Sweaty palms","Could be both","Same again. Look for leaning in or wanting out."],["Wanting a bit more","Leaning in",""],["Wanting to move away","Wanting out",""]]'></div>
+   <p style="margin-bottom:4px"><strong>Today's weather report.</strong> Pick one each, about anything. Then say why.</p>
+   <p class="wxl">Kid</p><div class="wx" data-who="kid"><button type="button" aria-pressed="false">Sunny</button><button type="button" aria-pressed="false">Cloudy</button><button type="button" aria-pressed="false">Stormy</button><button type="button" aria-pressed="false">Foggy</button></div>
+   <p class="wxl">Grown-up</p><div class="wx" data-who="grown"><button type="button" aria-pressed="false">Sunny</button><button type="button" aria-pressed="false">Cloudy</button><button type="button" aria-pressed="false">Stormy</button><button type="button" aria-pressed="false">Foggy</button></div>
   </div>
   <p><strong>Crushes are your body practising.</strong> You might feel one for a friend, a celebrity, anyone, of any gender. You don't have to do anything about it. Feeling it is enough. And you don't have to know who you like yet.</p>
   <p>If a feeling gets stormy, you can talk about it, wait it out, or ignore it completely. Maybe it's sunny. All allowed.</p>
-  <p style="margin-bottom:4px"><strong>Today's weather report.</strong> Pick one each, about anything. Then say why.</p>
-  <p class="wxl">Kid</p><div class="wx" data-who="kid"><button type="button" aria-pressed="false">Sunny</button><button type="button" aria-pressed="false">Cloudy</button><button type="button" aria-pressed="false">Stormy</button><button type="button" aria-pressed="false">Foggy</button></div>
-  <p class="wxl">Grown-up</p><div class="wx" data-who="grown"><button type="button" aria-pressed="false">Sunny</button><button type="button" aria-pressed="false">Cloudy</button><button type="button" aria-pressed="false">Stormy</button><button type="button" aria-pressed="false">Foggy</button></div>
   <div class="pause">
    <h3>Try this during a rush of crushing</h3>
    <p>Three slow blinks. One long breath out. Now ask your body: am I leaning in, or wanting out?</p>
@@ -922,8 +942,8 @@ footer a{color:var(--sun)}
   <h2>Who's steering?</h2>
   <div class="think"><p class="tl">Think first. Both answer out loud.</p><p class="tq">Who or what tries hardest to steer you right now?</p><p class="ta">Friends, groups, trends, ads, clothes, algorithms. Some are fun, some are pushy. Your compass still gets the final vote.</p></div>
   <div class="fx">
-   <p style="margin:0">Pressure, or a good influence? Sort them.</p>
-   <div class="sort" data-opts="Pressure|Good influence" data-items='[["“Everyone&#39;s doing it.”","Pressure",""],["“Want to come? No worries if not.”","Good influence",""],["“Don&#39;t be boring.”","Pressure",""],["“You do you.”","Good influence",""],["“If you liked me, you would.”","Pressure","This one is sneaky. Liking someone never means doing what they want."],["“Show me how.”","Good influence",""],["“Relax, it&#39;s a joke.”","Pressure","A joke that makes you feel small is not a joke."],["“That was fun. Again?”","Good influence",""]]'></div>
+   <p style="margin:0">Someone says this. Who has the wheel?</p>
+   <div class="sort" data-stage="wheel" data-opts="Pressure|Good influence" data-items='[["“Everyone&#39;s doing it.”","Pressure",""],["“Want to come? No worries if not.”","Good influence",""],["“Don&#39;t be boring.”","Pressure",""],["“You do you.”","Good influence",""],["“If you liked me, you would.”","Pressure","This one is sneaky. Liking someone never means doing what they want."],["“Show me how.”","Good influence",""],["“Relax, it&#39;s a joke.”","Pressure","A joke that makes you feel small is not a joke."],["“That was fun. Again?”","Good influence",""]]'></div>
   </div>
   <p><strong>A no that gets heard:</strong> say it short ("No."), say it again ("I said no."), walk away, tell someone. You don't owe anyone a reason. A real friend stops the first time.</p>
   <div class="spot" id="spot">
@@ -960,7 +980,7 @@ footer a{color:var(--sun)}
 </section>
 <style>
 .alarms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.alarms div{background:#141213;color:#F4EDE1;border-radius:16px;padding:14px}
+.alarms div{background:#141213;color:#F4EDE1;border-radius:16px;padding:10px 10px 12px}.alarms svg{display:block;width:100%;height:auto;max-height:190px;margin-bottom:8px}
 .alarms h4{font-family:"Archivo Black",sans-serif;font-weight:400;font-size:20px;margin:0 0 4px}
 .alarms div:nth-child(n+3){background:#F4EDE1;color:#141213;outline:4px solid #141213}
 #fdrill{background:#141213;color:#F4EDE1;border-radius:20px;padding:18px;margin-top:12px;min-height:150px;display:grid;place-items:center;text-align:center}
@@ -975,19 +995,19 @@ body.frozen *{animation-play-state:paused!important;transition:none!important}
   <p><strong>Freeze.</strong> You go still and quiet, and your voice disappears. It's your body protecting you, like a possum playing dead.</p>
   <p><strong>Please</strong> (grown-ups call it fawning). You smile. You go along. You say "it's fine" so nobody gets upset. That's your body trying to keep you safe. A yes you said to keep the peace isn't a real yes, and it's not your fault.</p>
   <div class="fx">
-   <div class="alarms"><div><h4>Fight</h4><p style="margin:0">Push, shout, hit back.</p></div><div><h4>Flight</h4><p style="margin:0">Run, hide, get out.</p></div><div><h4>Freeze</h4><p style="margin:0">Still, silent, stuck. Still a no.</p></div><div><h4>Please</h4><p style="margin:0">Smile, nod, "it's fine". Still a no.</p></div></div>
+   <div class="alarms"><div><svg class="pos" viewBox="0 0 172 136" aria-hidden="true"></svg><h4>Fight</h4><p style="margin:0">Push, shout, hit back.</p></div><div><svg class="pos" viewBox="0 0 172 136" aria-hidden="true"></svg><h4>Flight</h4><p style="margin:0">Run, hide, get out.</p></div><div><svg class="pos" viewBox="0 0 172 136" aria-hidden="true"></svg><h4>Freeze</h4><p style="margin:0">Still, silent, stuck. Still a no.</p></div><div><svg class="pos" viewBox="0 0 172 136" aria-hidden="true"></svg><h4>Please</h4><p style="margin:0">Smile, nod, "it's fine". Still a no.</p></div></div>
    <div id="fdrill" aria-live="polite"><div><p style="margin:0 0 10px">The drill: freeze, breathe, move.</p><button class="go" type="button" id="fgo" style="margin:0">Grown-up says "Freeze!"</button></div></div>
+  <div class="scn" data-scn>
+    <p><strong>It works both ways.</strong> You're mucking around wrestling. Your friend suddenly goes quiet and still. What do you do?</p>
+    <div class="opts">
+     <button type="button" data-r="Yes. Their freeze is a no. Stop, then check in.">Stop, and ask "You okay? Want a break?"</button>
+     <button type="button" data-r="Not this time. Quiet and still is a no. Stop first, then ask.">Keep going, they'd say if they minded.</button>
+     <button type="button" data-r="Close. Laughing it off can feel like pressure. Stop and check in instead.">Laugh and say "Come on!"</button>
+    </div>
+    <p class="res" aria-live="polite"></p>
+   </div>
   </div>
   <p style="margin-top:16px">If you froze during an experience, like someone wanting to dance with you or asking for a kiss, you didn't agree. <strong>Silence is not a yes. Not moving is not a yes. And it is never your fault.</strong></p>
-  <div class="scn" data-scn>
-   <p><strong>It works both ways.</strong> You're mucking around wrestling. Your friend suddenly goes quiet and still. What do you do?</p>
-   <div class="opts">
-    <button type="button" data-r="Yes. Their freeze is a no. Stop, then check in.">Stop, and ask "You okay? Want a break?"</button>
-    <button type="button" data-r="Not this time. Quiet and still is a no. Stop first, then ask.">Keep going, they'd say if they minded.</button>
-    <button type="button" data-r="Close. Laughing it off can feel like pressure. Stop and check in instead.">Laugh and say "Come on!"</button>
-   </div>
-   <p class="res" aria-live="polite"></p>
-  </div>
   <p><strong>Check a "yes" too.</strong> If someone says yes but looks like they're just being nice, try: "You can say no. I won't be mad."</p>
   <p>Most of the time your alarms stay quiet, because most of the time you're safe. Your body is clever like that.</p>
   <div class="pause">
@@ -1008,7 +1028,7 @@ body.frozen *{animation-play-state:paused!important;transition:none!important}
 <style>
 #shrink{display:grid;gap:8px;margin-top:10px}
 #shrink textarea{font:inherit;min-height:80px;border:2px solid #141213;border-radius:14px;padding:10px;background:#FFF3EA}
-#shbub{font-family:"Archivo Black",sans-serif;background:#141213;color:#FF9E6B;border-radius:18px;padding:14px 18px;transform-origin:left top;transition:transform 2.4s cubic-bezier(.2,.7,.2,1),opacity 2.4s;min-height:1em}
+#shbub:empty{display:none}#shbub{font-family:"Archivo Black",sans-serif;background:#141213;color:#FF9E6B;border-radius:18px;padding:14px 18px;transform-origin:left top;transition:transform 2.4s cubic-bezier(.2,.7,.2,1),opacity 2.4s;min-height:1em}
 .rule{background:#141213;color:#F4EDE1;border-radius:18px;padding:16px 18px;margin:14px 0;font-size:20px}
 </style>
 <section class="chunk locked plate thinking" data-page="17" data-bg="#FF9E6B" data-fg="#141213" data-who="Kid reads" data-crumb="Page 17, hot face" style="--pb:#FF9E6B;--pf:#141213">
@@ -1018,8 +1038,8 @@ body.frozen *{animation-play-state:paused!important;transition:none!important}
   <div class="think"><p class="tl">Think first. Both guess out loud.</p><p class="tq">What's the difference between embarrassment, guilt and shame?</p><p class="ta">Embarrassment: "That was awkward." Guilt: "I did something wrong." Shame: "Something is wrong with me."</p></div>
   <p>Shame is a body feeling too: hot cheeks, eyes down, wanting to disappear. Once you can spot it, you can dissolve it.</p>
   <div class="fx">
-   <p style="margin:0">Which one is it?</p>
-   <div class="sort" data-opts="Embarrassment|Guilt|Shame" data-items='[["I tripped in front of the whole class.","Embarrassment","It passes in minutes. Laugh if you can."],["I took my brother&#39;s chocolate and lied about it.","Guilt","You can fix it: own up, apologise, replace it."],["Everyone else is normal and I&#39;m not.","Shame","That&#39;s shame talking. Say it to someone you trust and watch it shrink."],["My voice cracked mid-sentence.","Embarrassment",""],["I said something mean to a friend.","Guilt",""],["My body is weird and I hate it.","Shame","Bodies aren&#39;t wrong. This one is worth saying out loud."]]'></div>
+   <p style="margin:0">They all make your face hot. Which one is it?</p>
+   <div class="sort" data-stage="face" data-opts="Embarrassment|Guilt|Shame" data-items='[["I tripped in front of the whole class.","Embarrassment","It passes in minutes. Laugh if you can."],["I took my brother&#39;s chocolate and lied about it.","Guilt","You can fix it: own up, apologise, replace it."],["Everyone else is normal and I&#39;m not.","Shame","That&#39;s shame talking. Say it to someone you trust and watch it shrink."],["My voice cracked mid-sentence.","Embarrassment",""],["I said something mean to a friend.","Guilt",""],["My body is weird and I hate it.","Shame","Bodies aren&#39;t wrong. This one is worth saying out loud."]]'></div>
   </div>
   <p><strong>Mixed up is normal.</strong> You can like something and not like it at the same time. Your body might tingle, blush or get an erection while part of you says no. A body reaction doesn't mean you secretly want something.</p>
   <p class="rule">If any part of you says no, it's a no. You can always ignore a yes. You can never override a no.</p>
@@ -1044,7 +1064,7 @@ body.frozen *{animation-play-state:paused!important;transition:none!important}
 .goods{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
 .goods button{border:2px solid #141213;background:transparent;border-radius:999px;padding:9px 16px;min-height:44px}
 .goods button[aria-pressed=true]{background:#141213;color:#FFB000}
-.addrow{display:flex;gap:8px;flex-wrap:wrap}
+.addrow{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
 .addrow input{font:inherit;flex:1;min-width:10em;border:2px solid #141213;border-radius:999px;padding:8px 14px;background:#FFF4D6}
 .door{position:relative;width:min(220px,70%);aspect-ratio:3/5;margin:14px auto 0;perspective:800px;cursor:pointer;border:0;background:transparent;padding:0}
 .door .fr{position:absolute;inset:0;background:#141213;border-radius:10px}
@@ -1074,11 +1094,11 @@ body.frozen *{animation-play-state:paused!important;transition:none!important}
   <div class="fx">
    <div class="doorway" id="doorway"><button class="door" type="button" id="door" aria-expanded="false" aria-label="Knock on the door"><span class="fr"></span><span class="lf">PRIVATE</span></button><div class="yours" aria-hidden="true"><b>Your</b><b>space</b></div></div>
    <p id="doormsg" aria-live="polite">Knock knock. Tap the door.</p>
+  <p><strong>Nobody else's.</strong> No one should touch your private parts, ask you to touch theirs, or ask to look or watch. If you need a doctor, they ask first and you can have someone with you.</p>
+  <p class="grown"><strong>For grown-ups:</strong> self-touch is healthy from early childhood. Your calm is the lesson. "That's all good. It's private; do it in your own space" is the whole script.</p>
   </div>
   <p>Touching, rubbing or pressing your private parts because it feels nice is normal. Lots of people do it, in lots of ways. It doesn't hurt you. It isn't dirty or weird. Sometimes the good feeling builds to a peak called an <strong>orgasm</strong>: a rush of warm, tingly, whole-body pleasure, then a big relaxed feeling. For people with a penis, semen might come out too. For people with a vagina, things can get wet. That's normal too.</p>
   <p><strong>Private.</strong> Door closed, maybe locked: your own space. It's not a secret, not shameful. Just yours. Nobody has to share anything about this page.</p>
-  <p><strong>Nobody else's.</strong> No one should touch your private parts, ask you to touch theirs, or ask to look or watch. If you need a doctor, they ask first and you can have someone with you.</p>
-  <p class="grown"><strong>For grown-ups:</strong> self-touch is healthy from early childhood. Your calm is the lesson. "That's all good. It's private; do it in your own space" is the whole script.</p>
   <div class="pause">
    <h3>Try this</h3>
    <p>One hand on your belly, one on your heart. Say it out loud together: "My body is mine to enjoy."</p>
@@ -1095,12 +1115,15 @@ body.frozen *{animation-play-state:paused!important;transition:none!important}
  </div>
 </section>
 <style>
-.road{position:relative;margin:10px 0 0;padding:10px 0 6px}
-.road ol{list-style:none;margin:0;padding:0;display:grid;gap:6px}
-.road li button{width:100%;display:flex;justify-content:space-between;align-items:center;text-align:left;border:2px solid #141213;background:transparent;border-radius:14px;padding:10px 14px;min-height:48px;font-weight:600}
+.road{position:relative;margin:4px 0 0}
+.road>svg{position:absolute;inset:0;width:100%;height:100%;border-radius:20px}
+.road ol{list-style:none;margin:0;padding:12px 0;display:grid;gap:12px;position:relative}
+.road li:nth-child(even){justify-self:end}.road li{width:56%}.road li:last-child{margin-top:64px}
+.road li button{width:100%;display:grid;text-align:left;border:4px solid #141213;background:#F4EDE1;border-radius:12px;padding:7px 14px;min-height:48px;font-family:"Archivo Black",sans-serif;font-size:18px;line-height:1.2}
 .road li button[aria-current=step]{background:#141213;color:#B6F03C}
-.road li button.past{opacity:.6}
-.road small{font-weight:400;font-style:italic}
+.road li button.past{background:#D9EFA3}
+.road small{font:italic 400 14px Newsreader,serif}
+.yrs{position:absolute;right:4%;bottom:74px;background:#8FCB2B;border-radius:8px;padding:0 6px;font-style:italic;font-weight:600}
 #rcheck{background:#141213;color:#F4EDE1;border-radius:18px;padding:16px;margin-top:10px}
 #rcheck .opts{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
 #rcheck .opts button{border:2px solid #F4EDE1;background:transparent;border-radius:999px;padding:8px 14px;min-height:44px}
@@ -1114,7 +1137,7 @@ body.frozen *{animation-play-state:paused!important;transition:none!important}
   <div class="think"><p class="tl">Think first. Both guess out loud.</p><p class="tq">If getting close to someone is a road, what's the very first stop?</p><p class="ta">Talking. Then holding hands, hugging, kissing, touching, and sex much later. Stops can be years apart.</p></div>
   <p>Each stop needs its own yes. You can stop anywhere, turn around, or stay put for years.</p>
   <div class="fx">
-   <div class="road"><ol id="road"></ol></div>
+   <div class="road"><svg id="roadart" preserveAspectRatio="none" aria-hidden="true"></svg><ol id="road"></ol><span class="yrs">years and years</span></div>
    <div id="rcheck" aria-live="polite"><p style="margin:0">Tap the first stop. At each one, check your compass quietly and keep the answer to yourself.</p></div>
    <button class="btn" type="button" id="rush">What if someone rushes?</button>
   </div>
@@ -1152,6 +1175,8 @@ body.frozen *{animation-play-state:paused!important;transition:none!important}
   <p><strong>It's for much later</strong>, when you're ready and your whole body says yes.</p>
   <p><strong>The law backs you up.</strong> In Australia you have to be 16 before you can legally agree to sex (17 in South Australia and Tasmania). A grown-up doing anything sexual with a kid is always wrong, always against the law, and never the kid's fault.</p>
   <div class="fx">
+   <p style="margin:0">Heard it at school. True, or nope?</p>
+   <div class="sort" data-stage="stamp" data-opts="True|Nope" data-items='[["“Sex is only for making babies.”","Nope","Most of the time people have it for closeness and fun."],["“You can change your mind halfway through.”","True","Any time, any reason, and everyone stops."],["“Real sex looks like porn.”","Nope","That&#39;s acting, with editing. Page 22 has more."],["“If you&#39;re going out, you owe them sex.”","Nope","Nobody ever owes anybody."],["“It can be awkward and a bit funny.”","True","Bodies make odd noises. People laugh."],["“Everyone&#39;s doing it.”","Nope","People start at very different ages. Some never want to. All fine."],["“You can ask a doctor about it.”","True","They&#39;ve heard every question there is."]]'></div>
   <p class="good"><strong>One day, in the future: what good sex feels like.</strong> Definitely not what porn shows. Good sex is slow enough to talk. It's laughing, checking in, being silly. Saying "more of this," "let's change that" or "let's stop," and being heard. If it stops feeling good for anyone, it stops. Safe sex also means staying healthy: condoms, contraception, check-ups. Ask us when you're ready.</p>
   </div>
   <div class="pause">
@@ -1176,8 +1201,8 @@ body.frozen *{animation-play-state:paused!important;transition:none!important}
    <div class="box">YES</div>
    <p id="frymsg" aria-live="polite">Ask before you take someone else's chips.</p>
   </div>
-  <p style="margin-top:14px"><strong>Is it a real yes?</strong></p>
-  <div class="sort" data-opts="Real yes|Not a yes" data-items='[["They said yes yesterday, but today they&#39;ve gone quiet.","Not a yes","Reversible and enthusiastic: check in again."],["They said yes to a hug, so you tickle them too.","Not a yes","Specific: yes to one thing isn&#39;t yes to all."],["“Yes! Again!” with a big grin.","Real yes",""],["They said yes after you asked five times.","Not a yes","Freely given: asking over and over is pressure."],["“Sure, I guess…” and they look away.","Not a yes","Enthusiastic: a real yes is clear."]]'></div>
+  <p style="margin-top:14px"><strong>Is it a real yes?</strong> No real yes, no chips.</p>
+  <div class="sort" data-stage="chips" data-opts="Real yes|Not a yes" data-items='[["They said yes yesterday, but today they&#39;ve gone quiet.","Not a yes","Reversible and enthusiastic: check in again."],["They said yes to a hug, so you tickle them too.","Not a yes","Specific: yes to one thing isn&#39;t yes to all."],["“Yes! Again!” with a big grin.","Real yes",""],["They said yes after you asked five times.","Not a yes","Freely given: asking over and over is pressure."],["“Sure, I guess…” and they look away.","Not a yes","Enthusiastic: a real yes is clear."]]'></div>
   <div class="pause">
    <h3>Try this</h3>
    <p>Ask each other for a high five, a hug or a chip. Answer yes, no or not yet, and mean it. Swap.</p>
@@ -1303,8 +1328,8 @@ body.frozen *{animation-play-state:paused!important;transition:none!important}
   <p>Surprises get told soon and make people happy. Secrets about touching never get kept, even if it's someone in your family. If the first person you tell doesn't help, tell another one.</p>
   <p><strong>Asked for a photo?</strong> Don't send. If someone threatens you, don't pay. Screenshot it, block, and tell us. You're not in trouble. Sharing a sexual image of anyone under 18 is serious, even between kids.</p>
   <div class="fx">
-   <p style="margin:0">Sort them. Which ones do you tell?</p>
-   <div class="sort" data-opts="Surprise, fine|Secret, tell someone" data-items='[["A birthday present you&#39;re hiding till Saturday.","Surprise, fine",""],["“Don&#39;t tell anyone I touched you there.”","Secret, tell someone","Touch secrets are never okay, even if the person is nice or family. It is never your fault."],["Someone online asks you to send a photo and keep it between you.","Secret, tell someone","Don&#39;t send. Screenshot, block, tell us. You&#39;re not in trouble."],["Planning a party for Mum.","Surprise, fine",""],["A grown-up shows you sexual pictures and says it&#39;s your secret.","Secret, tell someone","Tell a grown-up you trust straight away."]]'></div>
+   <p style="margin:0">Which ones do you keep, and which do you tell?</p>
+   <div class="sort" data-stage="box" data-opts="Surprise, fine|Secret, tell someone" data-items='[["A birthday present you&#39;re hiding till Saturday.","Surprise, fine",""],["“Don&#39;t tell anyone I touched you there.”","Secret, tell someone","Touch secrets are never okay, even if the person is nice or family. It is never your fault."],["Someone online asks you to send a photo and keep it between you.","Secret, tell someone","Don&#39;t send. Screenshot, block, tell us. You&#39;re not in trouble."],["Planning a party for Mum.","Surprise, fine",""],["A grown-up shows you sexual pictures and says it&#39;s your secret.","Secret, tell someone","Tell a grown-up you trust straight away."]]'></div>
   </div>
   <div class="pause">
    <h3>Try this: your people</h3>
@@ -1403,7 +1428,7 @@ body.frozen *{animation-play-state:paused!important;transition:none!important}
 
 <!-- ============ HELP ============ -->
 <style>
-.help{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:14px 0}
+.help{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:10px;margin:14px 0}
 .help div{background:rgba(255,255,255,.08);border-radius:16px;padding:14px 16px}
 .help h4{font-family:"Archivo Black",sans-serif;font-weight:400;font-size:20px;margin:0 0 4px;color:#FFE14D}
 .help p{margin:0;font-size:16px}
@@ -1423,7 +1448,7 @@ body.frozen *{animation-play-state:paused!important;transition:none!important}
    <div><h4>Your GP or school counsellor</h4><p>Ask your own questions. You can ask for time without your grown-up in the room.</p></div>
   </div>
   <div class="wipebox" style="margin-top:18px"><p class="small">Names, jar questions and your place are saved on this device only.</p><button class="wipeall" type="button">Clear everything</button></div>
-  <p style="margin-top:16px" class="small">For grown-ups: <a href="https://sexedrescue.com">sexedrescue.com</a> · <a href="https://www.esafety.gov.au/parents">esafety.gov.au/parents</a></p>
+  <p style="margin-top:16px" class="small">For grown-ups: <a style="color:#FFE14D" href="https://sexedrescue.com">sexedrescue.com</a> · <a style="color:#FFE14D" href="https://www.esafety.gov.au/parents">esafety.gov.au/parents</a></p>
   <div class="pause"><button class="btn" type="button" id="tostart">Back to the start</button></div>
  </div>
 </section>
@@ -1475,6 +1500,7 @@ body.frozen *{animation-play-state:paused!important;transition:none!important}
 
 <script src="js/app.js"></script>
 <script src="js/book2.js"></script>
+<script src="js/games.js"></script>
 
 </body>
 </html>
