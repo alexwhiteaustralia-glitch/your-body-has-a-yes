@@ -219,7 +219,7 @@ phone();
 targets.push(c=>{if(!c.querySelector('#phone'))return;const x=c.querySelector('.pop button');if(!x)return hide;const r=x.getBoundingClientRect();return onScreen(r)?{x:r.left-10,y:r.top+r.height/2,s:12}:hide});
 const KG='ybhay-grownups';let gg={};try{gg=JSON.parse(localStorage.getItem(KG))||{}}catch(e){}
 // the same five names show on the opening page, page 22 and in Help
-const five=[1,2,3,4,5],showFive=()=>{const n=five.map(i=>(gg['g'+i]||'').trim()).filter(Boolean),p=$('#sosfive');p.hidden=!n.length;p.textContent='Your five: '+n.join(', ')+'.'};
+const five=[1,2,3,4,5],showFive=()=>{const n=five.map(i=>(gg['g'+i]||'').trim()).filter(Boolean),p=$('#sosfive');p.hidden=!n.length;p.textContent='Your people: '+n.join(', ')+'.'};
 five.forEach(i=>['t','g'].forEach(k=>{const e=$('#'+k+i);e.value=gg['g'+i]||'';e.addEventListener('input',()=>{gg['g'+i]=e.value;$('#'+(k==='t'?'g':'t')+i).value=e.value;showFive();try{localStorage.setItem(KG,JSON.stringify(gg))}catch(x){}})}));showFive();
 
 /* ---------- 23 your turn, grown-up ---------- */
