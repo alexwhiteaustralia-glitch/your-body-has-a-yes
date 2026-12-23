@@ -996,6 +996,7 @@ footer a{color:var(--sun)}
 <style>
 .alarms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .alarms div{background:#141213;color:#F4EDE1;border-radius:16px;padding:10px 10px 12px}.alarms svg{display:block;width:100%;height:auto;max-height:190px;margin-bottom:8px}
+@media (prefers-reduced-motion:no-preference){.jab{animation:jab 1.6s infinite cubic-bezier(.3,1.5,.5,1)}@keyframes jab{0%,55%,100%{transform:none}70%{transform:translate(-9px,8px)}80%{transform:translate(4px,-3px)}}.gal{animation:gal .32s infinite alternate ease-in-out}@keyframes gal{from{transform:translateY(2px)}to{transform:translateY(-4px) rotate(-1.5deg)}}.fly{animation:flyx 3.2s infinite ease-in-out}@keyframes flyx{25%{transform:translate(18px,-10px)}50%{transform:translate(44px,4px)}75%{transform:translate(14px,8px)}}.nod{transform-origin:56px 88px;animation:nod .9s infinite alternate ease-in-out}@keyframes nod{to{transform:rotate(5deg) translateY(2px)}}.drip{animation:drip 2.2s infinite ease-in}@keyframes drip{0%{opacity:0;transform:translateY(-4px)}20%{opacity:1}70%{opacity:1;transform:translateY(14px)}100%{opacity:0;transform:translateY(30px)}}}
 .alarms h4{font-family:"Archivo Black",sans-serif;font-weight:400;font-size:20px;margin:0 0 4px}
 .alarms div:nth-child(n+3){background:#F4EDE1;color:#141213;outline:4px solid #141213}
 #fdrill{background:#141213;color:#F4EDE1;border-radius:20px;padding:18px;margin-top:12px;min-height:150px;display:grid;place-items:center;text-align:center}

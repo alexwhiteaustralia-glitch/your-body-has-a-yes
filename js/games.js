@@ -86,11 +86,39 @@ $$('.sort').forEach(s=>{const opts=s.dataset.opts.split('|'),items=JSON.parse(s.
  $$('#airb button').forEach(b=>b.addEventListener('click',()=>set(b.dataset.k)));draw();set('mild')}
 
 /* ---------- 16 four possums ---------- */
-{const F='#9A8F88',B='#E6DCD0',hd=(x,y,face,r=0)=>`<g transform="translate(${x} ${y}) rotate(${r})"><path d="M-20 -12 C-32 -32 -14 -36 -10 -20 M20 -12 C32 -32 14 -36 10 -20" fill="#F2B8B5"/><path d="M-24 0 C-24 -28 24 -28 24 0 C24 16 10 24 0 24 C-10 24 -24 16 -24 0Z" fill="${F}"/><path d="M-13 4 C-13 -6 13 -6 13 4 C13 16 6 23 0 23 C-6 23 -13 16 -13 4Z" fill="${B}"/>${face}<path d="M-4 6 h8 l-4 5z" fill="#F08FA0" stroke-width="2"/></g>`;
- const eye=(l='')=>`<circle cx="-11" cy="-3" r="4" fill="${O}"/><circle cx="11" cy="-3" r="4" fill="${O}"/>${l}`,limb=d=>`<path d="${d}" stroke-width="13"/><path d="${d}" stroke="#6E645F" stroke-width="7"/>`,tail=d=>`<path d="${d}" stroke-width="11"/><path d="${d}" stroke="#4B4340" stroke-width="5"/>`;
- const P=[tail('M112 104 C150 112 150 74 132 70')+limb('M74 112 l-8 18 M98 112 l8 18')+`<path d="M58 118 C56 70 116 70 114 118Z" fill="${F}"/><path d="M70 118 C70 86 102 86 102 118Z" fill="${B}"/>`+limb('M62 86 L38 74 L42 48 M110 86 L134 74 L130 48')+`<circle cx="42" cy="44" r="10" fill="#6E645F"/><circle cx="130" cy="44" r="10" fill="#6E645F"/>`+hd(86,54,eye('<path d="M-18 -12 l12 5 M18 -12 l-12 5"/><path d="M-7 15 h14 v5 h-14z" fill="#fff" stroke-width="2"/>')),
-  tail('M126 78 C150 70 156 52 146 40')+limb('M66 104 L44 122 M76 106 L88 128 M114 100 L96 124 M122 98 L146 118')+`<path d="M54 92 C60 64 124 60 132 88 C132 108 70 118 54 92Z" fill="${F}"/>`+hd(46,72,eye('<path d="M-17 -12 q6 -4 11 0 M17 -12 q-6 -4 -11 0"/><circle cy="16" r="3.500" fill="'+O+'"/>'),-8)+`<path d="M160 74 h-14 M164 92 h-22 M160 110 h-12" stroke="#fff" stroke-width="5"/>`,
-  tail('M138 112 C160 112 162 96 152 90')+`<path d="M60 108 C64 78 130 76 140 104 C140 128 66 130 60 108Z" fill="${F}"/><path d="M76 98 C86 84 118 84 128 98 C118 108 86 108 76 98Z" fill="${B}"/>`+limb('M80 90 L74 60 M94 86 L96 56 M112 86 L114 56 M126 90 L134 62')+hd(44,106,'<path d="M-15 -7 l8 8 m0 -8 l-8 8 M7 -7 l8 8 m0 -8 l-8 8" stroke-width="3"/><path d="M2 15 q2 12 9 8 q2 -6 -3 -9" fill="#F08FA0" stroke-width="2.500"/>',-82),
-  tail('M112 112 C148 118 146 84 132 86')+limb('M74 118 l-12 12 M98 118 l12 12')+`<path d="M56 122 C54 74 118 74 116 122Z" fill="${F}"/><path d="M70 122 C70 90 102 90 102 122Z" fill="${B}"/>`+limb('M62 92 L40 96 L38 74 M110 92 L132 96 L134 74')+`<circle cx="38" cy="70" r="8" fill="#6E645F"/><circle cx="134" cy="70" r="8" fill="#6E645F"/><path d="M38 64 v-14 M134 64 v-14" stroke-width="9"/><path d="M38 64 v-13 M134 64 v-13" stroke="#6E645F" stroke-width="4"/>`+hd(86,54,eye('<path d="M-17 -14 q6 -6 11 -1 M17 -14 q-6 -6 -11 -1"/><path d="M-12 13 h24 q-3 9 -12 9 t-12 -9Z" fill="#fff" stroke-width="2.500"/><path d="M-4 13 v8 M4 13 v8" stroke-width="1.500"/>'))+`<path d="M122 22 q8 11 0 16 q-8 -5 0 -16Z" fill="#fff" stroke-width="2.500"/>`];
- $$('.alarms .pos').forEach((s,i)=>s.innerHTML=`<rect width="172" height="136" rx="12" fill="${['#FF8FC7','#FFE14D','#5BB6EA','#9EE6C9'][i]}"/>${ink(P[i],3)}`)}
+{const F='#A2968E',D='#6E645F',B='#EFE5D9',T='#4B4340';
+ const limb=(d,w=12,c=D)=>`<path d="${d}" stroke-width="${w+6}"/><path d="${d}" stroke="${c}" stroke-width="${w}"/>`,tail=d=>limb(d,6,T);
+ // eyes: [x of the pupil, y of the pupil], so each one is clearly looking somewhere
+ const eyes=(px,py,r=2.8)=>[-10,10].map(x=>`<circle cx="${x}" cy="-3" r="6.500" fill="#fff" stroke-width="2.500"/><circle cx="${x+px}" cy="${-3+py}" r="${r}" fill="${O}" stroke="none"/>`).join('');
+ const head=(x,y,r,face,k=1)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${k})"><path d="M-21 -10 C-36 -32 -14 -40 -8 -20Z M21 -10 C36 -32 14 -40 8 -20Z" fill="#F2B8B5"/><path d="M-26 0 C-26 -30 26 -30 26 0 C26 17 12 26 0 26 C-12 26 -26 17 -26 0Z" fill="${F}"/><path d="M0 2 C9 2 17 8 16 15 C14 22 7 26 0 26 C-7 26 -14 22 -16 15 C-17 8 -9 2 0 2Z" fill="${B}" stroke="none"/>${face}<path d="M-4.500 3 h9 l-4.500 5.500z" fill="#F08FA0" stroke-width="2"/></g>`;
+ const body=`<path d="M58 146 C50 98 62 76 82 76 C102 76 116 98 108 146Z" fill="${F}"/><path d="M69 146 C65 108 72 92 83 92 C95 92 101 108 97 146Z" fill="${B}"/>`;
+ const glove=(x,y,r)=>`<g transform="translate(${x} ${y}) rotate(${r})"><path d="M-13 -7 h8 v16 h-8z" fill="#fff"/><path d="M-6 -11 C2 -17 20 -15 20 0 C20 14 4 16 -6 12Z" fill="#D62D20"/><path d="M0 -12 C4 -4 12 -4 14 -7" stroke-width="2.500"/></g>`;
+ // a fist with three curled fingers and a fat thumb
+ const thumb=(x,y,r)=>`<g transform="translate(${x} ${y}) rotate(${r})"><path d="M-10 -2 C-12 -8 -5 -12 -4 -20 C-3 -29 8 -28 7 -19 C7 -14 5 -11 5 -9 H14 C20 -9 20 -2 16 -1 C21 1 20 7 15 8 C19 10 17 16 12 16 H-4 C-10 16 -12 10 -10 -2Z" fill="${D}"/><path d="M7 -1 h9 M7 8 h8" stroke-width="2.500"/></g>`;
+ const paw=(x,y,r=0)=>`<ellipse cx="${x}" cy="${y}" rx="8.500" ry="6" fill="${D}" transform="rotate(${r} ${x} ${y})"/>`;
+ const P=[
+  // fight: boxing gloves, a shout, one punch landing
+  `<path d="M150 22 l5 13 13 -5 -6 13 9 9 -14 2 0 14 -11 -9 -11 9 0 -14 -13 -3 10 -9 -5 -12 13 4z" fill="#FFE14D"/>`+tail('M66 122 C28 134 14 104 30 94')+body
+   +limb('M64 94 C48 96 40 88 42 78')+glove(42,72,-78)+`<g class="jab">${limb('M100 92 C114 88 120 74 128 60')}${glove(134,52,-38)}</g>`
+   +head(80,54,-6,eyes(2.5,.5)+`<path d="M-20 -15 L-4 -8 M20 -15 L4 -8" stroke-width="5"/><path d="M-9 12 h18 q-1 12 -9 12 t-9 -12Z" fill="#7A1024" stroke-width="2.500"/><path d="M-6 13 l2.500 4 2.500 -4 M1 13 l2.500 4 2.500 -4" fill="#fff" stroke="#fff" stroke-width="1"/>`),
+  // flight: mid gallop, looking back over its shoulder at whatever it's leaving
+  `<path d="M6 126 H166" stroke-width="3"/><path d="M130 48 h30 M138 64 h28 M134 104 h24" stroke="#fff" stroke-width="6"/><g fill="#fff"><circle cx="150" cy="118" r="8"/><circle cx="163" cy="114" r="6"/><circle cx="138" cy="121" r="5"/></g><g class="gal">`
+   +tail('M118 74 C136 66 128 38 146 30')+limb('M60 90 C48 98 40 96 26 92',11,T)+limb('M108 88 C120 98 130 96 142 100',11,T)
+   +`<path d="M46 76 C54 54 112 54 124 76 C126 98 100 98 84 96 C64 100 46 96 46 76Z" fill="${F}"/>`
+   +limb('M66 92 C58 106 44 106 32 112',11)+paw(29,113,-20)+limb('M106 92 C116 104 122 110 134 114',11)+paw(136,115,20)
+   +head(50,56,8,eyes(3.4,0,2.6)+`<path d="M-18 -15 q7 -6 12 -2 M18 -15 q-7 -6 -12 -2" stroke-width="3"/><ellipse cy="17" rx="5" ry="6" fill="#7A1024" stroke-width="2.500"/>`)+`</g>`,
+  // freeze: flat on its back, paws flopped, tongue out, holding a daisy
+  `<path d="M6 122 H166" stroke-width="3"/>`+tail('M138 112 C158 118 164 108 158 98')
+   +limb('M88 92 C86 76 90 70 98 72',10,T)+paw(101,74,30)+limb('M124 96 C122 80 128 76 134 78',10,T)+paw(137,80,30)
+   +`<path d="M58 106 C58 82 84 82 104 84 C128 84 146 94 144 108 C142 122 120 121 98 121 C76 121 58 122 58 106Z" fill="${F}"/><path d="M76 92 C92 86 118 87 130 96 C120 105 86 105 76 92Z" fill="${B}" stroke-width="2.500"/>`
+   +`<path d="M78 84 C80 66 80 58 78 46" stroke="#00804F" stroke-width="4"/>${[0,60,120,180,240,300].map(a=>`<ellipse cx="78" cy="33" rx="4.500" ry="7" fill="#fff" stroke-width="2" transform="rotate(${a} 78 41)"/>`).join('')}<circle cx="78" cy="41" r="5" fill="#FFE14D" stroke-width="2"/>`
+   +limb('M72 94 C66 82 68 74 76 73',10)+paw(79,73,20)+limb('M112 94 C108 78 112 72 120 73',10)+paw(123,75,30)
+   +head(40,96,-68,`<path d="M-15 -8 l10 10 m0 -10 l-10 10 M5 -8 l10 10 m0 -10 l-10 10" stroke-width="4"/><path d="M3 15 q3 15 11 10 q3 -7 -3 -11Z" fill="#F08FA0" stroke-width="2.500"/>`)
+   +`<g class="fly"><path d="M40 34 q-7 -9 -1 -10 q5 1 3 9 q5 -8 9 -4 q2 5 -9 6Z" fill="#fff" stroke-width="1.500"/><circle cx="41" cy="36" r="3.500" fill="${O}" stroke="none"/></g>`,
+  // please: fixed grin, worried brows, sweat, thumbs up, leaning away while saying it's fine
+  `<path d="M92 10 H158 Q166 10 166 18 V40 Q166 48 158 48 H112 L96 58 L100 48 H92 Q84 48 84 40 V18 Q84 10 92 10Z" fill="#fff"/><text x="125" y="35" text-anchor="middle" font-family="Archivo Black" font-size="16" style="fill:${O}" stroke="none">it's fine!</text>`
+   +tail('M46 122 C14 130 6 104 20 96')+`<g transform="rotate(-9 80 134) translate(-14 0)">${body}</g>`
+   +limb('M50 96 C36 100 32 112 46 116')+paw(50,116,10)+limb('M86 98 C100 112 116 112 124 104')+thumb(130,94,6)
+   +`<g class="nod">${head(52,60,-12,eyes(3,1,2.4)+`<path d="M-19 -12 q5 -8 13 -8 M19 -12 q-5 -8 -13 -8" stroke-width="3.500"/><path d="M-15 11 H15 Q14 24 0 24 T-15 11Z" fill="#fff" stroke-width="2.500"/><path d="M-14 17 H14 M-7 11 V22 M0 11 V24 M7 11 V22" stroke-width="1.500"/>`)}</g><path class="drip" d="M20 30 q9 12 0 17 q-9 -5 0 -17Z" fill="#8FD3FF" stroke-width="2.500"/>`];
+ $$('.alarms .pos').forEach((s,i)=>s.innerHTML=`<clipPath id="pos${i}"><rect width="172" height="136" rx="12"/></clipPath><g clip-path="url(#pos${i})"><rect width="172" height="136" fill="${['#FF8FC7','#FFE14D','#5BB6EA','#9EE6C9'][i]}"/>${ink(P[i],3)}</g>`)}
 }
