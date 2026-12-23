@@ -58,7 +58,7 @@ FX.strike=(o,p)=>{const k0=cl((p-.34)/.46)*SWAPS.length;let tgt=null;
 ['f','m'].forEach(k=>{
  const wrap=$('#map'+k),svgs=[...wrap.querySelectorAll('svg')];
  const V=['body','out','in','vary'],show=i=>svgs.forEach((s,j)=>s.style.display=j===i?'block':'none');show(1);
- $$(`.tabs[data-map=${k}] button`).forEach(b=>b.addEventListener('click',()=>{$$(`.tabs[data-map=${k}] button`).forEach(x=>x.setAttribute('aria-pressed',x===b));show(V.indexOf(b.dataset.v));$(`.game[data-game=${k}]`).style.display=b.dataset.v==='vary'?'none':'';pick()}));
+ $$(`.tabs[data-map=${k}] button`).forEach(b=>b.addEventListener('click',()=>{$$(`.tabs[data-map=${k}] button`).forEach(x=>x.setAttribute('aria-pressed',x===b));const cv=b.dataset.v==='clit';if(k==='f'){$('#clitpane').hidden=!cv;wrap.style.display=cv?'none':'';if(cv){$('.game[data-game=f]').style.display='none';window.YB.clitOpen();return}}show(V.indexOf(b.dataset.v));$(`.game[data-game=${k}]`).style.display=b.dataset.v==='vary'?'none':'';pick()}));
  const g=$(`.game[data-game=${k}]`);g.querySelector('[data-act=hide]').className='go';g.querySelector('[data-act=hide]').style.margin='0';const _g=0,w2=g.querySelector('.w2'),bh=g.querySelector('[data-act=hide]'),bs=g.querySelector('[data-act=show]'),bn=g.querySelector('[data-act=next]');
  let cur=null;
  const vis=()=>svgs.find(s=>s.style.display!=='none');
@@ -68,7 +68,16 @@ FX.strike=(o,p)=>{const k0=cl((p-.34)/.46)*SWAPS.length;let tgt=null;
  bn.addEventListener('click',pick);
  targets.push(c=>{if(!c.contains(wrap))return;const t=wrap._t;if(!t)return hide;const r=t.getBoundingClientRect();return onScreen(r)?{x:r.left-12,y:r.top+r.height/2,s:12}:hide});
 });
-$('#clitgo').addEventListener('click',e=>{const on=$('#clitbox').classList.toggle('on');e.currentTarget.setAttribute('aria-pressed',on);e.currentTarget.textContent=on?'Hide the inside':"Show what's inside";$('#clitbox .clitans').hidden=!on});
+// clitoris tab: drag or tap to wipe from outside to inside
+{const w=$('#wipe'),r=$('#wiper'),go=$('#clitgo'),ans=$('#clitpane .clitans'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;let raf=0,seen=false;
+ const set=v=>{r.value=v;w.style.setProperty('--x',v+'%');const W=w.clientWidth||400,px=W*v/100;w.style.setProperty('--g',Math.max(0,28-px)-Math.max(0,28-(W-px))+'px');
+  w.querySelector('.to').style.opacity=v>20?1:0;w.querySelector('.ti').style.opacity=v<80?1:0;r.setAttribute('aria-valuetext',v>90?'Outside':v<10?'Inside':'Half outside, half inside');
+  go.textContent=v<50?'Slide back outside':'Slide to look inside';if(v<50&&!seen){seen=true;ans.hidden=false}};
+ const slide=(to,ms)=>new Promise(ok=>{cancelAnimationFrame(raf);if(calm){set(to);return ok()}const a=+r.value,t0=performance.now();const f=t=>{const k=Math.max(0,Math.min(1,(t-t0)/ms));set(a+(to-a)*(k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2));k<1?raf=requestAnimationFrame(f):ok()};raf=requestAnimationFrame(f)});
+ r.addEventListener('input',()=>{cancelAnimationFrame(raf);set(+r.value)});
+ go.addEventListener('click',()=>slide(+r.value<50?100:0,1900));
+ window.YB.clitOpen=()=>{set(100);if(!calm)slide(84,500).then(()=>slide(100,500))};set(100);
+ $('#clitpeek').addEventListener('click',()=>{const t=$('.tabs[data-map=f] [data-v=clit]');t.click();t.scrollIntoView({block:'center',behavior:calm?'auto':'smooth'})})}
 const SHARE=[['Nipples',1],['Belly button',1],['Urethra',1],['Anus',1],['Pubic hair',1],['Uterus',0],['Testicles',0],['Bottom',1]];
 const sh=$('#share12');sh.className='goods';
 sh.innerHTML=SHARE.map(([n])=>`<button type="button" aria-pressed="false">${n}</button>`).join('')+'<p id="sharemsg" style="flex-basis:100%;margin:4px 0 0;font-style:italic" aria-live="polite"></p>';
