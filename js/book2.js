@@ -165,7 +165,9 @@ goods();
 const addGood=()=>{const v=$('#goodadd').value.trim();if(!v)return;mine.push(v);try{localStorage.setItem(KEYG,JSON.stringify(mine))}catch(e){}$('#goodadd').value='';goods()};
 $('#goodbtn').addEventListener('click',addGood);$('#goodadd').addEventListener('keydown',e=>{if(e.key==='Enter')addGood()});
 let knocks=0;
-$('#door').addEventListener('click',()=>{knocks++;const d=$('#door');d.classList.toggle('open',knocks%2===1);$('#doormsg').textContent=knocks%2===1?'Knocking works. Private: not secret, not shameful. Just yours.':'Door closed again. Your space, your call.'});
+$('#door').addEventListener('click',()=>{const on=++knocks%2===1,d=$('#door'),m=$('#doormsg');d.classList.toggle('open',on);$('#doorway').classList.toggle('open',on);d.setAttribute('aria-expanded',on);
+ m.classList.remove('in');void m.offsetWidth;if(on)m.classList.add('in');
+ m.innerHTML=on?'<strong>Knocking works. This is your space.</strong>A private space means you can feel safe, relaxed and expressive. Not tight, scared or worried. Not secret, not shameful. Just yours.':'Door closed again. Your space, your call.'});
 targets.push(c=>{if(!c.querySelector('#door'))return;const r=$('#door').getBoundingClientRect();return onScreen(r)?{x:r.right-26,y:r.top+r.height*.52,s:12}:hide});
 
 /* ---------- 19 slow road ---------- */
