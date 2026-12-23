@@ -98,26 +98,34 @@ const dotEl=document.createElement('div');dotEl.id='dot';dotEl.setAttribute('ari
 const D={x:vw()/2,y:VH()/2,s:16},T={x:vw()/2,y:VH()/2,s:16};
 const live=c=>!c.classList.contains('locked');
 
+// reading pace: each word gets time for its length, with a beat at commas and full stops
+function pace(o){let t=.2;o.on=o.words.map(w=>{const x=w.textContent,at=t;t+=.13+Math.min(10,x.length)*.016+(/[.?!]$/.test(x)?.26:/[,:;]$/.test(x)?.1:0);return at});o.end=t;o.dur=t+(o.win?3.6:1.4+(1-o.b)*3)}
+function beat(o){const N=o.words.length,t=o.t;if(!N)return[cl(t/o.dur),0];
+ if(t<.2)return[.04*t/.2,t/.2-1];
+ if(t>=o.end)return[o.b+(1-o.b)*cl((t-o.end)/(o.dur-o.end)),N];
+ let i=0;while(i<N-1&&o.on[i+1]<=t)i++;const k=i+(t-o.on[i])/((i<N-1?o.on[i+1]:o.end)-o.on[i]);return[.04+(o.b-.04)*k/N,k]}
 function sceneFrame(o){
  const r=o.sec.getBoundingClientRect(),h=VH();
  if(r.bottom<0||r.top>h)return null;
- const N=o.words.length,p=cl(o.t/o.dur),k=(p-.04)/(o.b-.04)*N;
- o.words.forEach((w,i)=>{const t=k-i,e=cl(t*1.5);w.style.opacity=e;
-  let tr=`translateY(${(1-back(e))*-.7}em)`;
+ const N=o.words.length,[p,k]=beat(o),fs0=o.fs||(o.fs=o.words.map(w=>parseFloat(getComputedStyle(w).fontSize)));
+ o.words.forEach((w,i)=>{const t=k-i,e=cl(t*2);w.style.opacity=e;w._y=(1-back(e))*-.35;
+  let tr=`translateY(${w._y}em)`;
   if(w.classList.contains('fx-loud'))tr+=` scale(${1+cl(t-1,0,1.6)*1.4})`;
   w.style.transform=tr});
  if(o.tail){o.tail.classList.toggle('on',p>.72);o.sec.querySelector('.hint')?.classList.toggle('off',p>.08)}
  if(o.win){const q=cl((p-.46)/.54);o.win.style.opacity=cl(q*4);
   const a=q*360;o.win.style.backgroundImage=`radial-gradient(circle at ${30+Math.sin(a/57)*25}% ${45+Math.cos(a/40)*20}%,#FF3B1F,transparent 34%),radial-gradient(circle at ${70+Math.cos(a/50)*20}% 40%,#FF8A00,transparent 30%),radial-gradient(circle at 50% ${70-q*40}%,#FFD000,transparent 32%),radial-gradient(circle at ${15+q*70}% 85%,#2E7BFF,transparent 30%)`;
   const z=cl((q-.72)/.28);o.win.style.transform=`scale(${1+z*z*2.2})`;o.win.style.opacity=cl(q*4)*(1-z*.85);o.win.style.transformOrigin='42% 55%'}
- if(o.fx&&FX[o.fx]){const t=FX[o.fx](o,p);if(t)return t}
+ if(o.fx&&FX[o.fx]){const t=FX[o.fx](o,p);if(t&&!(N&&k<N))return t}
  // dot: hop along the words like a bouncing ball
  if(k<0){const f=o.words[0]?.getBoundingClientRect();return f?{x:o.tail?vw()/2:f.left+8,y:o.tail?h/2-cl(-k)*0:f.top-14,s:16}:null}
  if(k>=N){if(o.stop){const s=o.stop.getBoundingClientRect();const fs=parseFloat(getComputedStyle(o.stop).fontSize);return{x:s.left+s.width*.5,y:s.bottom-fs*.2,s:fs*.19}}
   if(o.win&&p>.5)return{x:vw()/2,y:h*.18,s:o.win.style.opacity>0?10:16};
   const l=o.words[N-1].getBoundingClientRect();return{x:l.right+12,y:l.bottom-l.height*.32,s:12}}
- const ci=Math.min(N-1,Math.floor(k)),fr=k-ci,w=o.words[ci].getBoundingClientRect();
- return{x:w.left+w.width/2,y:w.top-10-Math.sin(Math.PI*fr)*Math.min(58,w.height*.8),s:14}
+ // one hop per word: it lands on a word just as that word appears
+ const ci=Math.min(N-1,Math.floor(k)),fr=k-ci,at=i=>{const e=o.words[i],q=e.getBoundingClientRect();return{x:q.left+q.width/2,y:q.top-e._y*fs0[i]-7,h:q.height}};
+ const a=at(ci),z=ci+1<N?at(ci+1):{x:a.x+a.h*.6,y:a.y,h:a.h};
+ return{x:a.x+(z.x-a.x)*fr,y:a.y+(z.y-a.y)*fr-4*fr*(1-fr)*Math.min(46,a.h*.75),s:14,hop:Math.max(0,1-Math.min(fr,1-fr)*7)}
 }
 const targets=[];
 function plateTarget(c){
@@ -151,9 +159,9 @@ function frame(now){
  scenes.forEach(o=>{if(!live(o.sec)||!o.dur)return;const r=o.sec.getBoundingClientRect();if(r.top<h*.35&&r.bottom>h*.65&&o.t<o.dur)o.t+=dt/1000;});
  scenes.forEach(o=>{if(!live(o.sec))return;const t=sceneFrame(o);if(t&&!tgt){const r=o.sec.getBoundingClientRect();if(r.top<=h*.5&&r.bottom>=h*.5)tgt=t}});
  plates.forEach(c=>{if(!live(c))return;const a=arch(c);if(a)tgt=a;else if(!tgt){const r=c.getBoundingClientRect();if(r.top<=h*.5&&r.bottom>=h*.5)tgt=plateTarget(c)||{x:D.x,y:D.y,s:0}}});
- if(tgt){T.x=tgt.x;T.y=tgt.y;T.s=tgt.s}else T.s=0;
- const k=window.YB&&window.YB.freeze?0:1-Math.pow(.78,dt/16);D.x+=(T.x-D.x)*k;D.y+=(T.y-D.y)*k;D.s+=(T.s-D.s)*k;
- dotEl.style.transform=`translate(${D.x}px,${D.y}px) scale(${D.s/16})`;
+ T.hop=tgt?tgt.hop:undefined;if(tgt){T.x=tgt.x;T.y=tgt.y;T.s=tgt.s}else T.s=0;
+ const k=window.YB&&window.YB.freeze?0:1-Math.pow(T.hop===undefined?.78:.14,dt/16);D.x+=(T.x-D.x)*k;D.y+=(T.y-D.y)*k;D.s+=(T.s-D.s)*k;
+ dotEl.style.transform=`translate(${D.x}px,${D.y}px) scale(${D.s/16*(1+(T.hop||0)*.22)},${D.s/16*(1-(T.hop||0)*.22)})`;
  // HUD follows whatever is under it
  const at=y=>chunks.find(c=>live(c)&&(()=>{const r=c.getBoundingClientRect();return r.top<=y&&r.bottom>y})());
  const top=at(30),mid=at(h*.5);
@@ -229,7 +237,7 @@ const FX={
   if(fill>.2)return{x:D.x,y:D.y,s:0};
   return{x:ax,y:ay-R+(dent*6),s:14}}
 };
-scenes.forEach(o=>{o.fx=o.sec.dataset.fx;if(o.sec.dataset.b)o.b=+o.sec.dataset.b;o.dur=(o.words.length*.31+.45)/(o.b-.04)});
+scenes.forEach(o=>{o.fx=o.sec.dataset.fx;if(o.sec.dataset.b)o.b=+o.sec.dataset.b;pace(o)});
 
 // page 7: tap a part, say the names, body scan
 const body7=$('#body7'),bsvg=body7.querySelector('svg');let part7=0,scanIdx=-1,scanT=null;
