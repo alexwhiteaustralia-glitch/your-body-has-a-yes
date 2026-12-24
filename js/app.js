@@ -1,6 +1,6 @@
 {
-const CARDS=[[1, "-2.2", "#FF5A36", "#141213", "Threshold"], [2, "1.4", "#FFE14D", "#141213", "Yes. No. Not yet."], [3, "-0.8", "#F4EDE1", "#141213", "Where feelings live"], [4, "2", "#9EE6C9", "#141213", "Feeling words"], [5, "-1.6", "#2B2D8C", "#F4EDE1", "Big feelings"], [6, "0.9", "#FFFFFF", "#141213", "Your feelings map"], [7, "-2.2", "#1F3BFF", "#F4EDE1", "All of it is yours"], [8, "1.4", "#00A86B", "#141213", "Your bubble"], [9, "-0.8", "#3D1C5C", "#F4EDE1", "Life's big loop"], [10, "2", "#FF8FC7", "#141213", "Lights on"], [11, "-1.6", "#FFE3D3", "#141213", "Body map: female"], [12, "0.9", "#DDEFE6", "#141213", "Body map: male"], [13, "-2.2", "#E8175D", "#F4EDE1", "Periods, for everyone"], [14, "1.4", "#6B2FE0", "#F4EDE1", "Butterflies or alarm bells"], [15, "-0.8", "#00B3B3", "#141213", "Who's steering?"], [16, "2", "#8FD3FF", "#141213", "Freeze is not yes"], [17, "-1.6", "#FF9E6B", "#141213", "Hot face"], [18, "0.9", "#FFB000", "#141213", "Your pleasure"], [19, "-2.2", "#B6F03C", "#141213", "The slow road"], [20, "1.4", "#FFE14D", "#141213", "Sex, plainly"], [21, "-0.8", "#C9B6FF", "#141213", "Making a baby"], [22, "2", "#D62D20", "#F4EDE1", "Porn is bad education"], [23, "-1.6", "#14213D", "#F4EDE1", "Your turn, grown-up"], [24, "0.9", "#F4EDE1", "#141213", "Completion"]];
-const SIT={1:'Noticing',7:'Your body and your bubble',11:'Body maps and periods',14:'Other people',18:'Pleasure and sex',21:'Babies, screens and finishing up'};
+const CARDS=[[1, "-2.2", "#FF5A36", "#141213", "Threshold"], [2, "1.4", "#FFE14D", "#141213", "Yes. No. Not yet."], [3, "-0.8", "#F4EDE1", "#141213", "Where feelings live"], [4, "2", "#9EE6C9", "#141213", "Feeling words"], [5, "-1.6", "#2B2D8C", "#F4EDE1", "Big feelings"], [6, "0.9", "#FFFFFF", "#141213", "Your feelings map"], [7, "-2.2", "#1F3BFF", "#F4EDE1", "All of it is yours"], [8, "1.4", "#00A86B", "#141213", "Your bubble"], [9, "-0.8", "#3D1C5C", "#F4EDE1", "Life's big loop"], [10, "2", "#FF8FC7", "#141213", "Lights on"], [11, "-1.6", "#FFE3D3", "#141213", "Body map: female"], [12, "0.9", "#DDEFE6", "#141213", "Body map: male"], [13, "-2.2", "#E8175D", "#F4EDE1", "Periods, for everyone"], [14, "1.4", "#6B2FE0", "#F4EDE1", "Butterflies or alarm bells"], [15, "-0.8", "#00B3B3", "#141213", "Who's steering?"], [16, "2", "#8FD3FF", "#141213", "Freeze is not yes"], [17, "-1.6", "#FF9E6B", "#141213", "Hot face"], [18, "0.9", "#FFB000", "#141213", "Your pleasure"], [19, "-2.2", "#0F5C4D", "#F4EDE1", "Good company"], [20, "1.4", "#B6F03C", "#141213", "The slow road"], [21, "-0.8", "#FFE14D", "#141213", "Sex, plainly"], [22, "2", "#C9B6FF", "#141213", "Making a baby"], [23, "-1.6", "#D62D20", "#F4EDE1", "Porn is bad education"], [24, "0.9", "#14213D", "#F4EDE1", "Your turn, grown-up"], [25, "-2.2", "#F4EDE1", "#141213", "Completion"]];
+const SIT={1:'Noticing',7:'Your body and your bubble',11:'Body maps and periods',14:'Other people',18:'Pleasure and your people',20:'Getting close, and sex',22:'Babies, screens and finishing up'};
 document.getElementById('cards').innerHTML=CARDS.map(([pg,t,bg,fg,ct])=>(SIT[pg]?`<h3 class="sit">Sitting ${Object.keys(SIT).indexOf(String(pg))+1}: ${SIT[pg]}</h3>`:'')+`<button class="card" type="button" data-pg="${pg}" style="--t:${t}deg"><span class="pic" style="background:${bg};color:${fg}">${pg}</span><span class="ct">${ct}</span></button>`).join('');
 }
 
@@ -21,6 +21,11 @@ document.getElementById('figslot').outerHTML=defs+'<div class="figs" id="figs">'
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const chunks=$$('.chunk'),KEY='ybhay-noticing';
+// Good company went in as page 19, so a place or a talk saved before that moves along with its page
+try{if(!localStorage.getItem('ybhay-v25')){const at=chunks.findIndex(c=>c.dataset.page==='19')-1,s=JSON.parse(localStorage.getItem(KEY)),t=JSON.parse(localStorage.getItem('ybhay-talks'));
+ if(s){['reached','at'].forEach(k=>{if(s[k]>=at)s[k]+=4});localStorage.setItem(KEY,JSON.stringify(s))}
+ if(t)localStorage.setItem('ybhay-talks',JSON.stringify(Object.fromEntries(Object.entries(t).map(([k,v])=>[k.replace(/^(19|2[0-4])(?=b?$)/,n=>+n+1),v]))));
+ localStorage.setItem('ybhay-v25','1')}}catch(e){}
 let reached=0,cur=0;
 const store={get(){try{return JSON.parse(localStorage.getItem(KEY))||null}catch(e){return null}},set(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}};
 
@@ -332,7 +337,7 @@ $('#jarbtn').addEventListener('click',()=>{const j=$('#jar');j.hidden=!j.hidden;
 $('#jarclose').addEventListener('click',()=>{$('#jar').hidden=true;$('#jarbtn').focus()});
 $('#jaradd').addEventListener('click',()=>{const v=$('#jarin').value.trim();if(!v)return;jar.push(v);$('#jarin').value='';saveJar()});
 drawJar();
-['6','10','17','20b'].forEach(n=>{const p=$(`.chunk[data-page="${n}"] .pause`);const d=document.createElement('div');d.className='restp';d.innerHTML='<p>Good place to stop for today.</p><button class="btn" type="button">Save our place</button>';d.querySelector('button').addEventListener('click',e=>{$('#stop').click();e.target.textContent='Saved. See you next time.'});p.append(d)});
+['6','10','17','19c','21b'].forEach(n=>{const p=$(`.chunk[data-page="${n}"] .pause`);const d=document.createElement('div');d.className='restp';d.innerHTML='<p>Good place to stop for today.</p><button class="btn" type="button">Save our place</button>';d.querySelector('button').addEventListener('click',e=>{$('#stop').click();e.target.textContent='Saved. See you next time.'});p.append(d)});
 $('#helpbtn').addEventListener('click',()=>{const h=$('#sos');h.hidden=!h.hidden;$('#jar').hidden=true;if(!h.hidden){$('#sosh').focus({preventScroll:true});h.scrollTop=0}});
 $('#sosx').addEventListener('click',()=>{$('#sos').hidden=true;$('#helpbtn').focus()});
 window.YB={FX,targets,cl,eio,vw,VH,svgPt,D,$,$$,store,live,chunks,unlock,freeze:false};

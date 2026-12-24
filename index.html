@@ -106,7 +106,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 </style>
 <section id="intro" class="chunk scene" data-len="230" data-bg="#201E1F" data-fg="#F4EDE1" data-who="Together" data-crumb="Start">
  <div class="stick"><div class="wrap">
-  <p class="rite">A rite of passage for tweens in 24 pages</p>
+  <p class="rite">A rite of passage for tweens in 25 pages</p>
   <h1 aria-label="Your body has a yes."><span class="kar">your</span><span class="kar">body</span><span class="kar">has a</span><span><span class="kar">yes</span><span class="stop" aria-hidden="true"></span></span></h1>
   <div class="tail">
    <p class="sub">A feelings-first, plain language walkthrough about bodies, puberty, pleasure, sex, porn and sensing your no.</p>
@@ -1129,7 +1129,118 @@ body.frozen *{animation-play-state:paused!important;transition:none!important}
  </div>
 </section>
 
-<!-- ============ 19 THE SLOW ROAD ============ -->
+<!-- ============ 19 GOOD COMPANY ============ -->
+<section class="chunk locked scene inter" data-fx="people" data-side data-b=".5" data-hold="1.5" data-len="340" data-bg="#201E1F" data-fg="#F4EDE1" data-who="Kid reads" data-crumb="Between pages">
+ <div class="stick"><div class="stagex" aria-hidden="true"><svg id="crowd" style="position:absolute;inset:0;width:100%;height:100%"></svg><div class="fill" id="crowdfill" style="background:#0F5C4D;opacity:1;clip-path:circle(0px at 50% 50%)"></div></div>
+  <div class="wrap" style="position:relative"><p class="kar">you'll meet thousands of people.</p><p class="kar">a handful will feel like home.</p><p class="kar">the first one is you.</p></div>
+ </div>
+</section>
+<style>
+.gc{margin:0 0 14px;padding:0;list-style:none;display:grid;gap:7px}
+.gc li{position:relative;padding-left:28px;line-height:1.4}
+.gc li::before{content:"";position:absolute;left:0;top:.36em;width:14px;height:14px;border-radius:50%;background:var(--gc,#FFE14D)}
+.rings{display:block;width:min(100%,460px);height:auto;margin:6px 0 14px}
+.rings text{font-family:"Archivo Black",sans-serif;font-size:21px;text-anchor:middle;fill:#141213}
+#bridge .plk{transition:transform .6s cubic-bezier(.3,1.4,.5,1),opacity .5s;transform-box:fill-box;transform-origin:0 50%}
+#bridge .plk.off{transform:translateY(-70px);opacity:0}#bridge .plk.fell{transform:translateY(90px) rotate(50deg);opacity:0}#bridge .plk.hang{transform:rotate(74deg)}
+#bridge .pal{transition:transform 1.1s cubic-bezier(.5,0,.3,1)}
+.duo{border-radius:22px;overflow:hidden;background:#141213;color:#F4EDE1;margin:0 0 14px}
+.duo svg{display:block;width:100%;height:auto;max-height:min(40vh,300px)}
+.duo .cap{padding:12px 18px 16px}.duo h3{font-size:22px;margin:0 0 4px}.duo p{margin:0 0 10px;min-height:2.9em;line-height:1.4}
+.duo button{border:0;background:#FF5A36;color:#141213;border-radius:999px;padding:8px 20px;min-height:44px;font-weight:700}
+.duo text{font-family:"Archivo Black",sans-serif;font-size:24px;text-anchor:middle}
+.duo .mv{transition:transform .8s cubic-bezier(.45,0,.3,1.1),opacity .5s}
+.duo .only{opacity:0;transition:opacity .4s .35s}.duo.gone .only{opacity:1}.duo .both{transition:opacity .25s}.duo.gone .both{opacity:0}
+.song{display:grid;gap:8px;margin:8px 0 14px}
+.song button{text-align:left;border:2px solid #F4EDE1;background:transparent;border-radius:16px;padding:10px 16px;min-height:52px;line-height:1.3}
+.song button i{display:block}.song button b{display:none;font-family:"Archivo Black",sans-serif;font-weight:400;font-size:19px;margin-top:4px}
+.song button[aria-expanded=true]{background:#FFE14D;border-color:#FFE14D;color:#141213}
+.song button[aria-expanded=true] i{text-decoration:line-through;font-size:15px}.song button[aria-expanded=true] b{display:block}
+.stepz{margin:0 0 14px;padding-left:1.3em}.stepz li{margin-bottom:6px}
+.tellb{background:#FFE14D;color:#141213;border-radius:18px;padding:16px 18px;margin:14px 0}
+</style>
+<section class="chunk locked plate thinking" data-page="19" data-enter="cut" data-bg="#0F5C4D" data-fg="#F4EDE1" data-who="Kid reads" data-crumb="Page 19, good company" style="--pb:#0F5C4D;--pf:#F4EDE1">
+ <div class="wrap">
+  <p class="pg">Page 19, your people</p>
+  <h2>Good company.</h2>
+  <div class="think"><p class="tl">Think first. Both guess out loud.</p><p class="tq">How does your body tell you someone's good company?</p><p class="ta">Your shoulders drop. You laugh more. You stop rehearsing what you're going to say.</p></div>
+  <p>The people in your life shape your days more than almost anything else. Good ones make it feel safer, funnier and easier.</p>
+  <svg class="rings" id="rings" viewBox="0 0 480 252" role="img" aria-label="Rings spreading out from you: first you, then family, then the people you pick, then one day, maybe, someone closer."></svg>
+  <p><strong>Start in the middle.</strong> How you talk to yourself counts. Be good company in there. You didn't pick your family. You do get to pick your friends, your teammates and, one day, maybe, someone closer. No rush on that one.</p>
+  <p style="margin-bottom:6px"><strong>What good company looks like</strong></p>
+  <ul class="gc"><li>It's fun, and you can be a total goose.</li><li>They do what they said they'd do.</li><li>Your private stuff stays private.</li><li>They make time for you, and they're glad you have other friends too.</li><li>You can say what you need, and they listen. You do the same for them.</li><li>You can say anything. You never have to say everything.</li></ul>
+  <div class="fx">
+   <p style="margin:0"><strong>Build the bridge.</strong> Trust gets built one small thing at a time. Read what your friend did, then decide together: what happens to the bridge?</p>
+   <div class="sort" id="bridge"></div>
+   <p><strong>Bumps are normal.</strong> Good friends argue. Then they fix it. A real sorry has two halves: saying it, and doing it differently next time.</p>
+   <p><strong>Mix it up.</strong> Spend time with lots of different people. It's how you find out what feels good to you.</p>
+  </div>
+  <div class="pause">
+   <h3>Try this: thank a plank</h3>
+   <p>Each tell the other one small thing they did that made you trust them. Grown-up goes first.</p>
+   <div class="talk" data-easy="What makes someone fun to be around?" data-deeper="What's a small thing a friend does that makes you trust them?" data-brave="When did you last need to say sorry? What did you do differently after?" data-first="Grown-up first."></div>
+   <button class="next" type="button">Ready for part two</button>
+  </div>
+ </div>
+</section>
+
+<!-- page 19, part two -->
+<section class="chunk locked plate thinking" data-page="19b" data-enter="cut" data-bg="#0F5C4D" data-fg="#F4EDE1" data-who="Kid reads" data-crumb="Page 19, two whole people" style="--pb:#0F5C4D;--pf:#F4EDE1">
+ <div class="wrap">
+  <p class="pg">Page 19, part two</p>
+  <h2>Two whole people.</h2>
+  <div class="think"><p class="tl">Think first. Both guess out loud.</p><p class="tq">Two trees share a hammock. Two cards prop each other up. Take one away. What happens to the other?</p><p class="ta">The tree stays standing. The card falls flat.</p></div>
+  <p class="rule">The best relationships are two whole people choosing each other.</p>
+  <p><strong>Leaning on people is good.</strong> Kids are meant to lean on their grown-ups, and friends lean on each other. You just need roots of your own too: other friends, your own ideas, stuff you love doing.</p>
+  <p><strong>Getting swept up is normal.</strong> A new best friend or a crush can fill your whole head for a while. Grown-ups do it too. Keep your other people and your own stuff going while it settles.</p>
+  <p style="margin-bottom:6px"><strong>When one person becomes your everything</strong></p>
+  <ul class="gc" style="--gc:#FF5A36"><li>You drop your other friends.</li><li>Nothing's fun unless they're there.</li><li>Their mood decides your whole day.</li><li>You'd say yes to anything, just to keep them.</li></ul>
+  <p>Grown-ups call that codependence. It can happen to anyone, and you can grow your roots back. Start small: do one thing you love without them, and tell someone you trust.</p>
+  <div class="fx">
+   <div class="duo" id="duoT"><svg viewBox="0 0 520 280" aria-hidden="true"></svg><div class="cap"><h3>Two whole people</h3><p aria-live="polite"></p><button type="button">Take one away</button></div></div>
+   <div class="duo" id="duoC"><svg viewBox="0 0 520 280" aria-hidden="true"></svg><div class="cap"><h3>Can't stand up alone</h3><p aria-live="polite"></p><button type="button">Take one away</button></div></div>
+   <p style="margin:0"><strong>Fix the love song.</strong> Loads of songs say "I'm nothing without you". Great to sing, terrible advice. Tap a line to fix it.</p>
+   <div class="song" id="song"></div>
+  </div>
+  <p class="tellb"><strong>If someone says they'll hurt themselves if you leave,</strong> that's too big for one kid to hold. Tell a grown-up straight away, even if you promised not to. It isn't your fault, and it isn't your job to fix.</p>
+  <div class="pause">
+   <h3>Try this: lean, then stand</h3>
+   <p>Stand shoulder to shoulder and both lean in. Feel how much you're holding up. Now each find your own two feet, shoulders still touching. Which one could you do all day?</p>
+   <div class="talk" data-easy="Which song says &quot;I can't live without you&quot;? Sing a bit, then fix it." data-deeper="What are your roots? Name three things that are just yours." data-brave="Grown-up, did you ever get so caught up in someone that you lost track of your own stuff? What brought you back?" data-first="Kid first."></div>
+   <button class="next" type="button">Ready for part three</button>
+  </div>
+ </div>
+</section>
+
+<!-- page 19, part three -->
+<section class="chunk locked plate thinking" data-page="19c" data-enter="cut" data-bg="#0F5C4D" data-fg="#F4EDE1" data-who="Grown-up reads" data-crumb="Page 19, bumpy or bad news" style="--pb:#0F5C4D;--pf:#F4EDE1">
+ <div class="wrap">
+  <p class="pg">Page 19, part three</p>
+  <h2>Bumpy, or bad news?</h2>
+  <div class="think"><p class="tl">Think first. Both guess out loud.</p><p class="tq">Everyone stuffs up sometimes. How do you tell a bump from bad news?</p><p class="ta">A bump gets fixed. Bad news keeps happening.</p></div>
+  <p style="margin-bottom:6px"><strong>Bad news looks like</strong></p>
+  <ul class="gc" style="--gc:#FF5A36"><li>They push you into things you don't want to do.</li><li>They make fun of you, or talk down to you like they're better than you.</li><li>You tiptoe around their moods in case they blow up.</li><li>You're scared to say what you need.</li><li>They spread your private stuff around.</li><li>They don't like you having other friends.</li><li>They say sorry, then do it again. And again.</li></ul>
+  <p>Feeling shy about saying something is normal. Feeling scared of what they'll do is a sign.</p>
+  <p style="margin-bottom:6px"><strong>What you can do</strong></p>
+  <ol class="stepz"><li><strong>Say it.</strong> "I didn't like it when you told people. Please don't do that again."</li><li><strong>Watch what changes.</strong> Believe what they do next more than what they say.</li><li><strong>Step back.</strong> You're allowed to end a friendship, even an old one, even if they're sad about it. If they broke your trust in a big way, you don't owe them another go.</li></ol>
+  <p><strong>You're the one who's in it.</strong> "You two are so good together" is no reason to stay. How it feels to you is what counts.</p>
+  <div class="fx">
+   <p style="margin:0">Bump or bad news? Decide together, then tap.</p>
+   <div class="sort" data-stage="bump" data-opts="Bump|Bad news" data-items='[["You argued over the rules and both sulked.","Bump","Talk when you&#39;re both calm."],["They call you names, then say “can&#39;t you take a joke?”","Bad news","A joke that makes you feel small is not a joke."],["They forgot your birthday, felt awful and made it up to you.","Bump","That&#39;s repair."],["You check their mood before you dare speak.","Bad news","That&#39;s tiptoeing."],["They want a weekend to themselves.","Bump","Everyone needs space."],["“If you hang out with her, we&#39;re finished.”","Bad news","Good friends are glad you have other friends."],["“Don&#39;t tell anyone I hurt you.”","Bad news","Tell a grown-up you trust now. It is never your fault."]]'></div>
+   <p class="tellb"><strong>Hurting you, threatening you, or touching you in a way that's not okay?</strong> Skip the steps. Tell someone from your five people. Telling to stay safe is never gossip.</p>
+   <p><strong>What if it's someone in your family, or a grown-up?</strong> You can't just walk away, and it isn't your job to fix them. Tell a different grown-up you trust, or call Kids Helpline, <a href="tel:1800551800" style="color:inherit">1800 55 1800</a>. If the first person doesn't help, tell another one.</p>
+  </div>
+  <p><strong>It works both ways.</strong> Everyone's been bad news on a bad day. If it was you, own it, say sorry and change it.</p>
+  <div class="pause">
+   <h3>Try this</h3>
+   <p>Practise the line out loud, about something silly: "I didn't like it when you ate my last chip. Please don't do that again." Swap.</p>
+   <div class="talk" data-easy="What would make you stop trusting a character in a film or book?" data-deeper="How many sorries is too many for the same thing?" data-brave="Grown-up, when did you stay in a friendship too long? What did you learn?" data-first="Kid first."></div>
+   <button class="next" type="button">Ready for page 20</button>
+  </div>
+ </div>
+</section>
+
+<!-- ============ 20 THE SLOW ROAD ============ -->
 <section class="chunk locked scene inter" data-fx="road" data-b=".36" data-len="360" data-bg="#201E1F" data-fg="#F4EDE1" data-who="Kid reads" data-crumb="Between pages">
  <div class="stick top"><div class="stagex" aria-hidden="true"><svg id="roadsvg" viewBox="0 0 1000 200" preserveAspectRatio="none" style="position:absolute;left:4vw;right:4vw;width:92vw;height:120px;overflow:visible;bottom:10svh"><line x1="20" y1="100" x2="980" y2="100" stroke="#B6F03C" stroke-width="6" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" id="roadl"/></svg><div id="roadstops" style="position:absolute;left:4vw;width:92vw;bottom:calc(10svh + 60px)"></div></div>
   <div class="wrap" style="position:relative"><p class="kar">getting close to someone isn't one big leap.</p><p class="kar">it's a road with lots of stops.</p><p class="kar">each stop needs its own yes.</p></div>
@@ -1151,9 +1262,9 @@ body.frozen *{animation-play-state:paused!important;transition:none!important}
 .flip2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin:14px 0}
 .flip2 div{background:rgba(0,0,0,.1);border-radius:16px;padding:14px}
 </style>
-<section class="chunk locked plate thinking" data-page="19" data-bg="#B6F03C" data-fg="#141213" data-who="Kid reads" data-crumb="Page 19, the slow road" style="--pb:#B6F03C;--pf:#141213">
+<section class="chunk locked plate thinking" data-page="20" data-bg="#B6F03C" data-fg="#141213" data-who="Kid reads" data-crumb="Page 20, the slow road" style="--pb:#B6F03C;--pf:#141213">
  <div class="wrap">
-  <p class="pg">Page 19, one day</p>
+  <p class="pg">Page 20, one day</p>
   <h2>The slow road.</h2>
   <div class="think"><p class="tl">Think first. Both guess out loud.</p><p class="tq">If getting close to someone is a road, what's the very first stop?</p><p class="ta">Talking. Then holding hands, hugging, kissing, touching, and sex much later. Stops can be years apart.</p></div>
   <p>Each stop needs its own yes. You can stop anywhere, turn around, or stay put for years.</p>
@@ -1170,12 +1281,12 @@ body.frozen *{animation-play-state:paused!important;transition:none!important}
    <h3>Try this</h3>
    <p>Walk the road in your head. Where does your body first say "not yet"? That's your stop for now, and that's fine.</p>
    <div class="talk" data-easy="What makes someone a good person to hold hands with?" data-deeper="What do you think makes someone ready for the next stop?" data-brave="What would you do if someone wanted to skip stops with you?" data-first="Kid first."></div>
-   <button class="next" type="button">Ready for page 20</button>
+   <button class="next" type="button">Ready for page 21</button>
   </div>
  </div>
 </section>
 
-<!-- ============ 20 SEX, PLAINLY ============ -->
+<!-- ============ 21 SEX, PLAINLY ============ -->
 <section class="chunk locked scene inter" data-b=".8" data-len="250" data-bg="#201E1F" data-fg="#F4EDE1" data-who="Grown-up reads" data-crumb="Between pages">
  <div class="stick"><div class="wrap"><p class="kar">the big one.</p><p class="kar">no drama. no giggling required.</p><p class="kar">(giggling allowed.)</p></div></div>
 </section>
@@ -1188,16 +1299,16 @@ body.frozen *{animation-play-state:paused!important;transition:none!important}
 #frymsg{background:#141213;color:#F4EDE1;border-radius:18px;padding:14px 16px;margin-top:10px;min-height:4.2em}
 .good{background:#141213;color:#F4EDE1;border-radius:18px;padding:16px 18px;margin:14px 0}
 </style>
-<section class="chunk locked plate" data-page="20" data-bg="#FFE14D" data-fg="#141213" data-who="Grown-up reads" data-crumb="Page 20, sex, plainly" style="--pb:#FFE14D;--pf:#141213">
+<section class="chunk locked plate" data-page="21" data-bg="#FFE14D" data-fg="#141213" data-who="Grown-up reads" data-crumb="Page 21, sex, plainly" style="--pb:#FFE14D;--pf:#141213">
  <div class="wrap">
-  <p class="pg">Page 20, the big one</p>
+  <p class="pg">Page 21, the big one</p>
   <h2>Sex, plainly.</h2>
   <p>Sex is when people share their bodies for pleasure, fun and closeness. It's also how many babies are made: sperm meets egg. It isn't only a penis and a vagina meeting. It's lots of kissing and touching, between people of any gender who trust each other and both want to be close.</p>
   <p><strong>It's for much later</strong>, when you're ready and your whole body says yes.</p>
   <p><strong>The law backs you up.</strong> In Australia you have to be 16 before you can legally agree to sex (17 in South Australia and Tasmania). A grown-up doing anything sexual with a kid is always wrong, always against the law, and never the kid's fault.</p>
   <div class="fx">
    <p style="margin:0">Heard it at school. True, or nope?</p>
-   <div class="sort" data-stage="stamp" data-opts="True|Nope" data-items='[["“Sex is only for making babies.”","Nope","Most of the time people have it for closeness and fun."],["“You can change your mind halfway through.”","True","Any time, any reason, and everyone stops."],["“Real sex looks like porn.”","Nope","That&#39;s acting, with editing. Page 22 has more."],["“If you&#39;re going out, you owe them sex.”","Nope","Nobody ever owes anybody."],["“It can be awkward and a bit funny.”","True","Bodies make odd noises. People laugh."],["“Everyone&#39;s doing it.”","Nope","People start at very different ages. Some never want to. All fine."],["“You can ask a doctor about it.”","True","They&#39;ve heard every question there is."]]'></div>
+   <div class="sort" data-stage="stamp" data-opts="True|Nope" data-items='[["“Sex is only for making babies.”","Nope","Most of the time people have it for closeness and fun."],["“You can change your mind halfway through.”","True","Any time, any reason, and everyone stops."],["“Real sex looks like porn.”","Nope","That&#39;s acting, with editing. Page 23 has more."],["“If you&#39;re going out, you owe them sex.”","Nope","Nobody ever owes anybody."],["“It can be awkward and a bit funny.”","True","Bodies make odd noises. People laugh."],["“Everyone&#39;s doing it.”","Nope","People start at very different ages. Some never want to. All fine."],["“You can ask a doctor about it.”","True","They&#39;ve heard every question there is."]]'></div>
   <p class="good"><strong>One day, in the future: what good sex feels like.</strong> Definitely not what porn shows. Good sex is slow enough to talk. It's laughing, checking in, being silly. Saying "more of this," "let's change that" or "let's stop," and being heard. If it stops feeling good for anyone, it stops. Safe sex also means staying healthy: condoms, contraception, check-ups. Ask us when you're ready.</p>
   </div>
   <div class="pause">
@@ -1209,10 +1320,10 @@ body.frozen *{animation-play-state:paused!important;transition:none!important}
  </div>
 </section>
 
-<!-- page 20, part two -->
-<section class="chunk locked plate thinking" data-page="20b" data-enter="cut" data-bg="#FFE14D" data-fg="#141213" data-who="Kid reads" data-crumb="Page 20, a real yes" style="--pb:#FFE14D;--pf:#141213">
+<!-- page 21, part two -->
+<section class="chunk locked plate thinking" data-page="21b" data-enter="cut" data-bg="#FFE14D" data-fg="#141213" data-who="Kid reads" data-crumb="Page 21, a real yes" style="--pb:#FFE14D;--pf:#141213">
  <div class="wrap">
-  <p class="pg">Page 20, part two</p>
+  <p class="pg">Page 21, part two</p>
   <h2>A real yes.</h2>
   <div class="think"><p class="tl">Think first. Both guess out loud.</p><p class="tq">What makes a yes a real yes?</p><p class="ta">It's freely given, reversible, informed, enthusiastic and specific. A real yes is FRIES.</p></div>
   <p>FRIES works now, too: for hugs, tickling, wrestling, or posting someone's photo.</p>
@@ -1228,12 +1339,12 @@ body.frozen *{animation-play-state:paused!important;transition:none!important}
    <h3>Try this</h3>
    <p>Ask each other for a high five, a hug or a chip. Answer yes, no or not yet, and mean it. Swap.</p>
    <div class="talk" data-easy="Which letter of FRIES matters most to you?" data-deeper="Where could you use FRIES this week? Hugs, tickling, posting photos?" data-brave="When is it hard to say no to someone you like? What could you say?" data-first="Kid first."></div>
-   <button class="next" type="button">Ready for page 21</button>
+   <button class="next" type="button">Ready for page 22</button>
   </div>
  </div>
 </section>
 
-<!-- ============ 21 MAKING A BABY ============ -->
+<!-- ============ 22 MAKING A BABY ============ -->
 <section class="chunk locked scene inter" data-fx="race" data-hold="3.5" data-side data-b=".3" data-len="340" data-bg="#201E1F" data-fg="#F4EDE1" data-who="Kid reads" data-crumb="Between pages">
  <div class="stick top"><div class="stagex" aria-hidden="true" id="racer"><div id="egg" style="position:absolute;right:12vw;top:58%;width:22vmin;height:22vmin;margin-top:-11vmin;border-radius:50%;background:#C9B6FF;opacity:.9"></div></div>
   <div class="wrap" style="position:relative"><p class="kar">the world's slowest race.</p><p class="kar">millions start. one gets in.</p></div>
@@ -1247,15 +1358,15 @@ body.frozen *{animation-play-state:paused!important;transition:none!important}
 #mart{position:absolute;right:0;top:50%;translate:0 -50%;width:min(56%,300px);height:auto;overflow:visible}
 #mtxt{font-size:20px;margin:4px 0 2px!important}#mtxt b{font-family:"Archivo Black",sans-serif;font-weight:400}
 #bigdot{position:absolute;border-radius:50%;background:#FF5A36;translate:-50% -50%;transition:width .7s cubic-bezier(.3,1.3,.5,1),height .7s cubic-bezier(.3,1.3,.5,1);pointer-events:none}
-[data-page="21"]{overflow:clip}[data-page="21"]>.wrap{position:relative;z-index:1}
-[data-page="21"] .fams span{background:rgba(244,237,225,.55)}
+[data-page="22"]{overflow:clip}[data-page="22"]>.wrap{position:relative;z-index:1}
+[data-page="22"] .fams span{background:rgba(244,237,225,.55)}
 .fams{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin:12px 0}
 .fams span{background:rgba(0,0,0,.1);border-radius:14px;padding:10px 12px;font-size:16px}
 </style>
-<section class="chunk locked plate thinking" data-page="21" data-enter="cut" data-bg="#C9B6FF" data-fg="#141213" data-who="Kid reads" data-crumb="Page 21, making a baby" style="--pb:#C9B6FF;--pf:#141213">
+<section class="chunk locked plate thinking" data-page="22" data-enter="cut" data-bg="#C9B6FF" data-fg="#141213" data-who="Kid reads" data-crumb="Page 22, making a baby" style="--pb:#C9B6FF;--pf:#141213">
  <div id="bigdot" aria-hidden="true"></div>
  <div class="wrap">
-  <p class="pg">Page 21, where you came from</p>
+  <p class="pg">Page 22, where you came from</p>
   <h2>Making a baby.</h2>
   <div class="think"><p class="tl">Think first. Both guess out loud.</p><p class="tq">How long does a baby take to grow, and how many sperm get into the egg?</p><p class="ta">About nine months. And only one sperm gets in.</p></div>
   <p>A baby starts with two tiny cells: a sperm (made in testicles) and an egg (from ovaries). When they join, they can grow into a baby inside a uterus (womb).</p>
@@ -1279,12 +1390,12 @@ body.frozen *{animation-play-state:paused!important;transition:none!important}
    <h3>Try this</h3>
    <p>Find your belly button. That's where you were plugged in for nine months. Press it gently. Weird, right?</p>
    <div class="talk" data-easy="What do you want to know about the day you were born?" data-deeper="Kid, ask anything about how you were made. Grown-up, tell the true version." data-brave="What kind of family might you want one day, if any?" data-first="Kid asks first."></div>
-   <button class="next" type="button">Ready for page 22</button>
+   <button class="next" type="button">Ready for page 23</button>
   </div>
  </div>
 </section>
 
-<!-- ============ 22 PORN IS BAD EDUCATION ============ -->
+<!-- ============ 23 PORN IS BAD EDUCATION ============ -->
 <section class="chunk locked scene inter" data-fx="clapper" data-side data-b=".42" data-len="320" data-bg="#201E1F" data-fg="#F4EDE1" data-who="Grown-up reads" data-crumb="Between pages">
  <div class="stick"><div class="stagex" aria-hidden="true"><div id="clap" style="position:absolute;right:8vw;top:50%;width:min(36vw,340px);translate:0 -50%"><div id="clapt" style="height:44px;background:repeating-linear-gradient(135deg,#F4EDE1 0 22px,#141213 22px 44px);border-radius:6px 6px 0 0;transform-origin:left bottom;transform:rotate(-28deg)"></div><div style="background:#141213;border:4px solid #F4EDE1;padding:12px 14px;font-family:'Archivo Black',sans-serif;color:#F4EDE1;font-size:clamp(14px,1.6vw,20px);line-height:1.6">SCENE: FAKE<br>TAKE: 47<br><span id="clapn" style="color:#D62D20">(edited)</span></div></div><div class="fill" id="clapfill" style="background:#D62D20"></div></div>
   <div class="wrap" style="position:relative"><p class="kar">paid actors.</p><p class="kar">angles and editing.</p><p class="kar">it teaches you nothing about what feels good.</p></div>
@@ -1317,9 +1428,9 @@ body.frozen *{animation-play-state:paused!important;transition:none!important}
 .names3{display:grid;gap:8px;margin:10px 0}
 .names3 input{font:inherit;border:0;border-bottom:2px solid #F4EDE1;background:transparent;color:#F4EDE1;padding:6px 0}
 </style>
-<section class="chunk locked plate thinking" data-page="22" data-enter="cut" data-bg="#D62D20" data-fg="#F4EDE1" data-who="Grown-up reads" data-crumb="Page 22, porn is bad education" style="--pb:#D62D20;--pf:#F4EDE1">
+<section class="chunk locked plate thinking" data-page="23" data-enter="cut" data-bg="#D62D20" data-fg="#F4EDE1" data-who="Grown-up reads" data-crumb="Page 23, porn is bad education" style="--pb:#D62D20;--pf:#F4EDE1">
  <div class="wrap">
-  <p class="pg">Page 22, screens and secrets</p>
+  <p class="pg">Page 23, screens and secrets</p>
   <h2>Porn is bad education.</h2>
   <div class="think"><p class="tl">Think first. Both guess out loud.</p><p class="tq">Out of every 10 Aussie teens who've seen porn, how many first saw it before they turned 13?</p><p class="ta">About 4 in 10. Most didn't go looking: they stumbled on it, or someone showed it to them. (eSafety Commissioner)</p></div>
   <div class="stat" aria-label="4 out of 10"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
@@ -1341,10 +1452,10 @@ body.frozen *{animation-play-state:paused!important;transition:none!important}
  </div>
 </section>
 
-<!-- page 22, part two -->
-<section class="chunk locked plate" data-page="22b" data-enter="cut" data-bg="#D62D20" data-fg="#F4EDE1" data-who="Grown-up reads" data-crumb="Page 22, surprise or secret" style="--pb:#D62D20;--pf:#F4EDE1">
+<!-- page 23, part two -->
+<section class="chunk locked plate" data-page="23b" data-enter="cut" data-bg="#D62D20" data-fg="#F4EDE1" data-who="Grown-up reads" data-crumb="Page 23, surprise or secret" style="--pb:#D62D20;--pf:#F4EDE1">
  <div class="wrap">
-  <p class="pg">Page 22, part two</p>
+  <p class="pg">Page 23, part two</p>
   <h2>Surprise or secret?</h2>
   <p>Surprises get told soon and make people happy. Secrets about touching never get kept, even if it's someone in your family. If the first person you tell doesn't help, tell another one.</p>
   <p><strong>Asked for a photo?</strong> Don't send. If someone threatens you, don't pay. Screenshot it, block, and tell us. You're not in trouble. Sharing a sexual image of anyone under 18 is serious, even between kids.</p>
@@ -1357,12 +1468,12 @@ body.frozen *{animation-play-state:paused!important;transition:none!important}
    <p>Still the right people? Change anyone you like.</p>
    <div class="fivein"><label><span>1</span><input id="g1" type="text" autocomplete="off" aria-label="Trusted grown-up 1"></label><label><span>2</span><input id="g2" type="text" autocomplete="off" aria-label="Trusted grown-up 2"></label><label><span>3</span><input id="g3" type="text" autocomplete="off" aria-label="Trusted grown-up 3"></label><label><span>4</span><input id="g4" type="text" autocomplete="off" aria-label="Trusted grown-up 4"></label><label><span>5</span><input id="g5" type="text" autocomplete="off" aria-label="Trusted grown-up 5"></label></div>
    <div class="talk" data-easy="Out of your people, who would you tell first, and why them?" data-deeper="What's the difference between private and secret?" data-brave="What might make it hard to tell someone? What would help?" data-first="Kid first."></div>
-   <button class="next" type="button">Ready for page 23</button>
+   <button class="next" type="button">Ready for page 24</button>
   </div>
  </div>
 </section>
 
-<!-- ============ 23 YOUR TURN, GROWN-UP ============ -->
+<!-- ============ 24 YOUR TURN, GROWN-UP ============ -->
 <section class="chunk locked scene inter" data-fx="swap" data-side data-b=".5" data-len="280" data-bg="#201E1F" data-fg="#F4EDE1" data-who="Kid reads" data-crumb="Between pages">
  <div class="stick"><div class="stagex" aria-hidden="true"><svg id="cups" viewBox="0 0 300 160" style="position:absolute;right:8vw;bottom:14svh;width:min(34vw,320px)"><g fill="none" stroke="#F4EDE1" stroke-width="5" stroke-linecap="round"><path d="M40 70 h70 v40 a30 30 0 0 1 -30 30 h-10 a30 30 0 0 1 -30 -30z M110 82 a14 14 0 0 1 0 28"/><path d="M170 70 h70 v40 a30 30 0 0 1 -30 30 h-10 a30 30 0 0 1 -30 -30z M240 82 a14 14 0 0 1 0 28"/><path class="st" d="M65 58 q-8 -14 0 -26 q8 -12 0 -26" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/><path class="st" d="M85 58 q-8 -14 0 -26 q8 -12 0 -26" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/><path class="st" d="M195 58 q-8 -14 0 -26 q8 -12 0 -26" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/><path class="st" d="M215 58 q-8 -14 0 -26 q8 -12 0 -26" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></g></svg><div class="fill" id="swapfill" style="background:#14213D"></div></div>
   <div class="wrap" style="position:relative"><p class="kar">swap seats.</p><p class="kar">this page is for the grown-up.</p><p class="kar">kids, you can read along.</p></div>
@@ -1381,9 +1492,9 @@ body.frozen *{animation-play-state:paused!important;transition:none!important}
 .tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin:12px 0}
 .tips p{margin:0;background:rgba(255,255,255,.08);border-radius:14px;padding:12px 14px}
 </style>
-<section class="chunk locked plate" data-page="23" data-enter="cut" data-bg="#14213D" data-fg="#F4EDE1" data-who="Grown-up reads" data-crumb="Page 23, your turn, grown-up" style="--pb:#14213D;--pf:#F4EDE1">
+<section class="chunk locked plate" data-page="24" data-enter="cut" data-bg="#14213D" data-fg="#F4EDE1" data-who="Grown-up reads" data-crumb="Page 24, your turn, grown-up" style="--pb:#14213D;--pf:#F4EDE1">
  <div class="wrap">
-  <p class="pg">Page 23, for the grown-up</p>
+  <p class="pg">Page 24, for the grown-up</p>
   <h2>Your turn, grown-up.</h2>
   <p>Kids learn more from how you react than from anything you say. Staying calm is the curriculum.</p>
   <div class="fx">
@@ -1401,9 +1512,9 @@ body.frozen *{animation-play-state:paused!important;transition:none!important}
  </div>
 </section>
 
-<!-- ============ 24 COMPLETION ============ -->
+<!-- ============ 25 COMPLETION ============ -->
 <section class="chunk locked scene inter" data-fx="callback" data-b=".4" data-len="300" data-bg="#201E1F" data-fg="#F4EDE1" data-who="Together" data-crumb="Between pages">
- <div class="stick"><div class="wrap"><p class="kar">twenty-four pages.</p><p class="kar">one thing to remember.</p><h1 id="cbtitle" style="font-size:clamp(48px,min(12vw,13vh),120px);text-transform:lowercase;line-height:.86;letter-spacing:-.05em;margin-top:.4em;opacity:0">your body<br>has a yes<span class="stop2" style="display:inline-block;width:.2em"></span></h1></div></div>
+ <div class="stick"><div class="wrap"><p class="kar">twenty-five pages.</p><p class="kar">one thing to remember.</p><h1 id="cbtitle" style="font-size:clamp(48px,min(12vw,13vh),120px);text-transform:lowercase;line-height:.86;letter-spacing:-.05em;margin-top:.4em;opacity:0">your body<br>has a yes<span class="stop2" style="display:inline-block;width:.2em"></span></h1></div></div>
 </section>
 <style>
 .vows{list-style:none;padding:0;margin:10px 0;display:grid;gap:6px}
@@ -1416,9 +1527,9 @@ body.frozen *{animation-play-state:paused!important;transition:none!important}
 .jarlist{display:grid;gap:6px;margin:8px 0}
 .jarlist p{margin:0;background:rgba(0,0,0,.08);border-radius:12px;padding:8px 12px}
 </style>
-<section class="chunk locked plate" data-page="24" data-bg="#F4EDE1" data-fg="#141213" data-who="Together" data-crumb="Page 24, completion" style="--pb:#F4EDE1;--pf:#141213">
+<section class="chunk locked plate" data-page="25" data-bg="#F4EDE1" data-fg="#141213" data-who="Together" data-crumb="Page 25, completion" style="--pb:#F4EDE1;--pf:#141213">
  <div class="wrap">
-  <p class="pg">Page 24, closing</p>
+  <p class="pg">Page 25, closing</p>
   <h2>Completion.</h2>
   <div class="fx">
    <p style="margin:0">Kid reads each one out loud. Tap it once it's said.</p>
@@ -1529,7 +1640,7 @@ body.ending:not(.ended) #fnext,body.ending #watch,body.ending #stop,body.ending 
 .card em{font-size:14px;opacity:.7}
 </style>
 <button id="open" type="button" aria-controls="idx" aria-expanded="false">Contents</button>
-<div id="idx" hidden role="dialog" aria-modal="true" aria-labelledby="idxh"><button id="close" type="button">Close</button><h2 id="idxh">All 24 pages.</h2><p>Six sittings, a few pages each. Don't do it all in one go. Jump to any page.</p><div class="cards" id="cards"></div><div class="wipebox" style="width:min(1180px,100%);margin:34px auto 0"><p class="small">Names, jar questions and your place are saved on this device only.</p><button class="wipeall" type="button">Clear everything</button></div></div>
+<div id="idx" hidden role="dialog" aria-modal="true" aria-labelledby="idxh"><button id="close" type="button">Close</button><h2 id="idxh">All 25 pages.</h2><p>Seven sittings, a few pages each. Don't do it all in one go. Jump to any page.</p><div class="cards" id="cards"></div><div class="wipebox" style="width:min(1180px,100%);margin:34px auto 0"><p class="small">Names, jar questions and your place are saved on this device only.</p><button class="wipeall" type="button">Clear everything</button></div></div>
 <div id="bar" aria-hidden="true"></div>
 <div id="rotate" role="dialog" aria-labelledby="roth"><div><div class="ph" aria-hidden="true"></div><h2 id="roth">Turn your phone sideways.</h2><p>This book is made for a bigger screen. It works best on a laptop or tablet, or a phone held sideways.</p><button type="button" id="rotok">Carry on upright anyway</button></div></div>
 <button id="fnext" type="button" hidden></button><div id="hudbg" aria-hidden="true"></div><div id="hud"><span id="mark">your body has a yes<b>.</b></span><button type="button" id="crumb" title="Play">Start</button></div><button id="watch" type="button" aria-pressed="false">Watch</button><div id="turn" role="status"><b id="who">Together</b><button type="button" id="stop">Pause here</button><button type="button" id="jarbtn">Question jar<span id="jarn"></span></button><button type="button" id="helpbtn">Help</button></div>
@@ -1540,6 +1651,7 @@ body.ending:not(.ended) #fnext,body.ending #watch,body.ending #stop,body.ending 
 <script src="js/app.js"></script>
 <script src="js/book2.js"></script>
 <script src="js/games.js"></script>
+<script src="js/people.js"></script>
 
 </body>
 </html>

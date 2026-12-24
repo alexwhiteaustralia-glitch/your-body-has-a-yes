@@ -1,4 +1,4 @@
-// Pages 9 to 24: scene changes (FX) and page activities. Uses the helpers app.js puts on window.YB.
+// Pages 9 to 25: scene changes (FX) and page activities. Uses the helpers app.js puts on window.YB.
 {
 const {FX,targets,cl,eio,vw,VH,svgPt,D,$,$$,store}=window.YB;
 const hide={x:D.x,y:D.y,s:0};
@@ -313,7 +313,7 @@ $('#door').addEventListener('click',()=>{const on=++knocks%2===1,d=$('#door'),m=
  m.innerHTML=on?'<strong>Knocking works. This is your space.</strong>A private space means you can feel safe, relaxed and expressive. Not tight, scared or worried. Not secret, not shameful. Just yours.':'Door closed again. Your space, your call.'});
 targets.push(c=>{if(!c.querySelector('#door'))return;const r=$('#door').getBoundingClientRect();return onScreen(r)?{x:r.right-26,y:r.top+r.height*.52,s:12}:hide});
 
-/* ---------- 19 slow road ---------- */
+/* ---------- 20 slow road ---------- */
 const STOPS=['Talking','Holding hands','Hugging','Kissing','Touching','Sex, much later'];
 $('#roadstops').innerHTML=STOPS.map((s,i)=>`<span style="position:absolute;left:${2+i*19.2}%;translate:${i===0?'0':i===5?'-100%':'-50%'} 0;font-family:'Archivo Black';font-size:clamp(11px,1.5vw,18px);color:#B6F03C;white-space:nowrap;opacity:0">${s}</span>`).join('');
 const rstops=$$('#roadstops span');
@@ -338,13 +338,13 @@ $$('#road button').forEach((b,i)=>b.addEventListener('click',()=>goStop(i)));
 $('#rush').addEventListener('click',()=>goStop(5,true));
 targets.push(c=>{if(!c.querySelector('#road'))return;const i=Math.max(0,stopI),b=$$('#road button')[i],r=b.getBoundingClientRect(),q=$('.road').getBoundingClientRect();return onScreen(r)?{x:q.left+q.width*(i%2?.2:.8),y:r.top+r.height/2,s:22}:hide});
 
-/* ---------- 20 FRIES ---------- */
+/* ---------- 21 FRIES ---------- */
 const FR={F:'Freely given. No pressure, no guilt trips, no "if you liked me you would".',R:'Reversible. You can change your mind at any time, even halfway through.',I:'Informed. You know what you\'re agreeing to.',E:'Enthusiastic. A clear, happy yes. Not silence, not "I guess".',S:'Specific. Yes to one thing isn\'t yes to everything.'};
 let lastFry=null;
 $$('#fries .fry').forEach(b=>b.addEventListener('click',()=>{b.setAttribute('aria-pressed','true');lastFry=b;const all=$$('#fries .fry[aria-pressed=true]').length===5;$('#frymsg').innerHTML=`<strong>${b.textContent}:</strong> ${FR[b.textContent]}`+(all?'<br><strong>All five: that\'s a real yes. Served hot.</strong>':'')}));
 targets.push(c=>{if(!c.querySelector('#fries'))return;if(!lastFry)return hide;const r=lastFry.getBoundingClientRect();return onScreen(r)?{x:r.left+r.width/2,y:r.top-10,s:12}:hide});
 
-/* ---------- 21 the race: a loose crowd that wanders, stalls and thins out ---------- */
+/* ---------- 22 the race: a loose crowd that wanders, stalls and thins out ---------- */
 {
 const racer=$('#racer'),cv=document.createElement('canvas'),g=cv.getContext('2d'),still=matchMedia('(prefers-reduced-motion:reduce)').matches,TAU=Math.PI*2;
 css(cv,{position:'absolute',inset:0,width:'100%',height:'100%'});racer.append(cv);
@@ -429,7 +429,7 @@ $('#mon').addEventListener('input',mon);mon();new ResizeObserver(place).observe(
 targets.push(c=>{if(!c.querySelector('#bigdot'))return;const r=rectC(big);return onScreen(r.r)&&m<3?{x:r.x,y:r.y,s:Math.max(8,r.r.width)}:hide});
 }
 
-/* ---------- 22 clapper and the drill ---------- */
+/* ---------- 23 clapper and the drill ---------- */
 FX.clapper=(o,p)=>{const c=cl((p-.44)/.06);$('#clapt').style.transform=`rotate(${-28+28*c}deg)`;$('#clapn').textContent=c>=1?'(also fake)':'(edited)';
  $('#clapfill').style.opacity=cl((p-.85)/.15);
  if(c>0&&c<1){const r=$('#clapt').getBoundingClientRect();return{x:r.right-8,y:r.top+8,s:14}}
@@ -467,11 +467,11 @@ go(0);
 targets.push(c=>{if(!c.querySelector('#drill22'))return;const x=$('#x22');if(!x)return hide;const r=x.getBoundingClientRect();return onScreen(r)?{x:r.left-14,y:r.top+r.height/2,s:12}:hide});
 }
 const KG='ybhay-grownups';let gg={};try{gg=JSON.parse(localStorage.getItem(KG))||{}}catch(e){}
-// the same five names show on the opening page, page 22 and in Help
+// the same five names show on the opening page, page 23 and in Help
 const five=[1,2,3,4,5],showFive=()=>{const n=five.map(i=>(gg['g'+i]||'').trim()).filter(Boolean),p=$('#sosfive');p.hidden=!n.length;p.textContent='Your people: '+n.join(', ')+'.'};
 five.forEach(i=>['t','g'].forEach(k=>{const e=$('#'+k+i);e.value=gg['g'+i]||'';e.addEventListener('input',()=>{gg['g'+i]=e.value;$('#'+(k==='t'?'g':'t')+i).value=e.value;showFive();try{localStorage.setItem(KG,JSON.stringify(gg))}catch(x){}})}));showFive();
 
-/* ---------- 23 your turn, grown-up ---------- */
+/* ---------- 24 your turn, grown-up ---------- */
 FX.swap=(o,p)=>{$$('#cups .st').forEach((s,i)=>s.style.strokeDashoffset=1-cl((p-.3-i*.05)/.3));$('#swapfill').style.opacity=cl((p-.84)/.16);
  if(p>.3&&p<.84){const r=$('#cups').getBoundingClientRect();return{x:r.left+r.width*.25,y:r.top+r.height*.5,s:12}}
  return p>=.84?hide:null};
@@ -483,7 +483,7 @@ $$('#qpick button').forEach(b=>b.addEventListener('click',()=>{$$('#qpick button
 $$('#formula button').forEach(b=>b.addEventListener('click',()=>{b.setAttribute('aria-pressed','true');if($$('#formula button[aria-pressed=true]').length===8)$('#tq').textContent='Nailed it. Pick another, or swap: grown-up asks, kid tries the formula.'}));
 targets.push(c=>{if(!c.querySelector('#formula'))return;const n=$$('#formula button').find(b=>b.getAttribute('aria-pressed')!=='true');if(!n)return hide;const r=n.getBoundingClientRect();return onScreen(r)?{x:r.left-12,y:r.top+r.height/2,s:12}:hide});
 
-/* ---------- 24 completion ---------- */
+/* ---------- 25 completion ---------- */
 FX.callback=(o,p)=>{const t=$('#cbtitle');t.style.opacity=cl((p-.42)*4);
  if(p>.55){const s=t.querySelector('.stop2').getBoundingClientRect(),fs=parseFloat(getComputedStyle(t).fontSize);return{x:s.left+s.width*.5,y:s.bottom-fs*.2,s:fs*.19}}
  return null};
