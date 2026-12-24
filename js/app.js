@@ -51,6 +51,14 @@ if(saved&&saved.reached>0){$('#back').hidden=false;$('#resume').focus()}
 $('#resume').addEventListener('click',()=>{$('#back').hidden=true;unlock(saved.reached,false);const t=chunks[Math.min(saved.at??saved.reached,saved.reached)];requestAnimationFrame(()=>t.scrollIntoView())});
 $('#restart').addEventListener('click',()=>{$('#back').hidden=true;store.set({reached:0})});
 
+// iPhones start a text selection from the nearest words when you hold a finger still, even on a button.
+// So while a finger is down on something you play with, nothing on the page can be selected.
+{const PLAY='button,summary,input[type=range],.plate svg,#touch,#mst,.wipe,#end',root=document.documentElement,off=()=>root.classList.remove('holding');
+document.addEventListener('touchstart',e=>{if(!e.target.closest(PLAY))return;root.classList.add('holding');
+ // the hold dot and the drag handles: no magnifier either
+ if(e.cancelable&&e.target.closest('#touchdot,#fmsvg .hit,#clk .grab'))e.preventDefault()},{passive:false});
+['touchend','touchcancel'].forEach(t=>document.addEventListener(t,e=>{if(!e.touches.length)setTimeout(off,50)}))}
+
 // page 1: the dot
 const dot=$('#touchdot'),felt=$('#felt');let held;
 dot.addEventListener('pointerdown',()=>{dot.classList.remove('felt');void dot.offsetWidth;dot.classList.add('felt');felt.textContent='Feel exactly where your skin meets the glass.';held=setTimeout(()=>felt.textContent='Not the idea of it. The actual contact. You just noticed a feeling.',1800)});

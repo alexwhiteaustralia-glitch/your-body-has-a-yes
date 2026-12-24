@@ -164,6 +164,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 </section>
 
 <style>
+/* pressing, holding or dragging something never selects text. Reading text, links and typing boxes still can */
+button,summary,input[type=range],#touch,.plate svg,.stick,#mst,.wipe,#end,#hud,#turn,#fnext,.card,.holding,.holding :not(input):not(textarea){-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 #touch{display:grid;place-items:center;margin:8px 0 10px}
 #touchdot{width:min(220px,60vw);aspect-ratio:1;border-radius:50%;background:var(--ink);border:0;position:relative;touch-action:manipulation}
 #touchdot i{position:absolute;inset:0;border-radius:50%;border:3px solid var(--coral);opacity:0}
