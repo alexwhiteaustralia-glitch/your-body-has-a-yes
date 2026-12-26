@@ -1,4 +1,4 @@
-// Pages 9 to 25: scene changes (FX) and page activities. Uses the helpers app.js puts on window.YB.
+// Pages 9 to 26: scene changes (FX) and page activities. Uses the helpers app.js puts on window.YB.
 {
 const {FX,targets,cl,eio,vw,VH,svgPt,D,$,$$,store}=window.YB;
 const hide={x:D.x,y:D.y,s:0};
@@ -36,7 +36,7 @@ svg.addEventListener('keydown',e=>{const k={ArrowLeft:[-14,0],ArrowRight:[14,0],
 show();
 }
 
-/* ---------- 13 life loop ---------- */
+/* ---------- 12 life loop ---------- */
 const STAGES=['baby','kid','puberty','adult','maybe babies','elder'];
 const loopL=$('#loopl'),loopC=$('#loopc'),loopSvg=$('#loopsvg');
 loopL.innerHTML=STAGES.map((s,i)=>{const a=(i*60-90)*Math.PI/180,x=Math.cos(a)*188,y=Math.sin(a)*188;return`<text x="${x}" y="${y+6}" text-anchor="${Math.abs(x)<10?'middle':x>0?'start':'end'}" font-family="Archivo Black" font-size="26" fill="#F4EDE1" opacity="0">${s}</text>`}).join('')+`<text x="0" y="8" text-anchor="middle" font-family="Newsreader" font-style="italic" font-size="22" fill="#FFE14D" opacity="0" id="youhere">you are here</text>`;
@@ -56,7 +56,15 @@ function drawLoop(k){const [st,msg]=CRIT[k],art=(window.YBloop||{})[k];l9.innerH
 $$('#crit button').forEach(b=>b.addEventListener('click',()=>{$$('#crit button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawLoop(b.textContent)}));drawLoop('You');
 targets.push(c=>{if(!c.querySelector('#loop9'))return;const a=(120-90)*Math.PI/180,pt=svgPt(l9s,Math.cos(a)*76+352,Math.sin(a)*76+206);return{...pt,s:12}});
 
-/* ---------- 14 lights on ---------- */
+/* ---------- before 12: a tangle that turns out to be a loop ---------- */
+{const path=$('#tangle path'),N=160,PTS=Array.from({length:N+1},(_,i)=>{const t=i/N*2*Math.PI,a=t-Math.PI/2;
+ // the tangled version starts and ends where the circle does
+ const k=Math.sin(t/2);return[[Math.cos(a)*150,Math.sin(a)*150],[Math.sin(t*5+.4)*125*k+Math.sin(t*11)*50*k,-150*(1-k)+(Math.cos(t*4+1)*115+Math.sin(t*13)*45)*k]]});
+FX.untangle=(o,p)=>{const d=cl((p-.04)/.4),u=eio(cl((p-.5)/.34)),pt=PTS.map(([c,s])=>[s[0]+(c[0]-s[0])*u,s[1]+(c[1]-s[1])*u]);
+ path.setAttribute('d','M'+pt.map(q=>q[0].toFixed(1)+' '+q[1].toFixed(1)).join('L'));path.style.strokeDashoffset=1-d;
+ if(d<=0)return null;const L=path.getTotalLength(),q=path.getPointAtLength(L*d),m=path.getScreenCTM();return{x:q.x*m.a+m.e,y:q.y*m.d+m.f,s:13}}}
+
+/* ---------- 13 lights on ---------- */
 const SW10=['hair','sweat','moods','voice','crushes'];
 $('#sw10').innerHTML=SW10.map(s=>`<div class="lt" style="border:3px solid #F4EDE1;border-radius:14px;padding:10px 14px;font-family:'Archivo Black';font-size:clamp(14px,2vw,20px);color:#F4EDE1;transition:background .3s,box-shadow .3s,color .3s">${s}</div>`).join('');
 const lts=$$('#sw10 .lt');
@@ -65,7 +73,7 @@ FX.lights=(o,p)=>{const l=cl((p-.34)/.4)*SW10.length;
  $('#lightfill').style.opacity=cl((p-.82)/.18);
  if(l>0&&l<SW10.length+.3){const e=lts[Math.min(SW10.length-1,Math.floor(l))],r=e.getBoundingClientRect();return{x:r.left+r.width/2,y:r.top-14,s:14}}
  return p>.82?hide:null};
-const BOARD=[['Height','A growth spurt. Hands and feet often go first, so you might trip over yourself for a while.'],['Chest','Breasts start as a small, sore bump, often one side first. Plenty of boys get a bit of swelling for a while too.'],['Skin','Pimples. Nearly everyone. Gentle wash, hands off, and see a GP if they hurt or get you down.'],['Discharge','Clear or whitish stuff in your undies. It is how a vagina keeps itself clean. See a GP if it itches, hurts or smells strong.'],['Hair','New hair arrives: armpits, pubic area, legs. Maybe face and chest. Shave it, keep it, braid it.'],['Sweat','More sweat, and it smells stronger. Daily wash and deodorant. Done.'],['Moods','Big feelings, fast. They are hormones, not a personality flaw.'],['Voice','Voices drop and sometimes crack mid-sentence. Everyone has a laugh. It settles.'],['Crushes','New fizzy feelings for people. Your body practising. See page 8.'],['Periods','Blood leaves the uterus about once a month. Pads, period undies or a cup. See page 17.'],['Erections','Penises get hard on their own, often, and at any time. Normal. It doesn\'t mean you want something.'],['Wet dreams','Semen comes out during sleep. Change the sheets, carry on.']];
+const BOARD=[['Height','A growth spurt. Hands and feet often go first, so you might trip over yourself for a while.'],['Chest','Breasts start as a small, sore bump, often one side first. Plenty of boys get a bit of swelling for a while too.'],['Skin','Pimples. Nearly everyone. Gentle wash, hands off, and see a GP if they hurt or get you down.'],['Discharge','Clear or whitish stuff in your undies. It is how a vagina keeps itself clean. See a GP if it itches, hurts or smells strong.'],['Hair','New hair arrives: armpits, pubic area, legs. Maybe face and chest. Shave it, keep it, braid it.'],['Sweat','More sweat, and it smells stronger. Daily wash and deodorant. Done.'],['Moods','Big feelings, fast. They are hormones, not a personality flaw.'],['Voice','Voices drop and sometimes crack mid-sentence. Everyone has a laugh. It settles. See page 18.'],['Crushes','New fizzy feelings for people. Your body practising. See page 8.'],['Periods','Blood leaves the uterus about once a month. Pads, period undies or a cup. See page 16.'],['Erections','Penises get hard on their own, often, and at any time. Normal. It doesn\'t mean you want something. See page 18.'],['Wet dreams','Semen comes out during sleep. Change the sheets, carry on.']];
 $('#board').innerHTML=BOARD.map(([n])=>`<button class="sw" type="button" aria-pressed="false"><i></i>${n}</button>`).join('');
 let lastSw=null;
 $$('#board .sw').forEach((b,i)=>b.addEventListener('click',()=>{const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);lastSw=on?b:null;$('#swinfo').innerHTML=on?`<strong>${BOARD[i][0]}: on.</strong> ${BOARD[i][1]}`:'Off again. Bodies switch things on in their own order.';const k=$$('#board .sw[aria-pressed=true]').length;if(k===BOARD.length)$('#swinfo').innerHTML+=' <br><strong>All twelve on.</strong> Nobody gets them all at the same time.'}));
@@ -84,7 +92,7 @@ FX.strike=(o,p)=>{const k0=cl((p-.48)/.4)*SWAPS.length;let tgt=null;
   if(k>0&&k<1){const rr=s.getBoundingClientRect();tgt={x:rr.left+rr.width*cl(k*2),y:rr.top+rr.height*.55,s:12}}});
  return tgt||(k0>0?hide:null)};
 
-/* ---------- 15 and 16 body maps ---------- */
+/* ---------- 15 and 17 body maps ---------- */
 ['f','m'].forEach(k=>{
  const wrap=$('#map'+k),svgs=[...wrap.querySelectorAll('svg')];
  const V=['body','out','in','vary'],show=i=>svgs.forEach((s,j)=>s.style.display=j===i?'block':'none');show(1);
@@ -113,7 +121,7 @@ const sh=$('#share12');sh.className='goods';
 sh.innerHTML=SHARE.map(([n])=>`<button type="button" aria-pressed="false">${n}</button>`).join('')+'<p id="sharemsg" style="flex-basis:100%;margin:4px 0 0;font-style:italic" aria-live="polite"></p>';
 $$('#share12 button').forEach((b,i)=>b.addEventListener('click',()=>{b.setAttribute('aria-pressed','true');YB.mark(b,!!SHARE[i][1]);$('#sharemsg').textContent=SHARE[i][1]?`${SHARE[i][0]}: on both maps.`:`${SHARE[i][0]}: only on one map.`}));
 
-/* ---------- 17 periods ---------- */
+/* ---------- 16 periods ---------- */
 FX.drop=(o,p)=>{const h=VH(),w=vw(),fall=cl((p-.5)/.22),spread=eio(cl((p-.72)/.28));
  $('#dropfill').style.clipPath=`circle(${spread*Math.hypot(w,h)*1.05}px at 50% 100%)`;
  if(p<.5)return null;if(spread>.02)return hide;
@@ -200,7 +208,7 @@ new IntersectionObserver(es=>es[0].isIntersecting&&wake()).observe(clk);
 draw();
 targets.push(c=>{if(!c.querySelector('#clk'))return;const h=$('#hand').getBoundingClientRect();return onScreen(h)?{x:h.left+h.width/2,y:h.top+h.height/2,s:clk.getScreenCTM().a*44}:hide});
 }
-$('#halfpause').addEventListener('click',()=>{$('#stop').click();$('#halfpause').textContent='Saved. Page 18 next time.'});
+$('#halfpause').addEventListener('click',()=>{$('#stop').click();$('#halfpause').textContent='Saved. Page 19 next time.'});
 
 /* ---------- between 15 and 16: one bump, two builds ---------- */
 FX.same=(o,p)=>{const q=n=>cl(n),grow=back2(q(p/.12)),[L,Rr]=$$('#same12 .slot'),gap=Rr.offsetLeft-L.offsetLeft,go=eio(q((p-.47)/.2)),mix=q((p-.62)/.16),end=q((p-.8)/.14);
@@ -297,7 +305,47 @@ FX.shame=(o,p)=>{const g=eio(cl((p-.28)/.3)),s=eio(cl((p-.64)/.26)),sc=.3+g*.95-
  return p>.3?hide:null};
 $('#shgo').addEventListener('click',()=>{const b=$('#shbub');b.style.transition='none';b.style.transform='scale(1)';b.style.opacity=1;b.textContent=$('#shtext').value.trim()||'(said out loud)';void b.offsetWidth;b.style.transition='';b.style.transform='scale(.3)';b.style.opacity=.55;setTimeout(()=>$('#shgo').textContent='Smaller already. Say another?',2400)});
 
-/* ---------- 18 pleasure ---------- */
+/* ---------- 18 erections, voices and other surprises ---------- */
+{
+// the scene: a smooth voice, a crack in the middle, then a lower one
+const wave=$('#crackv path'),W=Array.from({length:201},(_,i)=>{const x=i/200,e=x<.4?Math.sin(x*100)*22:x<.62?Math.sin(x*265)*(46+30*Math.sin(x*61)):Math.sin(x*48)*60;return[x*400,120+e*Math.min(1,x*8)]});
+FX.crack=(o,p)=>{const d=cl((p-.06)/.72),n=Math.max(1,Math.round(d*200));wave.setAttribute('d',d>0?'M'+W.slice(0,n+1).map(q=>q[0]+' '+q[1].toFixed(1)).join('L'):'');
+ $('#crackfill').style.opacity=cl((p-.86)/.14);if(p>.86)return hide;return d>0?{...svgPt($('#crackv'),W[n][0],W[n][1]),s:13}:null};
+// the wheel of reasons
+const O='#141213',NO=['No','reason'],SL=[NO,NO,['You','woke up'],NO,NO,['A nice','thought'],NO,NO],CO=['#FFE14D','#9EE6C9','#FF5A36','#FFE14D','#9EE6C9','#FF8FC7','#FFE14D','#9EE6C9'];
+const SAY=['No reason. Carry on.','Still no reason.','Nope. Nothing. It just did.','No reason. Your body is testing the equipment.','No reason. Again.'];
+const at=(d,r)=>{const a=d*Math.PI/180;return(r*Math.cos(a)).toFixed(1)+' '+(r*Math.sin(a)).toFixed(1)};
+$('#wheel18').innerHTML='<g transform="translate(160 178)"><g class="rot">'+SL.map((t,i)=>`<path d="M0 0 L${at(i*45-112.5,140)} A140 140 0 0 1 ${at(i*45-67.5,140)}Z" fill="${CO[i]}" stroke="${O}" stroke-width="4" stroke-linejoin="round"/><g transform="rotate(${i*45})">${t.map((x,j)=>`<text y="${-112+j*18}" fill="${O}">${x}</text>`).join('')}</g>`).join('')+`</g><circle r="20" fill="#F4EDE1" stroke="${O}" stroke-width="4"/></g><path d="M142 8 H178 L160 48Z" fill="#F4EDE1" stroke="${O}" stroke-width="4" stroke-linejoin="round"/>`;
+let turn=0,nth=0,said=0,wt;const PLAN=[1,4,0,2,6,3,5,7],still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+$('#why18').textContent='Eight slices. Have a guess.';
+$('#spin18').addEventListener('click',()=>{const i=PLAN[nth++%8];clearTimeout(wt);turn+=720+((360-i*45-turn%360)+360)%360;$('#wheel18 .rot').style.transform=`rotate(${turn}deg)`;$('#why18').textContent='...';
+ wt=setTimeout(()=>{$('#why18').textContent=i===2?'You woke up. Very common.':i===5?'You had a nice thought. Also fine.':SAY[said++%SAY.length];$('#spin18').textContent='Spin again'},still?0:1600)});
+// a throat with a window in it: two cords stretch across, they buzz, and the wave follows
+const V=[{l:44,w:5,f:15,a:26,m:'Short, thin cords. A higher sound.'},{l:62,w:9,f:0,a:44,m:'Growing cords. You\'re still learning to drive them, so the sound jumps about.'},{l:84,w:15,f:6,a:44,m:'Longer, thicker cords. A lower sound.'}];
+const vx=$('#vox18');let vi=0,on=0;
+function vdraw(t){const v=V[vi],x0=130,n=v.l/2+22;
+ const cord=(y,s)=>{const b=on?Math.sin(t/26)*9*s:0,d=`M${x0-v.l/2} ${y} Q${x0} ${y+b} ${x0+v.l/2} ${y}`;return`<path d="${d}" fill="none" stroke="#FF8FC7" stroke-width="${v.w}" stroke-linecap="round"/>`};
+ let d='';for(let i=0;i<=240;i++){const x=i/240,q=on?t/90:0,y=vi===1?(Math.sin(x*3.2*Math.PI)>.2?Math.sin(x*130-q)*52:Math.sin(x*42-q)*28):Math.sin(x*v.f*2*Math.PI-q)*v.a;d+=(i?'L':'M')+(300+x*310).toFixed(1)+' '+(100+y).toFixed(1)}
+ vx.innerHTML=`<g stroke="${O}" stroke-width="5" stroke-linejoin="round"><path d="M${x0-n} 60 V150 Q${x0-n} 176 20 188 V214 H240 V188 Q${x0+n} 176 ${x0+n} 150 V60Z" fill="#C98A5B"/><path d="M62 -8 V34 Q66 82 130 86 Q194 82 198 34 V-8Z" fill="#C98A5B"/><ellipse cx="130" cy="${on?46:44}" rx="${on?22:18}" ry="${on?17:6}" fill="#7A1024"/><rect x="${x0-v.l/2-13}" y="104" width="${v.l+26}" height="56" rx="14" fill="#2B0714"/></g>${cord(122,-1)+cord(142,1)}<path d="${d}" fill="none" stroke="#FFE14D" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>`}
+const vb=$$('#voxs button');function vset(i){vi=i;vb.forEach((b,j)=>b.setAttribute('aria-pressed',i===j));$('#voxm').textContent=V[i].m;vdraw(0)}
+vb.forEach((b,i)=>b.addEventListener('click',()=>vset(i)));vset(0);
+// a short hum made on the spot, only when asked for
+let ac=null;const T=1.3;
+function hum(){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;ac=ac||new AC();ac.resume();
+ const n=ac.currentTime+.03,o=ac.createOscillator(),g=ac.createGain(),out=ac.createGain(),f=o.frequency;o.type='sawtooth';
+ if(vi===1)[[0,150],[.32,330],[.54,140],[.84,360],[1,135]].forEach(([t,z])=>f.setValueAtTime(z,n+t));else{f.setValueAtTime(vi?112:265,n);f.linearRampToValueAtTime(vi?104:250,n+T)}
+ // two bands make it sound like "ah" and not a buzzer
+ [[750,7],[1200,8]].forEach(([z,q])=>{const b=ac.createBiquadFilter();b.type='bandpass';b.frequency.value=z;b.Q.value=q;o.connect(b);b.connect(g)});
+ const v=out.gain;v.setValueAtTime(0,n);v.linearRampToValueAtTime(.5,n+.07);v.setValueAtTime(.5,n+T-.2);v.linearRampToValueAtTime(0,n+T);g.connect(out);out.connect(ac.destination);o.start(n);o.stop(n+T)}
+$('#hear18').addEventListener('click',()=>{if(on)return;on=1;try{hum()}catch(e){}
+ const s0=performance.now();const go=()=>{const t=performance.now()-s0;if(t>T*1000){on=0;vdraw(0);return}if(!still)vdraw(t);requestAnimationFrame(go)};go()});
+}
+
+/* ---------- before 23: the dot finishes the question mark ---------- */
+FX.wonder=(o,p)=>{const s=$('#qmark'),d=cl((p-.1)/.4);s.firstElementChild.style.strokeDashoffset=1.05*(1-d);const f0=cl((p-.86)/.14);$('#qfill').style.opacity=f0;o.sec.querySelector('.wrap').style.color=f0>.5?'#141213':'';
+ if(p<.5)return null;if(p>.86)return hide;const f=cl((p-.5)/.14),q=svgPt(s,100,276);return{x:q.x,y:q.y-(1-f*f)*VH()*.4,s:s.getScreenCTM().a*44}};
+
+/* ---------- 19 pleasure ---------- */
 FX.sunrise=(o,p)=>{const h=VH(),w=vw(),R=eio(cl((p-.5)/.5))*Math.hypot(w,h*1.2)*1.05;
  $('#sunfill').style.clipPath=`circle(${R}px at 50% ${h*1.2}px)`;
  if(p<.5)return null;return R>h*1.1?hide:{x:w/2,y:Math.max(80,h*1.2-R-12),s:16}};
@@ -313,7 +361,7 @@ $('#door').addEventListener('click',()=>{const on=++knocks%2===1,d=$('#door'),m=
  m.innerHTML=on?'<strong>Knocking works. This is your space.</strong>A private space means you can feel safe, relaxed and expressive. Not tight, scared or worried. Not secret, not shameful. Just yours.':'Door closed again. Your space, your call.'});
 targets.push(c=>{if(!c.querySelector('#door'))return;const r=$('#door').getBoundingClientRect();return onScreen(r)?{x:r.right-26,y:r.top+r.height*.52,s:12}:hide});
 
-/* ---------- 20 slow road ---------- */
+/* ---------- 21 slow road ---------- */
 const STOPS=['Talking','Holding hands','Hugging','Kissing','Touching','Sex, much later'];
 $('#roadstops').innerHTML=STOPS.map((s,i)=>`<span style="position:absolute;left:${2+i*19.2}%;translate:${i===0?'0':i===5?'-100%':'-50%'} 0;font-family:'Archivo Black';font-size:clamp(11px,1.5vw,18px);color:#B6F03C;white-space:nowrap;opacity:0">${s}</span>`).join('');
 const rstops=$$('#roadstops span');
@@ -338,13 +386,13 @@ $$('#road button').forEach((b,i)=>b.addEventListener('click',()=>goStop(i)));
 $('#rush').addEventListener('click',()=>goStop(5,true));
 targets.push(c=>{if(!c.querySelector('#road'))return;const i=Math.max(0,stopI),b=$$('#road button')[i],r=b.getBoundingClientRect(),q=$('.road').getBoundingClientRect();return onScreen(r)?{x:q.left+q.width*(i%2?.2:.8),y:r.top+r.height/2,s:22}:hide});
 
-/* ---------- 21 FRIES ---------- */
+/* ---------- 22 FRIES ---------- */
 const FR={F:'Freely given. No pressure, no guilt trips, no "if you liked me you would".',R:'Reversible. You can change your mind at any time, even halfway through.',I:'Informed. You know what you\'re agreeing to.',E:'Enthusiastic. A clear, happy yes. Not silence, not "I guess".',S:'Specific. Yes to one thing isn\'t yes to everything.'};
 let lastFry=null;
 $$('#fries .fry').forEach(b=>b.addEventListener('click',()=>{b.setAttribute('aria-pressed','true');lastFry=b;const all=$$('#fries .fry[aria-pressed=true]').length===5;$('#frymsg').innerHTML=`<strong>${b.textContent}:</strong> ${FR[b.textContent]}`+(all?'<br><strong>All five: that\'s a real yes. Served hot.</strong>':'')}));
 targets.push(c=>{if(!c.querySelector('#fries'))return;if(!lastFry)return hide;const r=lastFry.getBoundingClientRect();return onScreen(r)?{x:r.left+r.width/2,y:r.top-10,s:12}:hide});
 
-/* ---------- 22 the race: a loose crowd that wanders, stalls and thins out ---------- */
+/* ---------- 24 the race: a loose crowd that wanders, stalls and thins out ---------- */
 {
 const racer=$('#racer'),cv=document.createElement('canvas'),g=cv.getContext('2d'),still=matchMedia('(prefers-reduced-motion:reduce)').matches,TAU=Math.PI*2;
 css(cv,{position:'absolute',inset:0,width:'100%',height:'100%'});racer.append(cv);
@@ -429,7 +477,7 @@ $('#mon').addEventListener('input',mon);mon();new ResizeObserver(place).observe(
 targets.push(c=>{if(!c.querySelector('#bigdot'))return;const r=rectC(big);return onScreen(r.r)&&m<3?{x:r.x,y:r.y,s:Math.max(8,r.r.width)}:hide});
 }
 
-/* ---------- 23 clapper and the drill ---------- */
+/* ---------- 23b clapper and the drill ---------- */
 FX.clapper=(o,p)=>{const c=cl((p-.44)/.06);$('#clapt').style.transform=`rotate(${-28+28*c}deg)`;$('#clapn').textContent=c>=1?'(also fake)':'(edited)';
  $('#clapfill').style.opacity=cl((p-.85)/.15);
  if(c>0&&c<1){const r=$('#clapt').getBoundingClientRect();return{x:r.right-8,y:r.top+8,s:14}}
@@ -471,7 +519,7 @@ const KG='ybhay-grownups';let gg={};try{gg=JSON.parse(localStorage.getItem(KG))|
 const five=[1,2,3,4,5],showFive=()=>{const n=five.map(i=>(gg['g'+i]||'').trim()).filter(Boolean),p=$('#sosfive');p.hidden=!n.length;p.textContent='Your people: '+n.join(', ')+'.'};
 five.forEach(i=>['t','g'].forEach(k=>{const e=$('#'+k+i);e.value=gg['g'+i]||'';e.addEventListener('input',()=>{gg['g'+i]=e.value;$('#'+(k==='t'?'g':'t')+i).value=e.value;showFive();try{localStorage.setItem(KG,JSON.stringify(gg))}catch(x){}})}));showFive();
 
-/* ---------- 24 your turn, grown-up ---------- */
+/* ---------- 25 your turn, grown-up ---------- */
 FX.swap=(o,p)=>{$$('#cups .st').forEach((s,i)=>s.style.strokeDashoffset=1-cl((p-.3-i*.05)/.3));$('#swapfill').style.opacity=cl((p-.84)/.16);
  if(p>.3&&p<.84){const r=$('#cups').getBoundingClientRect();return{x:r.left+r.width*.25,y:r.top+r.height*.5,s:12}}
  return p>=.84?hide:null};
@@ -483,7 +531,7 @@ $$('#qpick button').forEach(b=>b.addEventListener('click',()=>{$$('#qpick button
 $$('#formula button').forEach(b=>b.addEventListener('click',()=>{b.setAttribute('aria-pressed','true');if($$('#formula button[aria-pressed=true]').length===8)$('#tq').textContent='Nailed it. Pick another, or swap: grown-up asks, kid tries the formula.'}));
 targets.push(c=>{if(!c.querySelector('#formula'))return;const n=$$('#formula button').find(b=>b.getAttribute('aria-pressed')!=='true');if(!n)return hide;const r=n.getBoundingClientRect();return onScreen(r)?{x:r.left-12,y:r.top+r.height/2,s:12}:hide});
 
-/* ---------- 25 completion ---------- */
+/* ---------- 26 completion ---------- */
 FX.callback=(o,p)=>{const t=$('#cbtitle');t.style.opacity=cl((p-.42)*4);
  if(p>.55){const s=t.querySelector('.stop2').getBoundingClientRect(),fs=parseFloat(getComputedStyle(t).fontSize);return{x:s.left+s.width*.5,y:s.bottom-fs*.2,s:fs*.19}}
  return null};

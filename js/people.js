@@ -1,4 +1,4 @@
-// Page 19, Good company: the rings, the trust bridge, the trees and the cards, the love songs, and the scene before it.
+// Page 20, Good company: the rings, the trust bridge, the trees and the cards, the love songs, and the scene before it.
 // Uses the helpers app.js puts on window.YB. Nothing here is saved. The drawings are plain strings, so the print book uses the same ones.
 {
 const O='#141213',ink=(s,w=4)=>`<g fill="none" stroke="${O}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round">${s}</g>`;
@@ -76,7 +76,7 @@ $('#rings').innerHTML=rings;
   pl[slot].setAttribute('class','plk '+({in:'',out:'fell',hang:'hang'})[act]);if(i===IT.length-1)setTimeout(()=>{if(done)meet(true)},calm?0:700);q('.dnx').style.visibility=''}));
  q('.dnx').addEventListener('click',()=>{i=(i+1)%IT.length;show();q('.dq').focus({preventScroll:true})});show();
  // the book's dot is you, waiting on your side
- targets.push(c=>{if(c.dataset.page!=='19')return;const r=pal[0].getBoundingClientRect();if(r.bottom<76||r.top>VH())return{...hide,x:D.x,y:D.y};return{x:r.left+r.width/2,y:r.top+r.height/2,s:r.width*.82}})}
+ targets.push(c=>{if(c.dataset.page!=='20')return;const r=pal[0].getBoundingClientRect();if(r.bottom<76||r.top>VH())return{...hide,x:D.x,y:D.y};return{x:r.left+r.width/2,y:r.top+r.height/2,s:r.width*.82}})}
 
 /* ---------- take one away ---------- */
 {const T=$('#duoT'),C=$('#duoC');
@@ -87,7 +87,7 @@ $('#rings').innerHTML=rings;
  const TL=T.querySelector('.leaver'),CL=C.querySelector('.leaver'),CS=C.querySelector('.stayer'),mouth=T.querySelector('svg>g path[d^="M-9 -65"]');
  wire(T,'Roots of their own. They hold something good up together.','Sad. Still standing. You can miss someone a lot and still be you.',g=>{TL.style.transform=g?'translate(240px,0)':'none';TL.style.opacity=g?0:1;mouth.setAttribute('d',g?'M-9 -60 q9 -8 18 0':'M-9 -65 q9 9 18 0')});
  wire(C,'Looks close. But neither one can move.','Flat. One person was holding all of you up.',g=>{CL.style.transform=g?'translate(620px,232px) scale(1,1) rotate(20deg)':R;CL.style.opacity=g?0:1;CS.style.transform=g?FLAT:UP});
- targets.push(c=>/^19[bc]$/.test(c.dataset.page)?{x:D.x,y:D.y,s:0}:undefined)}
+ targets.push(c=>/^20[bc]$/.test(c.dataset.page)?{x:D.x,y:D.y,s:0}:undefined)}
 
 /* ---------- fix the love song (made-up lines) ---------- */
 {const S=[['Without you I\'m just half a sandwich','I\'m a whole sandwich. You\'re excellent chips.'],['I\'m no one till you text me back','Text me when you can. I\'ll be at netball.'],['I can\'t breathe when you\'re not here','I breathe fine. I like it even better with you around.']];

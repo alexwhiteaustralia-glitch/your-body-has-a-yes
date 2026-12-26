@@ -1,6 +1,6 @@
 {
-const CARDS=[[1, "-2.2", "#FF5A36", "#141213", "Threshold"], [2, "1.4", "#FFE14D", "#141213", "Yes. No. Not yet."], [3, "-0.8", "#F4EDE1", "#141213", "Where feelings live"], [4, "2", "#9EE6C9", "#141213", "Feeling words"], [5, "-1.6", "#2B2D8C", "#F4EDE1", "Big feelings"], [6, "0.9", "#FFFFFF", "#141213", "Your feelings map"], [7, "-2.2", "#00A86B", "#141213", "Your bubble"], [8, "1.4", "#6B2FE0", "#F4EDE1", "Butterflies or alarm bells"], [9, "-0.8", "#00B3B3", "#141213", "Who's steering?"], [10, "2", "#8FD3FF", "#141213", "Freeze is not yes"], [11, "-1.6", "#FF9E6B", "#141213", "Hot face"], [12, "0.9", "#1F3BFF", "#F4EDE1", "All of it is yours"], [13, "-2.2", "#3D1C5C", "#F4EDE1", "Life's big loop"], [14, "1.4", "#FF8FC7", "#141213", "Lights on"], [15, "-0.8", "#FFE3D3", "#141213", "Body map: female"], [16, "2", "#DDEFE6", "#141213", "Body map: male"], [17, "-1.6", "#E8175D", "#F4EDE1", "Periods, for everyone"], [18, "0.9", "#FFB000", "#141213", "Your pleasure"], [19, "-2.2", "#0F5C4D", "#F4EDE1", "Good company"], [20, "1.4", "#B6F03C", "#141213", "The slow road"], [21, "-0.8", "#FFE14D", "#141213", "Sex, plainly"], [22, "2", "#C9B6FF", "#141213", "Making a baby"], [23, "-1.6", "#D62D20", "#F4EDE1", "Porn is bad education"], [24, "0.9", "#14213D", "#F4EDE1", "Your turn, grown-up"], [25, "-2.2", "#F4EDE1", "#141213", "Completion"]];
-const SIT={1:'Noticing',7:'Your bubble and other people',12:'Your body, growing up',15:'Body maps and periods',18:'Pleasure and your people',20:'Getting close, and sex',22:'Babies, screens and finishing up'};
+const CARDS=[[1, "-2.2", "#FF5A36", "#141213", "Threshold"], [2, "1.4", "#FFE14D", "#141213", "Yes. No. Not yet."], [3, "-0.8", "#F4EDE1", "#141213", "Where feelings live"], [4, "2", "#9EE6C9", "#141213", "Feeling words"], [5, "-1.6", "#2B2D8C", "#F4EDE1", "Big feelings"], [6, "0.9", "#FFFFFF", "#141213", "Your feelings map"], [7, "-2.2", "#00A86B", "#141213", "Your bubble"], [8, "1.4", "#6B2FE0", "#F4EDE1", "Butterflies or alarm bells"], [9, "-0.8", "#00B3B3", "#141213", "Who's steering?"], [10, "2", "#8FD3FF", "#141213", "Freeze is not yes"], [11, "-1.6", "#FF9E6B", "#141213", "Hot face"], [12, "0.9", "#3D1C5C", "#F4EDE1", "Life's big loop"], [13, "-2.2", "#FF8FC7", "#141213", "Lights on"], [14, "1.4", "#1F3BFF", "#F4EDE1", "All of it is yours"], [15, "-0.8", "#FFE3D3", "#141213", "Body map: female"], [16, "2", "#E8175D", "#F4EDE1", "Periods, for everyone"], [17, "-1.6", "#DDEFE6", "#141213", "Body map: male"], [18, "0.9", "#0B6E99", "#F4EDE1", "Erections. No big deal"], [19, "-2.2", "#FFB000", "#141213", "Your pleasure"], [20, "1.4", "#0F5C4D", "#F4EDE1", "Good company"], [21, "-0.8", "#B6F03C", "#141213", "The slow road"], [22, "2", "#FFE14D", "#141213", "Sex, plainly"], [23, "-1.6", "#FFC2B0", "#141213", "Curiosity and porn"], [24, "0.9", "#C9B6FF", "#141213", "Making a baby"], [25, "-2.2", "#14213D", "#F4EDE1", "Your turn, grown-up"], [26, "1.4", "#F4EDE1", "#141213", "Completion"]];
+const SIT={1:'Noticing',7:'Your bubble and other people',12:'Growing up',15:'Body maps, periods and erections',19:'Pleasure and your people',21:'Getting close, and sex',23:'Curiosity, screens, babies and finishing up'};
 document.getElementById('cards').innerHTML=CARDS.map(([pg,t,bg,fg,ct])=>(SIT[pg]?`<h3 class="sit">Sitting ${Object.keys(SIT).indexOf(String(pg))+1}: ${SIT[pg]}</h3>`:'')+`<button class="card" type="button" data-pg="${pg}" style="--t:${t}deg"><span class="pic" style="background:${bg};color:${fg}">${pg}</span><span class="ct">${ct}</span></button>`).join('');
 }
 
@@ -22,16 +22,22 @@ document.getElementById('figslot').outerHTML=defs+'<div class="figs" id="figs">'
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const chunks=$$('.chunk'),KEY='ybhay-noticing';
 // Good company went in as page 19, so a place or a talk saved before that moves along with its page
-try{if(!localStorage.getItem('ybhay-v25')){const at=chunks.findIndex(c=>c.dataset.page==='19')-1,s=JSON.parse(localStorage.getItem(KEY)),t=JSON.parse(localStorage.getItem('ybhay-talks'));
+try{if(!localStorage.getItem('ybhay-v25')){const at=37,s=JSON.parse(localStorage.getItem(KEY)),t=JSON.parse(localStorage.getItem('ybhay-talks'));
  if(s){['reached','at'].forEach(k=>{if(s[k]>=at)s[k]+=4});localStorage.setItem(KEY,JSON.stringify(s))}
  if(t)localStorage.setItem('ybhay-talks',JSON.stringify(Object.fromEntries(Object.entries(t).map(([k,v])=>[k.replace(/^(19|2[0-4])(?=b?$)/,n=>+n+1),v]))));
  localStorage.setItem('ybhay-v25','1')}}catch(e){}
 // Pages 7 to 17 changed order, so a saved place or talk on one of them follows its page. Each page is two chunks: the scene before it, then the page
-try{if(!localStorage.getItem('ybhay-order2')){const NEW=[12,7,13,14,15,16,17,8,9,10,11],i=chunks.findIndex(c=>c.dataset.page==='7')-1,s=JSON.parse(localStorage.getItem(KEY)),t=JSON.parse(localStorage.getItem('ybhay-talks'));
+try{if(!localStorage.getItem('ybhay-order2')){const NEW=[12,7,13,14,15,16,17,8,9,10,11],i=13,s=JSON.parse(localStorage.getItem(KEY)),t=JSON.parse(localStorage.getItem('ybhay-talks'));
  const to=k=>k<i||k>=i+22?k:i+(NEW[k-i>>1]-7)*2+(k-i)%2;
  if(s){s.reached=Math.max(...Array.from({length:s.reached+1},(_,k)=>to(k)));if(s.at!=null)s.at=to(s.at);localStorage.setItem(KEY,JSON.stringify(s))}
  if(t)localStorage.setItem('ybhay-talks',JSON.stringify(Object.fromEntries(Object.entries(t).map(([k,v])=>[k>=7&&k<=17?String(NEW[k-7]):k,v]))));
  localStorage.setItem('ybhay-order2','1')}}catch(e){}
+// Pages 12 to 25 moved again, and 18 and 23 are new. NEW[k] is where section k (counting from 23) went
+try{if(!localStorage.getItem('ybhay-order3')){const NEW=[28,29,24,25,26,27,30,31,34,35,32,33,38,39,40,41,42,43,44,45,46,47,48,54,55,51,52,53,56,57,58,59,60,61],s=JSON.parse(localStorage.getItem(KEY)),t=JSON.parse(localStorage.getItem('ybhay-talks'));
+ const to=k=>NEW[k-23]??k,PG={12:14,13:12,14:13,16:17,17:16,18:19,19:20,'19b':'20b','19c':'20c',20:21,21:22,'21b':'22b',22:24,23:'23b','23b':'23c',24:25,25:26};
+ if(s){s.reached=Math.max(...Array.from({length:s.reached+1},(_,k)=>to(k)));if(s.at!=null)s.at=to(s.at);localStorage.setItem(KEY,JSON.stringify(s))}
+ if(t)localStorage.setItem('ybhay-talks',JSON.stringify(Object.fromEntries(Object.entries(t).map(([k,v])=>[PG[k]??k,v]))));
+ localStorage.setItem('ybhay-order3','1')}}catch(e){}
 let reached=0,cur=0;
 const store={get(){try{return JSON.parse(localStorage.getItem(KEY))||null}catch(e){return null}},set(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}};
 
@@ -45,8 +51,8 @@ function unlock(n,scroll){
  if(scroll)requestAnimationFrame(()=>chunks[n].scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}));
 }
 chunks.forEach((c,i)=>c.querySelectorAll('.next').forEach(b=>b.addEventListener('click',()=>{
- // an interlude needs no button: open it and the plate after it together
- let n=i+1;if(chunks[n]&&chunks[n].classList.contains('inter')&&chunks[n+1])unlock(n+1,false);
+ // interludes need no button: open them and the plate after them together
+ let n=i+1,m=n;while(chunks[m]?.classList.contains('inter')&&chunks[m+1])m++;if(m>n)unlock(m,false);
  unlock(n,true);
 })));
 
@@ -243,7 +249,7 @@ document.addEventListener('click',e=>{if(e.target.closest('.next,#fnext'))resume
 $('#stop').addEventListener('click',()=>{saving=true;setTimeout(()=>saving=false,2500)});
 requestAnimationFrame(frame);
 
-// ---------- page 7 and 12 scenes
+// ---------- page 7 and 14 scenes
 const PARTS=[['Eyes',100,44,'Seeing. Taking in the world. Winking.'],['Mouth',100,64,'Eating, talking. Singing. Kissing.'],['Hands',34,236,'Touching and holding. Wrestling.'],['Heart',110,142,'Pumping blood. And sensing.'],['Pelvis',100,252,'Pee, poo, pleasure, baby-making. Dancing. A lot goes on here.'],['Feet',75,402,'Walking, kicking. Standing up. Leaving, when you need to.']];
 const svgPt=(svg,x,y)=>{const r=svg.getBoundingClientRect(),vb=svg.viewBox.baseVal;return{x:r.left+x/vb.width*r.width,y:r.top+y/vb.height*r.height}};
 const drawSvg=$('#draw'),bos=[...drawSvg.querySelectorAll('.bo')];
@@ -277,7 +283,7 @@ const FX={
 };
 scenes.forEach(o=>{o.fx=o.sec.dataset.fx;if(o.sec.dataset.b)o.b=+o.sec.dataset.b;pace(o)});
 
-// page 12: tap a part, say the names, body scan
+// page 14: tap a part, say the names, body scan
 const body7=$('#body7'),bsvg=body7.querySelector('svg');let part7=0,scanIdx=-1,scanT=null;
 body7.insertAdjacentHTML('beforeend',PARTS.map(([n,x,y],i)=>`<button type="button" class="hot${n==='Mouth'?' lfar':x<100?' l':''}${n==='Pelvis'||n==='Eyes'?' far':n==='Heart'?' xfar':''}" style="left:${x/2}%;top:${y/4.2}%" aria-pressed="${i===0}"><span>${n}</span></button>`).join(''));
 const hots=[...body7.querySelectorAll('.hot')];
@@ -343,7 +349,7 @@ $('#jarbtn').addEventListener('click',()=>{const j=$('#jar');j.hidden=!j.hidden;
 $('#jarclose').addEventListener('click',()=>{$('#jar').hidden=true;$('#jarbtn').focus()});
 $('#jaradd').addEventListener('click',()=>{const v=$('#jarin').value.trim();if(!v)return;jar.push(v);$('#jarin').value='';saveJar()});
 drawJar();
-['6','11','14','19c','21b'].forEach(n=>{const p=$(`.chunk[data-page="${n}"] .pause`);const d=document.createElement('div');d.className='restp';d.innerHTML='<p>Good place to stop for today.</p><button class="btn" type="button">Save our place</button>';d.querySelector('button').addEventListener('click',e=>{$('#stop').click();e.target.textContent='Saved. See you next time.'});p.append(d)});
+['6','11','14','20c','22b'].forEach(n=>{const p=$(`.chunk[data-page="${n}"] .pause`);const d=document.createElement('div');d.className='restp';d.innerHTML='<p>Good place to stop for today.</p><button class="btn" type="button">Save our place</button>';d.querySelector('button').addEventListener('click',e=>{$('#stop').click();e.target.textContent='Saved. See you next time.'});p.append(d)});
 $('#helpbtn').addEventListener('click',()=>{const h=$('#sos');h.hidden=!h.hidden;$('#jar').hidden=true;if(!h.hidden){$('#sosh').focus({preventScroll:true});h.scrollTop=0}});
 $('#sosx').addEventListener('click',()=>{$('#sos').hidden=true;$('#helpbtn').focus()});
 window.YB={FX,targets,cl,eio,vw,VH,svgPt,D,$,$$,store,live,chunks,unlock,freeze:false};

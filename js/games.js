@@ -18,6 +18,8 @@ const STAGE={
  ${[-1,1].map(s=>`<g class="shove" style="opacity:${k===0?1:0};transform:translateX(${k===0?0:s*60}px)"><path d="M${240+s*208} ${s<0?62:128} h${-s*70} v-16 l${-s*34} 30 l${s*34} 30 v-16 h${s*70}z" fill="#D62D20" stroke="${O}" stroke-width="4" stroke-linejoin="round"/></g>`).join('')}
  <g class="tip" style="transform:rotate(${k===0?-58:0}deg);transform-origin:240px 106px">${ink(`<circle cx="240" cy="106" r="74" stroke-width="28"/><circle cx="240" cy="106" r="74" stroke="#F4EDE1" stroke-width="16"/><path d="M166 106 H314 M240 106 V180" stroke-width="26"/><path d="M170 106 H310 M240 106 V176" stroke="#F4EDE1" stroke-width="14"/><circle cx="240" cy="106" r="27" fill="#FF5A36"/>`)}</g><text x="240" y="112" class="tx" font-size="16">${k===0?'hey!':'you'}</text>`,
  // 17: three faces that look alike until you look twice
+ // a head and the thought above it: a thought floats, a hand gets stopped
+ wonder:k=>`${ink(FACE(150,130,k===1?'<path d="M122 112 l18 7 M178 112 l-18 7 M136 148 q14 -9 28 0"/>':`<circle cx="134" cy="116" r="4" fill="${O}"/><circle cx="166" cy="116" r="4" fill="${O}"/><path d="M134 140 q16 ${k===0?16:4} 32 0"/>`))}<g class="tip" style="transform:translate(0px,${k===0?-6:k===1?-2:4}px)">${ink(`<circle cx="214" cy="100" r="7" fill="#fff"/><circle cx="238" cy="86" r="11" fill="#fff"/><path d="M272 106 C244 104 242 66 270 62 C270 30 318 20 336 38 C358 18 402 34 396 62 C424 70 418 106 390 106Z" fill="#fff"/>`)}<text x="332" y="88" text-anchor="middle" font-family="Archivo Black" font-size="50" fill="${O}">?</text></g>${k===1?ink('<path d="M236 144 h62 q8 -12 22 -10 l-4 10 h54 q9 0 9 8 t-9 8 h-22 q8 2 6 9 t-9 6 h-12 q4 9 -8 9 h-24 q-8 0 -14 -8 h-51Z" fill="#C98A5B"/><path d="M412 122 V192" stroke="#D62D20" stroke-width="14"/>'):''}`,
  face:k=>k===2?ink(`<path d="M120 196 C130 60 180 26 240 24 C300 26 350 60 360 196Z" fill="#6B4A8E"/><path d="M196 104 C210 84 270 84 284 104 C288 128 270 138 240 138 C210 138 192 128 196 104Z" fill="#2A1B17"/><circle cx="222" cy="112" r="9" fill="#F4EDE1"/><circle cx="258" cy="112" r="9" fill="#F4EDE1"/><circle cx="222" cy="115" r="3" fill="${O}"/><circle cx="258" cy="115" r="3" fill="${O}"/><path d="M160 192 C166 150 176 130 190 110 M320 192 C314 150 304 130 290 110 M222 196 q4 -26 0 -44" stroke-width="3"/>`)
  :ink(FACE(240,104,k===0?`<ellipse cx="212" cy="118" rx="15" ry="10" fill="#E8175D" stroke="none"/><ellipse cx="268" cy="118" rx="15" ry="10" fill="#E8175D" stroke="none"/><path d="M212 98 q8 -8 16 0 M252 98 q8 -8 16 0"/><path d="M216 132 h48 q-4 14 -24 14 t-24 -14Z" fill="#fff"/><path d="M228 133 v10 M240 133 v12 M252 133 v10" stroke-width="2.500"/><path d="M302 56 q10 14 0 20 q-10 -6 0 -20Z" fill="#8FD3FF"/>`
   :k===1?`<circle cx="220" cy="104" r="4" fill="${O}"/><circle cx="260" cy="104" r="4" fill="${O}"/><path d="M206 92 l18 -8 M274 92 l-18 -8 M224 142 q16 -12 32 0"/><g transform="translate(330 58) rotate(6)"><rect x="-10" y="-22" width="104" height="70" rx="6" fill="#F4EDE1"/><path d="M-10 -22 L42 18 L94 -22"/><text x="42" y="42" class="tx" font-size="18" stroke="none" style="fill:${O}">sorry</text></g>`
@@ -61,7 +63,7 @@ $$('.sort[data-items]').forEach(s=>{const opts=s.dataset.opts.split('|'),items=J
  $$('#big details').forEach(d=>d.addEventListener('toggle',()=>{if(d.open){word=d.querySelector('summary').textContent;set(1,word)}}));
  $$('#loud button').forEach((b,i)=>b.addEventListener('click',()=>set(LV[i],i===4?'Quieter':word==='Feeling'?'Loud':word)));}
 
-/* ---------- 13 a picture for every stage of the loop ---------- */
+/* ---------- 12 a picture for every stage of the loop ---------- */
 {const S='#C98A5E',H='#2A1B17',head=(r,o)=>`<circle r="${r}" fill="${S}"/>${o}`,eyes=(d,y=0)=>`<circle cx="${-d}" cy="${y}" r="2" fill="${O}"/><circle cx="${d}" cy="${y}" r="2" fill="${O}"/>`,smile=y=>`<path d="M-6 ${y} q6 6 12 0"/>`;
  const cap=(r,c=H)=>`<path d="M${-r} -1 A${r} ${r} 0 0 1 ${r} -1 Q${r*.4} ${-r*.55} 0 ${-r*.5} Q${-r*.6} ${-r*.5} ${-r} -1Z" fill="${c}"/>`;
  const YOU=[head(15,`<path d="M0 -15 q8 -9 1 -11"/>${eyes(5)}<circle cy="7" r="4" fill="#FF8FC7"/>`),head(18,cap(18)+eyes(6,3)+smile(8)),
@@ -77,12 +79,12 @@ $$('.sort[data-items]').forEach(s=>{const opts=s.dataset.opts.split('|'),items=J
  window.YBloop={You:YOU,Sunflower:SUN,Salmon:SAL,Puppy:DOG};
  document.querySelector('#crit button[aria-pressed=true]')?.click()}
 
-/* ---------- 14 a body that lights up with the switches ---------- */
+/* ---------- 13 a body that lights up with the switches ---------- */
 {const L=[[[200,30,60],[175,385,40],[225,385,40]],[[200,122,58]],[[200,34,46]],[[200,228,34]],[[163,112,30],[237,112,30],[200,226,28],[178,310,26],[222,310,26]],[[163,112,34],[237,112,34],[200,14,30]],[[200,24,52]],[[200,66,32]],[[190,120,50]],[[200,212,40]],[[200,232,34]],[[200,232,34]]];
  $('#lit10').innerHTML=`<defs><radialGradient id="glo"><stop offset="0" stop-color="#FFF6B8"/><stop offset=".45" stop-color="#FFE14D"/><stop offset="1" stop-color="#FFE14D" stop-opacity="0"/></radialGradient><mask id="m10">${shape('#fff',0)}</mask></defs>${shape(O,10)}${shape('#3A3436',0)}<g mask="url(#m10)">${L.map((g,i)=>`<g class="lamp" data-i="${i}">${g.map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="url(#glo)"/>`).join('')}</g>`).join('')}</g>`;
  $$('#board .sw').forEach((b,i)=>b.addEventListener('click',()=>$(`#lit10 [data-i="${i}"]`).classList.toggle('on',b.getAttribute('aria-pressed')==='true')))}
 
-/* ---------- 16 built-in air-con ---------- */
+/* ---------- 17 built-in air-con ---------- */
 {const A={cold:[-20,'#8FD3FF',26,'Pulled up close to keep warm. Everything shrinks a bit. Normal.'],mild:[4,'#FFE14D',56,'Just hanging about. One usually sits lower than the other.'],hot:[30,'#FF5A36',92,'Dropped down low to cool off.']},sv=$('#air12');
  // same colours as the Inside view on the body map: cream testicles, yellow epididymis, blue sperm tubes. One testicle is a bit bigger, the other hangs a bit lower
  const ball=(id,rx,ry,m)=>`<g id="${id}"><g transform="scale(${m} 1) rotate(7)"><path d="M${rx*.1} ${-ry-7} C${-rx*1.1} ${-ry-9} ${-rx-11} ${-ry*.3} ${-rx-5} ${ry*.45} C${-rx-3} ${ry*.75} ${-rx*.7} ${ry*.9} ${-rx*.6} ${ry*.7}Z" fill="#FFC94D"/><ellipse rx="${rx}" ry="${ry}" fill="#F4E3C8"/><path d="M${-rx*.5} ${-ry*.38} q${rx*.5} 6 ${rx} 0 M${-rx*.55} 0 q${rx*.55} 7 ${rx*1.1} 0 M${-rx*.5} ${ry*.38} q${rx*.5} 6 ${rx} 0" stroke="#C99A5B" stroke-width="2"/></g></g>`;
