@@ -415,6 +415,66 @@ button,summary,input[type=range],#touch,.plate svg,.stick,#mst,.wipe,#end,#hud,#
 </section>
 
 <style>
+.bubstage{position:absolute;inset:0}
+#bubA{position:absolute;border-radius:50%;background:rgba(0,168,107,.32);border:3px solid #00A86B;left:0;top:0;width:2px;height:2px;will-change:transform}
+.fig8{position:absolute;height:min(34svh,260px);width:auto;overflow:visible;will-change:transform}
+.fig8 .bo{fill:none;stroke:#F4EDE1;stroke-width:6;stroke-linecap:round;stroke-linejoin:round}
+.bubtxt{position:absolute;left:0;right:0;top:10svh;z-index:2}
+</style>
+<section class="chunk locked scene inter" data-fx="bubble" data-b=".5" data-len="380" data-bg="#201E1F" data-fg="#F4EDE1" data-who="Kid reads" data-crumb="Between pages">
+ <div class="stick">
+  <div class="bubstage" aria-hidden="true">
+   <div id="bubA"></div>
+   <svg class="fig8" id="figA" viewBox="0 0 200 420"><circle class="bo" cx="100" cy="48" r="32"/><path class="bo" d="M86 80 L86 96 C62 100 46 110 42 130 L30 230 C29 240 41 242 43 232 L57 150 L61 220 L58 300 L65 400 C66 410 85 410 85 400 L94 300 L100 262 L106 300 L115 400 C115 410 134 410 135 400 L142 300 L139 220 L143 150 L157 232 C159 242 171 240 170 230 L158 130 C154 110 138 100 114 96 L114 80"/></svg>
+   <svg class="fig8" id="figB" viewBox="0 0 200 420"><circle class="bo" cx="100" cy="48" r="32"/><path class="bo" d="M86 80 L86 96 C62 100 46 110 42 130 L30 230 C29 240 41 242 43 232 L57 150 L61 220 L58 300 L65 400 C66 410 85 410 85 400 L94 300 L100 262 L106 300 L115 400 C115 410 134 410 135 400 L142 300 L139 220 L143 150 L157 232 C159 242 171 240 170 230 L158 130 C154 110 138 100 114 96 L114 80"/></svg>
+  </div>
+  <div class="bubtxt"><div class="wrap"><p class="kar">around your body is a bubble.</p><p class="kar">space means choice.</p><p class="kar">no space, no choice.</p></div></div>
+ </div>
+</section>
+
+<style>
+.bubs{position:relative;height:300px;border-radius:24px;background:rgba(0,0,0,.08);overflow:hidden;margin-top:8px}
+.bub{position:absolute;top:50%;width:140px;height:140px;margin:-70px 0 0 -70px;border-radius:50%;border:7px solid #141213;transition:all .9s cubic-bezier(.5,0,.2,1)}
+#b1{left:30%;background:rgba(244,237,225,.75);z-index:0}#b2{left:70%;background:rgba(255,225,77,.8)}
+.bubs[data-m=sharing] #b1{left:41%}.bubs[data-m=sharing] #b2{left:59%;mix-blend-mode:multiply}
+.bubs[data-m=taking] #b1{left:31%;border-style:dotted;border-width:5px;transform:scale(.84)}
+.bubs[data-m=taking] #b2{left:50%;transform:scale(1.18);background:rgba(214,45,32,.6);border-color:#6E0F08}
+.bubs[data-m=forcing] #b1{left:42%;border-style:dotted;border-width:5px;transform:scale(.62)}
+.bubs[data-m=forcing] #b2{left:50%;transform:scale(1.75);background:rgba(214,45,32,.62);border-color:#6E0F08;z-index:1}
+.bubs .who8{position:absolute;bottom:12px;font-weight:600;translate:-50% 0;transition:left .9s;z-index:2}
+#verdict8{position:absolute;left:12px;top:12px;border-radius:999px;padding:6px 14px;font-weight:700;font-size:15px;background:#141213;color:#9EE6C9;z-index:2}
+#verdict8.bad{background:#D62D20;color:#F4EDE1}
+.modes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:12px}
+.modes button{border:2px solid #141213;background:transparent;border-radius:999px;min-height:46px;font-weight:600}
+.modes button[aria-pressed=true]{background:#141213;color:#00A86B}
+#mode8{min-height:4.6em;font-size:19px;margin-top:12px}
+.sw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin:14px 0}
+.sw p{background:rgba(0,0,0,.1);border-radius:16px;padding:14px 16px;margin:0}
+</style>
+<section data-page="7" class="chunk locked plate" data-enter="cut" data-bg="#00A86B" data-fg="#141213" data-who="Grown-up reads" data-crumb="Page 7, your bubble" style="--pb:#00A86B;--pf:#141213">
+ <div class="wrap">
+  <p class="pg">Page 7, boundaries</p>
+  <h2>Your bubble.</h2>
+  <p>Around your body is a boundary bubble. It's where you relax, play, think, dream, and make your choices.</p>
+  <p><strong>Space means choice. No space, no choice.</strong></p>
+  <div class="sw"><p><strong>Strong bubble.</strong> Relaxed, playful, safe. You can choose easily.</p><p><strong>Thin bubble.</strong> Tense, scared. Others can push your choices around.</p></div>
+  <div class="fx">
+   <p style="margin:0">Two bubbles, four ways they can meet. Tap each one. Which are okay?</p>
+   <div class="bubs" id="bubs" data-m="giving"><div class="bub" id="b1"></div><div class="bub" id="b2"></div><span class="who8" id="w8a">you</span><span class="who8" id="w8b">them</span><span id="verdict8">Okay</span></div>
+   <div class="modes" id="modes" role="group" aria-label="How bubbles meet"><button type="button" aria-pressed="true">Giving</button><button type="button" aria-pressed="false">Taking</button><button type="button" aria-pressed="false">Sharing</button><button type="button" aria-pressed="false">Forcing</button></div>
+   <p id="mode8" aria-live="polite"></p>
+  </div>
+  <p class="note" style="background:#141213;color:#F4EDE1"><strong>Your bubble has rules:</strong> saying no to harmful people and things, whoever they are. A strong bubble isn't a wall. It's a space for play and clear talking.</p>
+  <div class="pause">
+   <h3>Try this</h3>
+   <p>Stand up. Feel out your bubble in the air with both arms. Grown-up walks slowly towards you. Say "stop" the moment it's close enough. Swap. Then make your bubble as big as the room, then tiny, then dance in it.</p>
+   <div class="talk" data-easy="What kind of spaces do you most like playing in?" data-deeper="What's one time your bubble felt thin? What made it strong again?" data-brave="What could you say or do if someone, even someone nice, squashed your bubble?" data-first="Grown-up first."></div>
+   <button class="next" type="button">Ready for page 8</button> <button class="next skip" type="button">Skip for now</button>
+  </div>
+ </div>
+</section>
+
+<style>
 .end{padding:18vh 0 10vh}
 footer{padding:40px 0 140px;border-top:1px solid rgba(244,237,225,.2);font-size:16px}
 footer a{color:var(--sun)}
@@ -465,9 +525,9 @@ footer a{color:var(--sun)}
 .scanrow{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
 #scanmsg{font-size:20px;min-height:1.6em}
 </style>
-<section data-page="7" class="chunk locked plate" data-enter="cut" data-bg="#1F3BFF" data-fg="#F4EDE1" data-who="Kid reads" data-crumb="Page 7, all of it is yours" style="--pb:#1F3BFF;--pf:#F4EDE1">
+<section data-page="8" class="chunk locked plate" data-enter="cut" data-bg="#1F3BFF" data-fg="#F4EDE1" data-who="Kid reads" data-crumb="Page 8, all of it is yours" style="--pb:#1F3BFF;--pf:#F4EDE1">
  <div class="wrap">
-  <p class="pg">Page 7, you are your body</p>
+  <p class="pg">Page 8, you are your body</p>
   <h2>All of it is yours.</h2>
   <p>Not just the polite bits. Every part does a job, and some can do things you haven't even discovered yet. Tap a part to see what it does.</p>
   <div class="fx">
@@ -488,66 +548,6 @@ footer a{color:var(--sun)}
    <p>Not the names above: six places on the body. Eyes, mouth, hands, heart, pelvis, feet. Follow the dot, take one slow breath on each, and just notice. Change nothing.</p>
    <div class="scanrow"><button class="go" type="button" id="scan" style="margin:0;color:#F4EDE1">Start the body scan</button><span id="scanmsg" aria-live="polite"></span></div>
    <div class="talk" data-easy="Which real name feels hardest to say?" data-deeper="Grown-up, what words were you taught as a kid?" data-brave="What would help you feel more at home in your body?" data-first="Kid first."></div>
-   <button class="next" type="button">Ready for page 8</button> <button class="next skip" type="button">Skip for now</button>
-  </div>
- </div>
-</section>
-
-<style>
-.bubstage{position:absolute;inset:0}
-#bubA{position:absolute;border-radius:50%;background:rgba(0,168,107,.32);border:3px solid #00A86B;left:0;top:0;width:2px;height:2px;will-change:transform}
-.fig8{position:absolute;height:min(34svh,260px);width:auto;overflow:visible;will-change:transform}
-.fig8 .bo{fill:none;stroke:#F4EDE1;stroke-width:6;stroke-linecap:round;stroke-linejoin:round}
-.bubtxt{position:absolute;left:0;right:0;top:10svh;z-index:2}
-</style>
-<section class="chunk locked scene inter" data-fx="bubble" data-b=".5" data-len="380" data-bg="#201E1F" data-fg="#F4EDE1" data-who="Kid reads" data-crumb="Between pages">
- <div class="stick">
-  <div class="bubstage" aria-hidden="true">
-   <div id="bubA"></div>
-   <svg class="fig8" id="figA" viewBox="0 0 200 420"><circle class="bo" cx="100" cy="48" r="32"/><path class="bo" d="M86 80 L86 96 C62 100 46 110 42 130 L30 230 C29 240 41 242 43 232 L57 150 L61 220 L58 300 L65 400 C66 410 85 410 85 400 L94 300 L100 262 L106 300 L115 400 C115 410 134 410 135 400 L142 300 L139 220 L143 150 L157 232 C159 242 171 240 170 230 L158 130 C154 110 138 100 114 96 L114 80"/></svg>
-   <svg class="fig8" id="figB" viewBox="0 0 200 420"><circle class="bo" cx="100" cy="48" r="32"/><path class="bo" d="M86 80 L86 96 C62 100 46 110 42 130 L30 230 C29 240 41 242 43 232 L57 150 L61 220 L58 300 L65 400 C66 410 85 410 85 400 L94 300 L100 262 L106 300 L115 400 C115 410 134 410 135 400 L142 300 L139 220 L143 150 L157 232 C159 242 171 240 170 230 L158 130 C154 110 138 100 114 96 L114 80"/></svg>
-  </div>
-  <div class="bubtxt"><div class="wrap"><p class="kar">around your body is a bubble.</p><p class="kar">space means choice.</p><p class="kar">no space, no choice.</p></div></div>
- </div>
-</section>
-
-<style>
-.bubs{position:relative;height:300px;border-radius:24px;background:rgba(0,0,0,.08);overflow:hidden;margin-top:8px}
-.bub{position:absolute;top:50%;width:140px;height:140px;margin:-70px 0 0 -70px;border-radius:50%;border:7px solid #141213;transition:all .9s cubic-bezier(.5,0,.2,1)}
-#b1{left:30%;background:rgba(244,237,225,.75);z-index:0}#b2{left:70%;background:rgba(255,225,77,.8)}
-.bubs[data-m=sharing] #b1{left:41%}.bubs[data-m=sharing] #b2{left:59%;mix-blend-mode:multiply}
-.bubs[data-m=taking] #b1{left:31%;border-style:dotted;border-width:5px;transform:scale(.84)}
-.bubs[data-m=taking] #b2{left:50%;transform:scale(1.18);background:rgba(214,45,32,.6);border-color:#6E0F08}
-.bubs[data-m=forcing] #b1{left:42%;border-style:dotted;border-width:5px;transform:scale(.62)}
-.bubs[data-m=forcing] #b2{left:50%;transform:scale(1.75);background:rgba(214,45,32,.62);border-color:#6E0F08;z-index:1}
-.bubs .who8{position:absolute;bottom:12px;font-weight:600;translate:-50% 0;transition:left .9s;z-index:2}
-#verdict8{position:absolute;left:12px;top:12px;border-radius:999px;padding:6px 14px;font-weight:700;font-size:15px;background:#141213;color:#9EE6C9;z-index:2}
-#verdict8.bad{background:#D62D20;color:#F4EDE1}
-.modes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:12px}
-.modes button{border:2px solid #141213;background:transparent;border-radius:999px;min-height:46px;font-weight:600}
-.modes button[aria-pressed=true]{background:#141213;color:#00A86B}
-#mode8{min-height:4.6em;font-size:19px;margin-top:12px}
-.sw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin:14px 0}
-.sw p{background:rgba(0,0,0,.1);border-radius:16px;padding:14px 16px;margin:0}
-</style>
-<section data-page="8" class="chunk locked plate" data-enter="cut" data-bg="#00A86B" data-fg="#141213" data-who="Grown-up reads" data-crumb="Page 8, your bubble" style="--pb:#00A86B;--pf:#141213">
- <div class="wrap">
-  <p class="pg">Page 8, boundaries</p>
-  <h2>Your bubble.</h2>
-  <p>Around your body is a boundary bubble. It's where you relax, play, think, dream, and make your choices.</p>
-  <p><strong>Space means choice. No space, no choice.</strong></p>
-  <div class="sw"><p><strong>Strong bubble.</strong> Relaxed, playful, safe. You can choose easily.</p><p><strong>Thin bubble.</strong> Tense, scared. Others can push your choices around.</p></div>
-  <div class="fx">
-   <p style="margin:0">Two bubbles, four ways they can meet. Tap each one. Which are okay?</p>
-   <div class="bubs" id="bubs" data-m="giving"><div class="bub" id="b1"></div><div class="bub" id="b2"></div><span class="who8" id="w8a">you</span><span class="who8" id="w8b">them</span><span id="verdict8">Okay</span></div>
-   <div class="modes" id="modes" role="group" aria-label="How bubbles meet"><button type="button" aria-pressed="true">Giving</button><button type="button" aria-pressed="false">Taking</button><button type="button" aria-pressed="false">Sharing</button><button type="button" aria-pressed="false">Forcing</button></div>
-   <p id="mode8" aria-live="polite"></p>
-  </div>
-  <p class="note" style="background:#141213;color:#F4EDE1"><strong>Your bubble has rules:</strong> saying no to harmful people and things, whoever they are. A strong bubble isn't a wall. It's a space for play and clear talking.</p>
-  <div class="pause">
-   <h3>Try this</h3>
-   <p>Stand up. Feel out your bubble in the air with both arms. Grown-up walks slowly towards you. Say "stop" the moment it's close enough. Swap. Then make your bubble as big as the room, then tiny, then dance in it.</p>
-   <div class="talk" data-easy="What kind of spaces do you most like playing in?" data-deeper="What's one time your bubble felt thin? What made it strong again?" data-brave="What could you say or do if someone, even someone nice, squashed your bubble?" data-first="Grown-up first."></div>
    <button class="next" type="button">Ready for page 9</button> <button class="next skip" type="button">Skip for now</button>
   </div>
  </div>
@@ -610,7 +610,7 @@ footer a{color:var(--sun)}
 </style>
 
 <!-- ============ 9 LIFE'S BIG LOOP ============ -->
-<section class="chunk locked scene inter" data-fx="loop" data-side data-b=".45" data-len="340" data-bg="#201E1F" data-fg="#F4EDE1" data-who="Kid reads" data-crumb="Between pages">
+<section class="chunk locked scene inter" data-fx="loop" data-side data-b=".45" data-len="340" data-bg="#201E1F" data-fg="#F4EDE1" data-who="Grown-up reads" data-crumb="Between pages">
  <div class="stick">
   <div class="stagex" aria-hidden="true"><svg id="loopsvg" viewBox="-200 -200 400 400" style="position:absolute;right:7vw;top:50%;width:min(40vh,32vw);translate:0 -50%;overflow:visible"><circle r="150" fill="none" stroke="#F4EDE1" stroke-width="3" stroke-dasharray="942" stroke-dashoffset="942" id="loopc"/><g id="loopl"></g></svg><div class="fill" id="loopfill" style="background:#3D1C5C"></div></div>
   <div class="wrap" style="position:relative"><p class="kar">everything alive runs the same loop.</p><p class="kar">sunflowers. salmon. puppies.</p><p class="kar">and you.</p></div>
