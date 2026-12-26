@@ -207,8 +207,8 @@ const fb=$('#fnext');let fbKey='',fbGo=null;
 // Next takes you to Try this and Talk about it before it takes you off the page
 const seenStop=new WeakSet();
 function nextStop(c){
- const t=c.querySelector('.talk'),y=c.querySelector('.pause h3'),x=c.querySelector('[data-stop]'),L=[];
- if(x)L.push([x,x.dataset.stop]);
+ const t=c.querySelector('.talk'),y=c.querySelector('.pause h3'),L=[];
+ c.querySelectorAll('[data-stop]').forEach(x=>L.push([x,x.dataset.stop]));
  if(y&&t&&/^Try this/.test(y.textContent))L.push([y,'Try this']);
  if(t)L.push([t,'Talk about it']);
  const end=scrollY+VH()>=document.documentElement.scrollHeight-4;
