@@ -276,4 +276,26 @@
 #clap{position:absolute;right:7vw;top:50%;width:min(36vw,calc(58svh + 60px),460px);height:auto;translate:0 -50%;overflow:visible}
 #clap .cl{font:400 20px "Archivo Black",sans-serif;fill:#F4EDE1;letter-spacing:.02em}
 #clap .ck{font:400 40px "Gochi Hand","Comic Sans MS",cursive;fill:#fff}
+@media (max-height:520px){#clap{width:56svh;right:18.8vw;top:56%}}
 @media (max-width:759px){#clap{width:min(74vw,40svh)!important;right:50%!important;translate:50% 0!important}}
+
+/* 25: lights back on */
+#sw25{position:absolute;left:6vw;right:6vw;bottom:15svh;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(8px,1.6vw,22px)}
+[data-fx=relight] .wrap{transform:translateY(-13svh)}
+#sw25 i{display:block;aspect-ratio:.6;border:3px solid #F4EDE1;border-radius:999px;position:relative;max-height:13svh;width:100%;max-width:7.8svh;margin:auto;transition:background .2s,box-shadow .3s}
+#sw25 i::after{content:"";position:absolute;left:12%;right:12%;bottom:7%;aspect-ratio:1;border-radius:50%;background:#F4EDE1;transition:bottom .2s}
+#sw25 i.on::after{bottom:auto;top:7%}
+@media (max-height:520px){#sw25{grid-template-columns:repeat(24,minmax(0,1fr));gap:7px;bottom:29svh}#sw25 i{border-width:2px}[data-fx=relight] .wrap,[data-fx=callback] .wrap{transform:translateY(-9svh)}[data-fx=swap] .wrap{transform:translateY(-4svh)}#cups{bottom:27svh!important}}
+.vows button{width:100%;text-align:left;border:3px solid #141213;border-radius:16px;min-height:60px;font:400 18px/1.25 "Archivo Black",sans-serif;padding:10px 22px 10px 14px!important;display:flex;align-items:center;gap:16px;background:#FFF3C9;transition:background .25s,color .25s,box-shadow .3s}
+.vows button::before,.vows button::after{display:none!important}
+.vows i{flex:none;width:62px;height:36px;border-radius:18px;background:#141213;position:relative}
+.vows i::after{content:"";position:absolute;left:4px;top:4px;width:28px;height:28px;border-radius:50%;background:#F4EDE1;transition:transform .25s cubic-bezier(.3,1.5,.5,1)}
+.vows button[aria-pressed=true]{background:var(--on);color:var(--of);box-shadow:0 0 0 4px rgba(255,255,255,.75),0 0 30px #fff}
+.vows button[aria-pressed=true] i::after{transform:translateX(26px);background:#FFE14D}
+.vows{list-style:none;padding:0;margin:12px 0;display:grid;gap:12px}
+#vowsay{font:400 clamp(22px,2vw,30px)/1.2 "Archivo Black",sans-serif;min-height:1.3em;margin:14px 0 0}
+/* 27: the grown-up page */
+.jarbox{margin:22px 0}.jarbox h3,.after h3{margin:0 0 6px}
+.after ol{list-style:none;padding:0;margin:8px 0 14px;display:grid;gap:10px}
+.after li{display:grid;grid-template-columns:7em 1fr;gap:12px;align-items:baseline}
+.after li b{font-family:"Archivo Black",sans-serif;font-weight:400;color:#FFE14D}

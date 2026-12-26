@@ -1,4 +1,4 @@
-// Pages 9 to 26: scene changes (FX) and page activities. Uses the helpers app.js puts on window.YB.
+// Pages 9 to 27: scene changes (FX) and page activities. Uses the helpers app.js puts on window.YB.
 {
 const {FX,targets,cl,eio,vw,VH,svgPt,D,$,$$,store}=window.YB;
 const hide={x:D.x,y:D.y,s:0};
@@ -531,7 +531,7 @@ const MON=[
  ['a raspberry',1.6,'1.6 cm',g(`${berry.flat().map(([x,y])=>`<circle cx="${x}" cy="${y}" r="13" fill="#E0245E" stroke-width="3"/><path d="M${x-6} ${y-4} q2 -4 6 -4" stroke="#FFB3CE" stroke-width="3"/>`).join('')}<path d="M110 40 C98 58 82 60 66 56 C76 50 80 42 92 38 C82 34 78 28 76 20 C90 20 98 26 106 32 L104 10 H116 L114 32 C122 26 130 20 144 20 C142 28 138 34 128 38 C140 42 144 50 154 56 C138 60 122 58 110 40Z" fill="#3E9B45"/>`)],
  ['a kiwifruit',6.7,'About 7 cm',g(`<path d="M8 82 C8 48 36 32 66 34 C98 36 118 54 116 84 C114 114 90 130 60 128 C30 126 8 112 8 82Z" fill="#9A6B3F"/><path d="M24 66 l5 -5 M38 54 l5 -4 M30 88 l6 -3 M46 76 l5 -4 M40 106 l6 -2 M58 58 l6 -3 M60 96 l6 -3 M22 100 l5 0 M64 114 l6 -1" stroke="#5E3C1C" stroke-width="3"/><path d="M10 76 q-6 4 0 12" fill="#5E3C1C"/><ellipse cx="146" cy="88" rx="62" ry="54" fill="#9A6B3F"/><ellipse cx="146" cy="88" rx="54" ry="46" fill="#7ED321" stroke="none"/><ellipse cx="146" cy="88" rx="38" ry="31" fill="#A9EA55" stroke="none"/>${Array.from({length:18},(_,i)=>{const a=i*20*Math.PI/180;return`<path d="M${146+Math.cos(a)*21} ${88+Math.sin(a)*16} L${146+Math.cos(a)*48} ${88+Math.sin(a)*40}" stroke="#D6F7A0" stroke-width="1.6"/><ellipse cx="${146+Math.cos(a+.17)*31}" cy="${88+Math.sin(a+.17)*25}" rx="4.6" ry="2.4" transform="rotate(${i*20+10} ${146+Math.cos(a+.17)*31} ${88+Math.sin(a+.17)*25})" fill="#141213" stroke="none"/>`}).join('')}<ellipse cx="146" cy="88" rx="17" ry="11" fill="#FBF6DC" stroke="none"/>`)],
  ['a big banana',20.4,'About 20 cm',g(`<path d="M34 40 C36 96 84 142 150 134 C176 130 196 118 208 102 L200 90 C182 98 162 102 144 98 C104 92 72 66 56 32Z" fill="#FFE14D"/><path d="M45 38 C56 86 98 122 148 117 C170 115 188 107 203 97" stroke="#C99700" stroke-width="3"/><path d="M34 40 L28 14 L44 8 L56 32 C50 38 42 41 34 40Z" fill="#8FA326"/><path d="M28 14 L44 8" stroke-width="7"/><path d="M200 90 L212 90 L214 100 L208 102Z" fill="#141213"/><path d="M76 94 q4 3 6 8 M112 124 q5 1 9 3 M92 106 h1 M166 108 l7 -2" stroke="#8A5A12" stroke-width="4"/><ellipse cx="117" cy="103" rx="14" ry="9" transform="rotate(24 117 103)" fill="#2436E8" stroke-width="2.5"/><path d="M111 101 l4 4 8 -4" stroke="#fff" stroke-width="2.5"/>`)],
- ['a school ruler',30,'About 30 cm',g(`<path d="M6 66 H214 V112 H6Z" fill="#F2C28B"/><path d="M6 104 H214 V112 H6Z" fill="#D99B57" stroke="none"/><path d="M12.0 66 v16" stroke-width="2.5"/><path d="M18.5 66 v9" stroke-width="1.6"/><path d="M25.1 66 v9" stroke-width="1.6"/><path d="M31.6 66 v9" stroke-width="1.6"/><path d="M38.1 66 v9" stroke-width="1.6"/><path d="M44.6 66 v16" stroke-width="2.5"/><path d="M51.2 66 v9" stroke-width="1.6"/><path d="M57.7 66 v9" stroke-width="1.6"/><path d="M64.2 66 v9" stroke-width="1.6"/><path d="M70.8 66 v9" stroke-width="1.6"/><path d="M77.3 66 v16" stroke-width="2.5"/><path d="M83.8 66 v9" stroke-width="1.6"/><path d="M90.4 66 v9" stroke-width="1.6"/><path d="M96.9 66 v9" stroke-width="1.6"/><path d="M103.4 66 v9" stroke-width="1.6"/><path d="M110.0 66 v16" stroke-width="2.5"/><path d="M116.5 66 v9" stroke-width="1.6"/><path d="M123.0 66 v9" stroke-width="1.6"/><path d="M129.5 66 v9" stroke-width="1.6"/><path d="M136.1 66 v9" stroke-width="1.6"/><path d="M142.6 66 v16" stroke-width="2.5"/><path d="M149.1 66 v9" stroke-width="1.6"/><path d="M155.7 66 v9" stroke-width="1.6"/><path d="M162.2 66 v9" stroke-width="1.6"/><path d="M168.7 66 v9" stroke-width="1.6"/><path d="M175.2 66 v16" stroke-width="2.5"/><path d="M181.8 66 v9" stroke-width="1.6"/><path d="M188.3 66 v9" stroke-width="1.6"/><path d="M194.8 66 v9" stroke-width="1.6"/><path d="M201.4 66 v9" stroke-width="1.6"/><path d="M207.9 66 v16" stroke-width="2.5"/><path d="M6 66 H214 V112 H6Z"/><circle cx="203" cy="98" r="4" fill="${O}"/>${[0,10,20,30].map((n,i)=>`<text x="${13+i*65-(i===3?6:0)}" y="100" font-size="15" font-family="Archivo Black,sans-serif" fill="${O}" stroke="none" text-anchor="${i?'middle':'start'}">${n}</text>`).join('')}<path d="M72 92 q8 -10 14 0 t14 0" stroke="#2436E8" stroke-width="2.500"/>`)],
+ ['a school ruler',30,'About 30 cm',g(`<path d="M6 66 H214 V112 H6Z" fill="#F2C28B"/><path d="M6 104 H214 V112 H6Z" fill="#D99B57" stroke="none"/><path d="M12.0 66 v16" stroke-width="2.5"/><path d="M18.5 66 v9" stroke-width="1.6"/><path d="M25.1 66 v9" stroke-width="1.6"/><path d="M31.6 66 v9" stroke-width="1.6"/><path d="M38.1 66 v9" stroke-width="1.6"/><path d="M44.6 66 v16" stroke-width="2.5"/><path d="M51.2 66 v9" stroke-width="1.6"/><path d="M57.7 66 v9" stroke-width="1.6"/><path d="M64.2 66 v9" stroke-width="1.6"/><path d="M70.8 66 v9" stroke-width="1.6"/><path d="M77.3 66 v16" stroke-width="2.5"/><path d="M83.8 66 v9" stroke-width="1.6"/><path d="M90.4 66 v9" stroke-width="1.6"/><path d="M96.9 66 v9" stroke-width="1.6"/><path d="M103.4 66 v9" stroke-width="1.6"/><path d="M110.0 66 v16" stroke-width="2.5"/><path d="M116.5 66 v9" stroke-width="1.6"/><path d="M123.0 66 v9" stroke-width="1.6"/><path d="M129.5 66 v9" stroke-width="1.6"/><path d="M136.1 66 v9" stroke-width="1.6"/><path d="M142.6 66 v16" stroke-width="2.5"/><path d="M149.1 66 v9" stroke-width="1.6"/><path d="M155.7 66 v9" stroke-width="1.6"/><path d="M162.2 66 v9" stroke-width="1.6"/><path d="M168.7 66 v9" stroke-width="1.6"/><path d="M175.2 66 v16" stroke-width="2.5"/><path d="M181.8 66 v9" stroke-width="1.6"/><path d="M188.3 66 v9" stroke-width="1.6"/><path d="M194.8 66 v9" stroke-width="1.6"/><path d="M201.4 66 v9" stroke-width="1.6"/><path d="M207.9 66 v16" stroke-width="2.5"/><path d="M6 66 H214 V112 H6Z"/>${[0,10,20,30].map((n,i)=>`<text x="${13+i*65-(i===3?6:0)}" y="100" font-size="15" font-family="Archivo Black,sans-serif" fill="${O}" stroke="none" text-anchor="${i?'middle':'start'}">${n}</text>`).join('')}`)],
  ['a teddy bear',35,'About 35 cm',g(`<g transform="translate(16 0)"><ellipse cx="64" cy="132" rx="20" ry="17" fill="#C98A4B" /><ellipse cx="124" cy="132" rx="20" ry="17" fill="#C98A4B"/><path d="M58 92 C40 92 26 104 30 118 C34 126 48 122 60 112 M130 92 C148 92 162 104 158 118 C154 126 140 122 128 112" fill="#C98A4B"/><path d="M56 108 C56 84 74 76 94 76 C114 76 132 84 132 108 C132 134 116 142 94 142 C72 142 56 134 56 108Z" fill="#C98A4B"/><ellipse cx="94" cy="114" rx="22" ry="20" fill="#F0D2A4" stroke="none"/><ellipse cx="62" cy="135" rx="9" ry="8" fill="#F0D2A4" stroke="none"/><ellipse cx="126" cy="135" rx="9" ry="8" fill="#F0D2A4" stroke="none"/><circle cx="60" cy="22" r="15" fill="#C98A4B"/><circle cx="128" cy="22" r="15" fill="#C98A4B"/><circle cx="60" cy="23" r="7" fill="#F0D2A4" stroke="none"/><circle cx="128" cy="23" r="7" fill="#F0D2A4" stroke="none"/><path d="M50 48 C50 22 70 12 94 12 C118 12 138 22 138 48 C138 72 118 82 94 82 C70 82 50 72 50 48Z" fill="#C98A4B"/><ellipse cx="94" cy="58" rx="20" ry="15" fill="#F0D2A4" stroke="none"/><circle cx="77" cy="42" r="4.500" fill="${O}"/><circle cx="111" cy="42" r="4.500" fill="${O}"/><path d="M87 50 h14 l-7 7z" fill="${O}"/><path d="M94 57 v4 q-6 7 -11 2 M94 61 q6 7 11 2" stroke-width="3"/><path d="M78 80 L94 86 L110 80 V96 L94 90 L78 96Z" fill="#D62D20" stroke-width="3"/><path d="M118 104 h10 M118 110 h10 M121 100 v14 M126 100 v14" stroke-width="2" opacity=".5"/></g>`)],
  ['a school backpack',40,'About 40 cm',g(`<path d="M92 18 C92 0 128 0 128 18" stroke-width="7"/><path d="M50 70 C34 78 34 130 48 142 M170 70 C186 78 186 130 172 142" stroke-width="12"/><path d="M50 70 C34 78 34 130 48 142 M170 70 C186 78 186 130 172 142" stroke="#1F7A6B" stroke-width="5"/><path d="M50 58 C50 28 72 14 110 14 C148 14 170 28 170 58 V140 Q170 152 158 152 H62 Q50 152 50 140Z" fill="#00B3B3"/><path d="M58 62 C60 36 78 26 110 26 C142 26 160 36 162 62" stroke="#F4EDE1" stroke-width="3" stroke-dasharray="6 5"/><path d="M66 92 H154 V140 Q154 144 148 144 H72 Q66 144 66 140Z" fill="#FFE14D"/><path d="M66 106 H154" stroke-width="3"/><path d="M136 106 v13" stroke="#D62D20" stroke-width="6"/><rect x="88" y="48" width="44" height="24" rx="4" fill="#F4EDE1" stroke-width="3"/><path d="M95 57 h30 M95 64 h20" stroke-width="2.500"/>`)],
  ['a couch cushion',45,'About 45 cm',g(`<path d="M44 20 Q110 34 176 20 Q188 14 188 26 Q172 80 188 134 Q188 148 176 142 Q110 128 44 142 Q32 148 32 134 Q48 80 32 26 Q32 14 44 20Z" fill="#6B2FE0"/><path d="M60 36 Q110 45 160 36 Q149 80 160 126 Q110 116 60 126 Q71 80 60 36Z" fill="#B79BFF" stroke-width="3"/><path d="M110 80 q-9 -9 -22 -8 M110 80 q9 -9 22 -8 M110 80 q-6 10 -4 20 M110 80 q6 -10 4 -20" stroke-width="3"/><circle cx="110" cy="80" r="7" fill="#FFE14D"/>`)],
@@ -592,7 +592,95 @@ const KG='ybhay-grownups';let gg={};try{gg=JSON.parse(localStorage.getItem(KG))|
 const five=[1,2,3,4,5],showFive=()=>{const n=five.map(i=>(gg['g'+i]||'').trim()).filter(Boolean),p=$('#sosfive');p.hidden=!n.length;p.textContent='Your people: '+n.join(', ')+'.'};
 five.forEach(i=>['t','g'].forEach(k=>{const e=$('#'+k+i);e.value=gg['g'+i]||'';e.addEventListener('input',()=>{gg['g'+i]=e.value;$('#'+(k==='t'?'g':'t')+i).value=e.value;showFive();try{localStorage.setItem(KG,JSON.stringify(gg))}catch(x){}})}));showFive();
 
-/* ---------- 25 your turn, grown-up ---------- */
+/* ---------- 25 lights back on ---------- */
+// one switch for every page so far, in that page's colour
+const DONE=window.YB.chunks.filter(c=>c.classList.contains('plate')&&+c.dataset.page<25).map(c=>c.dataset.bg);
+$('#sw25').innerHTML=DONE.map(()=>'<i></i>').join('');
+const rl=$$('#sw25 i');
+FX.relight=(o,p)=>{const l=cl((p-.22)/.6)*DONE.length;
+ rl.forEach((e,i)=>{const on=l>i;if(e._on===on)return;e._on=on;e.classList.toggle('on',on);css(e,{background:on?DONE[i]:'',boxShadow:on?`0 0 26px ${DONE[i]}`:''})});
+ $('#relightfill').style.opacity=cl((p-.88)/.12);
+ if(l>0&&p<.88){const r=rl[Math.min(DONE.length-1,Math.floor(l))].getBoundingClientRect();return{x:r.left+r.width/2,y:r.top-13,s:13}}
+ return p>=.88?hide:null};
+// each line lights up in the colour of the page it came from
+const VOWS=[['My body has a yes.','#FF5A36','#141213'],['All of it is mine.','#1F3BFF','#F4EDE1'],['My feelings are information. I choose what to do.','#9EE6C9','#141213'],['My boundary bubble is my choice.','#0F5C4D','#F4EDE1'],['Pleasure is mine, and private.','#FF9E6B','#141213'],['My no stops everything.','#6B2FE0','#F4EDE1'],['My body is worth celebrating. All of it.','#E8175D','#fff']];
+$('#vows').innerHTML=VOWS.map(([v,c,f])=>`<li><button type="button" aria-pressed="false" style="--on:${c};--of:${f}"><i aria-hidden="true"></i><span>${v}</span></button></li>`).join('');
+$$('#vows button').forEach(b=>b.addEventListener('click',()=>{b.setAttribute('aria-pressed','true');if($$('#vows button').every(x=>x.getAttribute('aria-pressed')==='true')){$('#vows').classList.add('all');$('#vowsay').textContent='All lit up. Look at you.'}}));
+$$('#say24 button').forEach(b=>b.addEventListener('click',()=>b.setAttribute('aria-pressed','true')));
+
+/* ---------- 26 completion ---------- */
+FX.callback=(o,p)=>{const t=$('#cbtitle');t.style.opacity=cl((p-.42)*4);
+ if(p>.55){const s=t.querySelector('.stop2').getBoundingClientRect(),fs=parseFloat(getComputedStyle(t).fontSize);return{x:s.left+s.width*.5,y:s.bottom-fs*.2,s:fs*.19}}
+ return null};
+/* one last clap */
+{
+const sec=$('#end'),disc=$('#enddisc'),cov=$('#endcov'),cvs=$('#endconf'),g=cvs.getContext('2d'),btn=$('#endclap'),say=$('#endsay'),sub=$('#endsub'),bye=$('#endbye'),stop=$('#endstop'),tal=$('#endtal');
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,DARK='#201E1F',CORAL='#FF5A36',PAPER='#F4EDE1';
+// confetti in every page's colour
+const COL=[...new Set(window.YB.chunks.filter(c=>c.classList.contains('plate')).map(c=>c.dataset.bg))].filter(c=>c!==CORAL&&c!==DARK);
+bye.querySelectorAll('p[data-t]').forEach(p=>{const t=p.dataset.t.split(' ');p.prepend(...t.flatMap((w,i)=>{const e=document.createElement('span');e.className='ew';e.textContent=w;return i<t.length-1?[e,' ']:[e]}))});
+const words=[...bye.querySelectorAll('.ew')];
+let step=0;const at=words.map(w=>{const t=step;step+=.2+Math.min(9,w.textContent.length)*.02+(/\.$/.test(w.textContent)?.7:0);return t}),said=step-.7;
+const WARM=5,OPEN=4.8,SHUT=1.1,TALK=OPEN+SHUT+.5;
+let st='off',t=0,bits=[],last=performance.now(),W=0,H=0,txt='',was=0,still=0;
+const put=(a,b)=>{if(txt===a+b)return;txt=a+b;say.textContent=a;sub.textContent=b};
+const paint=(bg,fg)=>{if(sec.dataset.bg===bg)return;sec.dataset.bg=bg;sec.dataset.fg=fg;sec.style.color=fg};
+const ball=(x,y,s)=>disc.style.transform=`translate(${x}px,${y}px) scale(${s/200})`;
+function size(){const r=sec.getBoundingClientRect(),k=Math.min(2,devicePixelRatio||1);if(r.width===W&&r.height===H)return;
+ bits.forEach(b=>{b.x*=r.width/W;b.y+=r.height-H;b.f+=r.height-H});W=r.width;H=r.height;cvs.width=W*k;cvs.height=H*k;g.setTransform(k,0,0,k,0,0)}
+function reset(){st='rub';t=0;bits=[];paint(DARK,PAPER);sec.style.background=DARK;cov.style.opacity=0;bye.style.visibility='hidden';words.forEach(w=>w.style.opacity=0);stop.style.opacity=0;tal.classList.remove('on');btn.hidden=false;txt='';sec.classList.remove('done');g.clearRect(0,0,W,H)}
+// a burst of n pieces from x,y, thrown towards angle a (or every way)
+function burst(n,x,y,a,spread){const up=Math.sqrt(H/720),sm=W<900;
+ for(let i=0;i<n;i++){const q=a+(Math.random()-.5)*spread,v=(250+Math.random()*950)*up;bits.push({x,y,vx:Math.cos(q)*v*(W/H)*.75,vy:Math.sin(q)*v-420*up,r:Math.random()*6,vr:(Math.random()-.5)*14,s:(sm?6:9)+Math.random()*(sm?6:10),k:i%4,c:COL[i%COL.length],f:H-4-Math.random()**2*H*.1})}}
+// a short brass-ish ta-da. It only ever plays from the tap
+let ac;function tada(){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;try{ac=ac||new AC();ac.resume();const n=ac.currentTime+.03;
+ [[392,0,.13],[392,.15,.13],[523,.3,1.3],[659,.3,1.3],[784,.3,1.3],[1047,.42,1.2]].forEach(([f,a,d])=>{const o=ac.createOscillator(),l=ac.createBiquadFilter(),v=ac.createGain();o.type='sawtooth';o.frequency.value=f;l.type='lowpass';l.frequency.setValueAtTime(600,n+a);l.frequency.linearRampToValueAtTime(2200,n+a+.06);v.gain.setValueAtTime(.0001,n+a);v.gain.exponentialRampToValueAtTime(.075,n+a+.03);v.gain.exponentialRampToValueAtTime(.0001,n+a+d);o.connect(l);l.connect(v);v.connect(ac.destination);o.start(n+a);o.stop(n+a+d+.05)})}catch(e){}}
+let shots=0;
+btn.addEventListener('click',()=>{if(st!=='rub')return;st='clap';t=0;shots=0;btn.hidden=true;
+ tal.hidden=!['#tTalk','#tBrave','#tJar'].some(i=>+$(i).textContent>0);tada();if(!calm)burst(W<900?150:260,W/2,H*(H<520?.67:.64),0,Math.PI*2)});
+function confetti(dt){g.clearRect(0,0,W,H);
+ bits.forEach(b=>{if(b.y<b.f){const d=Math.exp(-1.5*dt);b.vx*=d;b.vy=b.vy*d+1150*Math.sqrt(H/720)*dt;b.x+=b.vx*dt+Math.sin(t*3+b.r)*.5;b.y+=b.vy*dt;b.r+=b.vr*dt;if(b.x<4||b.x>W-4){b.x=cl(b.x,4,W-4);b.vx*=-.5}if(b.y>=b.f)b.y=b.f}
+  g.save();g.translate(b.x,b.y);g.rotate(b.r);g.fillStyle=b.c;if(b.k===0){g.beginPath();g.arc(0,0,b.s*.5,0,7);g.fill()}else if(b.k===1)g.fillRect(-b.s*.6,-b.s*.3,b.s*1.2,b.s*.6);else if(b.k===3){g.strokeStyle=b.c;g.lineWidth=b.s*.3;g.lineCap='round';g.beginPath();g.moveTo(-b.s*1.3,0);g.bezierCurveTo(-b.s*.6,-b.s,b.s*.0,b.s,b.s*.5,0);g.quadraticCurveTo(b.s*.9,-b.s*.6,b.s*1.4,0);g.stroke()}else{g.beginPath();g.moveTo(0,-b.s*.6);g.lineTo(b.s*.6,b.s*.5);g.lineTo(-b.s*.6,b.s*.5);g.fill()}g.restore()})}
+function stopAt(o){const r=stop.getBoundingClientRect(),fs=parseFloat(getComputedStyle(stop).fontSize);return{x:r.left-o.left+fs*.12,y:r.bottom-o.top-fs*.09,s:fs*.2}}
+function tick(now){requestAnimationFrame(tick);const dt=Math.min(.05,(now-last)/1000);last=now;
+ if(sec.classList.contains('locked'))return;
+ const o=sec.getBoundingClientRect(),h=VH(),here=o.top<h*.5&&o.bottom>h*.5;
+ document.body.classList.toggle('ending',here);document.body.classList.toggle('ended',here&&st==='end');
+ if(o.top>=h||o.bottom<=0){if(st!=='off')st='off';return}
+ // stopped a little short: settle it square on the screen
+ still=Math.abs(o.top-was)<.5?still+dt:0;was=o.top;if(still>.25&&Math.abs(o.top)>1&&Math.abs(o.top)<70){still=0;scrollBy({top:o.top,behavior:calm?'auto':'smooth'})}
+ size();if(st==='off')reset();
+ if(o.top<h*.35)t+=dt;
+ const cx=W/2,cy=H*(H<520?.67:.64),full=Math.min(H*(H<520?.34:.33),280);
+ if(st==='rub'){
+  put('One last clap, both of you.','Rub your hands, clap, feel them buzz. Then tap the dot.');
+  if(calm){ball(cx,cy,full*.8);return}
+  const k=cl(t/WARM),j=k<1?k*3.2:0,s=full*(.16+.84*eio(k))*(k<1?1:1+.035*Math.sin((t-WARM)*5));
+  ball(cx+Math.sin(t*41)*j,cy+Math.cos(t*37)*j,s);
+  return}
+ // calm version: the colour changes, and that's all
+ if(calm){cov.style.opacity=t<OPEN?cl(t/1.2):1-cl((t-OPEN)/1.2);if(t<OPEN){paint(CORAL,'#141213');put('You did it.','The whole book, together.');ball(cx,cy,0);return}
+  paint(PAPER,'#141213');sec.style.background=PAPER;put('','');bye.style.visibility='visible';words.forEach(w=>w.style.opacity=1);const e=stopAt(o);ball(e.x,e.y,e.s);if(t>OPEN+1.2){st='end';tal.classList.add('on')}return}
+ // two more pops from the bottom corners
+ if(shots<4&&t>[.55,.95,1.7,2.2][shots]){const l=shots%2;burst(W<900?50:85,l?W-10:10,H*.92,l?-2.1:-1.04,.9);shots++}
+ if(bits.some(b=>b.y<b.f)||t<.1)confetti(dt);
+ const big=2.1*Math.hypot(W,H)/1;
+ if(t<OPEN){const q=cl(t/.5);ball(cx,cy,full+(big-full)*q*q);if(q>=.6){paint(CORAL,'#141213');if(q>=1)sec.style.background=PAPER}
+  t>.45?put('You did it.','The whole book, together.'):put('','');return}
+ // the colour folds back up into a dot, reads the last line, and lands as its full stop
+ paint(PAPER,'#141213');put('','');bye.style.visibility='visible';
+ const pos=i=>{const r=words[i].getBoundingClientRect();return{x:r.left-o.left+r.width/2,y:r.top-o.top-6}},p0=pos(0);
+ if(t<TALK){const q=eio(cl((t-OPEN)/SHUT));ball(cx+(p0.x-cx)*q,cy+(p0.y-cy)*q,big*(1-q)**2+16);return}
+ const u=t-TALK;words.forEach((w,i)=>w.style.opacity=cl((u-at[i])*6));
+ const e=stopAt(o);
+ if(u>=said){const q=cl((u-said)/.55),a=pos(words.length-1);ball(a.x+(e.x-a.x)*q,a.y+(e.y-a.y)*q-Math.sin(Math.PI*q)*26,16+(e.s-16)*q);if(q>=1){st='end';tal.classList.add('on')}return}
+ let i=0;while(i<words.length-1&&at[i+1]<=u)i++;const a=pos(i),b=i<words.length-1?pos(i+1):a,f=cl((u-at[i])/((at[i+1]||said)-at[i])),wrap=b.y-a.y>10;
+ ball(a.x+(b.x-a.x)*(wrap?eio(f):f),a.y+(b.y-a.y)*f-4*f*(1-f)*(wrap?10:20),16)}
+requestAnimationFrame(tick);
+targets.push(c=>{if(c!==sec)return;const r=disc.getBoundingClientRect();return{x:r.left+r.width/2,y:r.top+r.height/2,s:0}});
+}
+
+/* ---------- 27 your turn, grown-up ---------- */
 FX.swap=(o,p)=>{$$('#cups .st').forEach((s,i)=>s.style.strokeDashoffset=1-cl((p-.3-i*.05)/.3));$('#swapfill').style.opacity=cl((p-.84)/.16);
  if(p>.3&&p<.84){const r=$('#cups').getBoundingClientRect();return{x:r.left+r.width*.25,y:r.top+r.height*.5,s:12}}
  return p>=.84?hide:null};
@@ -604,73 +692,6 @@ $$('#qpick button').forEach(b=>b.addEventListener('click',()=>{$$('#qpick button
 $$('#formula button').forEach(b=>b.addEventListener('click',()=>{b.setAttribute('aria-pressed','true');if($$('#formula button[aria-pressed=true]').length===8)$('#tq').textContent='Nailed it. Pick another, or swap: grown-up asks, kid tries the formula.'}));
 targets.push(c=>{if(!c.querySelector('#formula'))return;const n=$$('#formula button').find(b=>b.getAttribute('aria-pressed')!=='true');if(!n)return hide;const r=n.getBoundingClientRect();return onScreen(r)?{x:r.left-12,y:r.top+r.height/2,s:12}:hide});
 
-/* ---------- 26 completion ---------- */
-FX.callback=(o,p)=>{const t=$('#cbtitle');t.style.opacity=cl((p-.42)*4);
- if(p>.55){const s=t.querySelector('.stop2').getBoundingClientRect(),fs=parseFloat(getComputedStyle(t).fontSize);return{x:s.left+s.width*.5,y:s.bottom-fs*.2,s:fs*.19}}
- return null};
-const VOWS=['My body has a yes.','All of it is mine.','My feelings are information. I choose what to do.','My boundary bubble is my choice.','Pleasure is mine, and private.','My no stops everything.','My body is worth celebrating. All of it.'];
-$('#vows').innerHTML=VOWS.map(v=>`<li><button type="button" aria-pressed="false">${v}</button></li>`).join('');
-$$('#vows button').forEach(b=>b.addEventListener('click',()=>b.setAttribute('aria-pressed','true')));
-$$('#say24 button').forEach(b=>b.addEventListener('click',()=>b.setAttribute('aria-pressed','true')));
-/* ---------- the ending: one last clap ---------- */
-{
-const sec=$('#end'),disc=$('#enddisc'),cov=$('#endcov'),cvs=$('#endconf'),g=cvs.getContext('2d'),btn=$('#endclap'),say=$('#endsay'),sub=$('#endsub'),bye=$('#endbye'),stop=$('#endstop');
-const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,DARK='#201E1F',CORAL='#FF5A36',PAPER='#F4EDE1';
-// confetti in every page's colour
-const COL=[...new Set(window.YB.chunks.filter(c=>c.classList.contains('plate')).map(c=>c.dataset.bg))].filter(c=>c!==CORAL&&c!==DARK);
-bye.querySelectorAll('p').forEach(p=>{const t=p.dataset.t.split(' ');p.prepend(...t.flatMap((w,i)=>{const e=document.createElement('span');e.className='ew';e.textContent=w;return i<t.length-1?[e,' ']:[e]}))});
-const words=[...bye.querySelectorAll('.ew')];
-let step=0;const at=words.map(w=>{const t=step;step+=.2+Math.min(9,w.textContent.length)*.02+(/\.$/.test(w.textContent)?.7:0);return t}),said=step-.7;
-const WARM=7,OPEN=3.6,SHUT=1.1,TALK=OPEN+SHUT+.5;
-let st='off',t=0,bits=[],last=performance.now(),W=0,H=0,txt='',was=0,still=0;
-const put=(a,b)=>{if(txt===a+b)return;txt=a+b;say.textContent=a;sub.textContent=b};
-const paint=(bg,fg)=>{if(sec.dataset.bg===bg)return;sec.dataset.bg=bg;sec.dataset.fg=fg;sec.style.color=fg};
-const ball=(x,y,s)=>disc.style.transform=`translate(${x}px,${y}px) scale(${s/200})`;
-function size(){const r=sec.getBoundingClientRect(),k=Math.min(2,devicePixelRatio||1);if(r.width===W&&r.height===H)return;
- bits.forEach(b=>{b.x*=r.width/W;b.y+=r.height-H;b.f+=r.height-H});W=r.width;H=r.height;cvs.width=W*k;cvs.height=H*k;g.setTransform(k,0,0,k,0,0)}
-function reset(){st='rub';t=0;bits=[];paint(DARK,PAPER);sec.style.background=DARK;cov.style.opacity=0;bye.style.visibility='hidden';words.forEach(w=>w.style.opacity=0);stop.style.opacity=0;btn.hidden=false;txt='';sec.classList.remove('done');g.clearRect(0,0,W,H)}
-btn.addEventListener('click',()=>{if(st!=='rub')return;st='clap';t=0;btn.hidden=true;
- if(calm)return;
- const n=W<900?150:260,up=Math.sqrt(H/720),x=W/2,y=H*(H<520?.67:.6);
- for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,v=(250+Math.random()*950)*up;bits.push({x,y,vx:Math.cos(a)*v*(W/H)*.75,vy:Math.sin(a)*v-420*up,r:Math.random()*6,vr:(Math.random()-.5)*14,s:(W<900?6:9)+Math.random()*(W<900?6:10),k:i%3,c:COL[i%COL.length],f:H-4-Math.random()**2*H*.1})}});
-function confetti(dt){g.clearRect(0,0,W,H);
- bits.forEach(b=>{if(b.y<b.f){const d=Math.exp(-1.5*dt);b.vx*=d;b.vy=b.vy*d+1150*Math.sqrt(H/720)*dt;b.x+=b.vx*dt+Math.sin(t*3+b.r)*.5;b.y+=b.vy*dt;b.r+=b.vr*dt;if(b.x<4||b.x>W-4){b.x=cl(b.x,4,W-4);b.vx*=-.5}if(b.y>=b.f)b.y=b.f}
-  g.save();g.translate(b.x,b.y);g.rotate(b.r);g.fillStyle=b.c;if(b.k===0){g.beginPath();g.arc(0,0,b.s*.5,0,7);g.fill()}else if(b.k===1)g.fillRect(-b.s*.6,-b.s*.3,b.s*1.2,b.s*.6);else{g.beginPath();g.moveTo(0,-b.s*.6);g.lineTo(b.s*.6,b.s*.5);g.lineTo(-b.s*.6,b.s*.5);g.fill()}g.restore()})}
-function stopAt(o){const r=stop.getBoundingClientRect(),fs=parseFloat(getComputedStyle(stop).fontSize);return{x:r.left-o.left+fs*.12,y:r.bottom-o.top-fs*.09,s:fs*.2}}
-function tick(now){requestAnimationFrame(tick);const dt=Math.min(.05,(now-last)/1000);last=now;
- if(sec.classList.contains('locked'))return;
- const o=sec.getBoundingClientRect(),h=VH(),here=o.top<h*.5&&o.bottom>h*.5;
- document.body.classList.toggle('ending',here);document.body.classList.toggle('ended',here&&st==='end');
- if(o.top>=h||o.bottom<=0){if(st!=='off')st='off';return}
- // stopped a little short: settle it square on the screen
- still=Math.abs(o.top-was)<.5?still+dt:0;was=o.top;if(still>.25&&Math.abs(o.top)>1&&Math.abs(o.top)<70){still=0;scrollBy({top:o.top,behavior:calm?'auto':'smooth'})}
- size();if(st==='off')reset();
- if(o.top<h*.35)t+=dt;
- const cx=W/2,cy=H*(H<520?.67:.6),full=Math.min(H*(H<520?.34:.36),280);
- if(st==='rub'){
-  if(calm){put('Rub your hands together.','Then one big clap. Tap the dot as you clap.');ball(cx,cy,full*.8);return}
-  const k=cl(t/WARM),j=k<1?k*3.2:0,s=full*(.16+.84*eio(k))*(k<1?1:1+.035*Math.sin((t-WARM)*5));
-  ball(cx+Math.sin(t*41)*j,cy+Math.cos(t*37)*j,s);
-  k<.5?put('Rub your hands together.','Nice and fast.'):k<1?put('Rub your hands together.','Feel them getting warm?'):put('Now one big clap.','Tap the dot as you clap.');return}
- // calm version: the colour changes, and that's all
- if(calm){cov.style.opacity=t<OPEN?cl(t/1.2):1-cl((t-OPEN)/1.2);if(t<OPEN){paint(CORAL,'#141213');put('Feel them buzz.','');ball(cx,cy,0);return}
-  paint(PAPER,'#141213');sec.style.background=PAPER;put('','');bye.style.visibility='visible';words.forEach(w=>w.style.opacity=1);const e=stopAt(o);ball(e.x,e.y,e.s);if(t>OPEN+1.2)st='end';return}
- if(bits.some(b=>b.y<b.f)||t<.1)confetti(dt);
- const big=2.1*Math.hypot(W,H)/1;
- if(t<OPEN){const q=cl(t/.5);ball(cx,cy,full+(big-full)*q*q);if(q>=.6){paint(CORAL,'#141213');if(q>=1)sec.style.background=PAPER}
-  t>.45?put('Feel them buzz.',''):put('','');return}
- // the colour folds back up into a dot, reads the last line, and lands as its full stop
- paint(PAPER,'#141213');put('','');bye.style.visibility='visible';
- const pos=i=>{const r=words[i].getBoundingClientRect();return{x:r.left-o.left+r.width/2,y:r.top-o.top-6}},p0=pos(0);
- if(t<TALK){const q=eio(cl((t-OPEN)/SHUT));ball(cx+(p0.x-cx)*q,cy+(p0.y-cy)*q,big*(1-q)**2+16);return}
- const u=t-TALK;words.forEach((w,i)=>w.style.opacity=cl((u-at[i])*6));
- const e=stopAt(o);
- if(u>=said){const q=cl((u-said)/.55),a=pos(words.length-1);ball(a.x+(e.x-a.x)*q,a.y+(e.y-a.y)*q-Math.sin(Math.PI*q)*26,16+(e.s-16)*q);if(q>=1)st='end';return}
- let i=0;while(i<words.length-1&&at[i+1]<=u)i++;const a=pos(i),b=i<words.length-1?pos(i+1):a,f=cl((u-at[i])/((at[i+1]||said)-at[i])),wrap=b.y-a.y>10;
- ball(a.x+(b.x-a.x)*(wrap?eio(f):f),a.y+(b.y-a.y)*f-4*f*(1-f)*(wrap?10:20),16)}
-requestAnimationFrame(tick);
-targets.push(c=>{if(c!==sec)return;const r=disc.getBoundingClientRect();return{x:r.left+r.width/2,y:r.top+r.height/2,s:0}});
-}
 
 /* the notes section is gone, so clear anything saved in it */
 try{['n1','n2'].forEach(k=>localStorage.removeItem('ybhay-'+k))}catch(e){}
