@@ -38,21 +38,23 @@ show();
 
 /* ---------- 12 life loop ---------- */
 const STAGES=['baby','kid','puberty','adult','maybe babies','elder'];
+// a fat yellow arrow from one point to another, for "you are here"
+const ARROW=(x,y,X,Y,k)=>{const n=Math.hypot(X-x,Y-y);return`<path transform="translate(${x} ${y}) rotate(${Math.atan2(Y-y,X-x)*180/Math.PI})" d="M0 ${-6*k} H${n-26*k} V${-19*k} L${n} 0 L${n-26*k} ${19*k} V${6*k} H0Z"/>`};
 const loopL=$('#loopl'),loopC=$('#loopc'),loopSvg=$('#loopsvg');
-loopL.innerHTML=STAGES.map((s,i)=>{const a=(i*60-90)*Math.PI/180,x=Math.cos(a)*188,y=Math.sin(a)*188;return`<text x="${x}" y="${y+6}" text-anchor="${Math.abs(x)<10?'middle':x>0?'start':'end'}" font-family="Archivo Black" font-size="26" fill="#F4EDE1" opacity="0">${s}</text>`}).join('')+`<text x="0" y="8" text-anchor="middle" font-family="Newsreader" font-style="italic" font-size="22" fill="#FFE14D" opacity="0" id="youhere">you are here</text>`;
+loopL.innerHTML=STAGES.map((s,i)=>{const a=(i*60-90)*Math.PI/180,x=Math.cos(a)*188,y=Math.sin(a)*188;return`<text x="${x}" y="${y+6}" text-anchor="${Math.abs(x)<10?'middle':x>0?'start':'end'}" font-family="Archivo Black" font-size="26" fill="#F4EDE1" opacity="0">${s}</text>`}).join('')+`<g id="youhere" opacity="0"><text x="-22" y="-34" text-anchor="middle">you are</text><text x="-22" y="10" text-anchor="middle">here</text>${ARROW(38,16,108,62,1)}</g>`;
 const loopTxt=[...loopL.querySelectorAll('text')];
 FX.loop=(o,p)=>{
  const d=cl((p-.06)/.42);loopC.style.strokeDashoffset=942*(1-d);
  loopTxt.slice(0,6).forEach((t,i)=>t.setAttribute('opacity',cl(d*6-i)));
  const back2=cl((p-.52)/.2),ang=(-90+360*d+(back2>0?-(360-120)*eio(back2):0))*Math.PI/180;
- $('#youhere').setAttribute('opacity',cl((p-.7)*5));
+ {const a=cl((p-.7)/.05),g=$('#youhere');g.setAttribute('opacity',cl(a*2));g.setAttribute('transform',`translate(${130*(1-pop(a))*.6} ${75*(1-pop(a))*.6}) scale(${.4+.6*pop(a)})`)}
  $('#loopfill').style.opacity=cl((p-.84)/.16);
  const pt=svgPt(loopSvg,Math.cos(ang)*150+200,Math.sin(ang)*150+200);
  if(p>.95)return hide;
- return d>0?{...pt,s:p>.7?22:16}:null};
+ return d>0?{...pt,s:p>.7?loopSvg.getBoundingClientRect().width*.095:16}:null};
 const CRIT={You:[STAGES,"You're here: puberty. And you're the only one on this list who gets CHOICE about what comes next."],Sunflower:[['seed','sprout','bud','flower','new seeds','wilts'],"A sunflower runs its whole loop in about one summer."],Salmon:[['egg','fry','smolt','ocean adult','swims home','spawns'],"Salmon swim all the way back to the river they hatched in."],Puppy:[['newborn','puppy','teen dog','adult','maybe puppies','old dog'],"Dogs hit their puberty at around six months to a year old."]};
 const l9=$('#loop9l'),l9s=$('#loop9');
-function drawLoop(k){const [st,msg]=CRIT[k],art=(window.YBloop||{})[k];l9.innerHTML=st.map((s,i)=>{const a=(i*60-90)*Math.PI/180,x=Math.cos(a)*120,y=Math.sin(a)*120,mid=Math.abs(x)<10;return`<circle cx="${x}" cy="${y}" r="35" fill="${i===2?'#FFE14D':'#F4EDE1'}"/><g transform="translate(${x} ${y})" fill="none" stroke="#141213" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">${art?art[i]:''}</g><text x="${mid?0:x+(x>0?42:-42)}" y="${mid?(y<0?y-44:y+60):y+9}" text-anchor="${mid?'middle':x>0?'start':'end'}" font-family="Archivo Black" font-size="25" fill="#F4EDE1">${s}</text>`}).join('');$('#critmsg').textContent=msg}
+function drawLoop(k){const [st,msg]=CRIT[k],art=(window.YBloop||{})[k];l9.innerHTML=st.map((s,i)=>{const a=(i*60-90)*Math.PI/180,x=Math.cos(a)*120,y=Math.sin(a)*120,mid=Math.abs(x)<10;return`<circle cx="${x}" cy="${y}" r="35" fill="${i===2?'#FFE14D':'#F4EDE1'}"/><g transform="translate(${x} ${y})" fill="none" stroke="#141213" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">${art?art[i]:''}</g><text x="${mid?0:x+(x>0?42:-42)}" y="${mid?(y<0?y-44:y+60):y+9}" text-anchor="${mid?'middle':x>0?'start':'end'}" font-family="Archivo Black" font-size="25" fill="#F4EDE1">${s}</text>`}).join('')+(k==='You'?`<g class="yh"><text x="-16" y="-20" text-anchor="middle">you are</text><text x="-16" y="7" text-anchor="middle">here</text>${ARROW(22,11,56,31,.62)}</g>`:'');$('#critmsg').textContent=msg}
 $$('#crit button').forEach(b=>b.addEventListener('click',()=>{$$('#crit button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawLoop(b.textContent)}));drawLoop('You');
 targets.push(c=>{if(!c.querySelector('#loop9'))return;const a=(120-90)*Math.PI/180,pt=svgPt(l9s,Math.cos(a)*76+352,Math.sin(a)*76+206);return{...pt,s:12}});
 
@@ -69,11 +71,11 @@ const SW10=['hair','sweat','moods','voice','crushes'];
 $('#sw10').innerHTML=SW10.map(s=>`<div class="lt" style="border:3px solid #F4EDE1;border-radius:14px;padding:10px 14px;font-family:'Archivo Black';font-size:clamp(14px,2vw,20px);color:#F4EDE1;transition:background .3s,box-shadow .3s,color .3s">${s}</div>`).join('');
 const lts=$$('#sw10 .lt');
 FX.lights=(o,p)=>{const l=cl((p-.34)/.4)*SW10.length;
- lts.forEach((e,i)=>{const on=l>i;css(e,{background:on?'#FF8FC7':'transparent',color:on?'#141213':'#F4EDE1',boxShadow:on?'0 0 40px #FF8FC7':'none'})});
+ lts.forEach((e,i)=>{const on=l>i;css(e,{background:on?'#FFF3B0':'transparent',color:on?'#141213':'#F4EDE1',boxShadow:on?'0 0 14px #FFE88A,0 0 48px #FFC83D':'none'})});
  $('#lightfill').style.opacity=cl((p-.82)/.18);
  if(l>0&&l<SW10.length+.3){const e=lts[Math.min(SW10.length-1,Math.floor(l))],r=e.getBoundingClientRect();return{x:r.left+r.width/2,y:r.top-14,s:14}}
  return p>.82?hide:null};
-const BOARD=[['Height','A growth spurt. Hands and feet often go first, so you might trip over yourself for a while.'],['Chest','Breasts start as a small, sore bump, often one side first. Plenty of boys get a bit of swelling for a while too.'],['Skin','Pimples. Nearly everyone. Gentle wash, hands off, and see a GP if they hurt or get you down.'],['Discharge','Clear or whitish stuff in your undies. It is how a vagina keeps itself clean. See a GP if it itches, hurts or smells strong.'],['Hair','New hair arrives: armpits, pubic area, legs. Maybe face and chest. Shave it, keep it, braid it.'],['Sweat','More sweat, and it smells stronger. Daily wash and deodorant. Done.'],['Moods','Big feelings, fast. They are hormones, not a personality flaw.'],['Voice','Voices drop and sometimes crack mid-sentence. Everyone has a laugh. It settles. See page 18.'],['Crushes','New fizzy feelings for people. Your body practising. See page 8.'],['Periods','Blood leaves the uterus about once a month. Pads, period undies or a cup. See page 16.'],['Erections','Penises get hard on their own, often, and at any time. Normal. It doesn\'t mean you want something. See page 18.'],['Wet dreams','Semen comes out during sleep. Change the sheets, carry on.']];
+const BOARD=[['Height','A growth spurt. Hands and feet often go first, so you might trip over yourself for a while.'],['Chest','Breasts start as a small, sore bump, often one side first. One bigger than the other is common, and it often evens out. They come in all sizes and shapes, and yours will do their own thing. Plenty of boys get a bit of swelling for a while too.'],['Skin','Pimples. Nearly everyone. Gentle wash, hands off, and see a GP if they hurt or get you down.'],['Discharge','Clear or whitish stuff in your undies. It is how a vagina keeps itself clean. See a GP if it itches, hurts or smells strong.'],['Hair','New hair arrives: armpits, pubic area, legs. Maybe face and chest. Shave it, keep it, braid it.'],['Sweat','More sweat, and it smells stronger. Daily wash and deodorant. Done.'],['Moods','Big feelings, fast. They are hormones, not a personality flaw.'],['Voice','Voices drop and sometimes crack mid-sentence. Everyone has a laugh. It settles. See page 18.'],['Crushes','New fizzy feelings for people. Your body practising. See page 8.'],['Periods','Blood leaves the uterus about once a month. Pads, period undies or a cup. See page 16.'],['Erections','Penises get hard on their own, often, and at any time. Normal. It doesn\'t mean you want something. See page 18.'],['Wet dreams','Semen comes out during sleep. Change the sheets, carry on.']];
 $('#board').innerHTML=BOARD.map(([n])=>`<button class="sw" type="button" aria-pressed="false"><i></i>${n}</button>`).join('');
 let lastSw=null;
 $$('#board .sw').forEach((b,i)=>b.addEventListener('click',()=>{const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);lastSw=on?b:null;$('#swinfo').innerHTML=on?`<strong>${BOARD[i][0]}: on.</strong> ${BOARD[i][1]}`:'Off again. Bodies switch things on in their own order.';const k=$$('#board .sw[aria-pressed=true]').length;if(k===BOARD.length)$('#swinfo').innerHTML+=' <br><strong>All twelve on.</strong> Nobody gets them all at the same time.'}));
@@ -93,17 +95,34 @@ FX.strike=(o,p)=>{const k0=cl((p-.48)/.4)*SWAPS.length;let tgt=null;
  return tgt||(k0>0?hide:null)};
 
 /* ---------- 15 and 17 body maps ---------- */
+const both=a=>a.concat(a.map(([x,y,w,h])=>[640-x,y,w,h])),BACK={Shoulders:[[411,150,64,36],[244,125,62,18]],Bottom:[[411,290,50,34]],Anus:[[411,301,12,14]]},
+ ZONES={f:{
+  body:{Breasts:[[244,188,44,28]],Nipples:[[223,190,12,12],[264,190,12,12]],'Belly button':[[244,238,20,20]],'Pubic hair':[[244,286,24,16]],Vulva:[[243,302,16,14]],...BACK},
+  out:{'Mons pubis':[[320,119,78,50]],'Clitoral hood':[[320,189,22,20]],'Inner labia':[[292,274,24,92],[350,274,24,92]],'Outer labia':[[262,283,20,110],[381,283,20,110],[321,393,46,16]],Perineum:[[320,424,50,20]],Clitoris:[[321,217,20,14]],Urethra:[[321,260,18,18]],Vagina:[[321,323,20,36]],Anus:[[321,457,24,24]]},
+  in:{'Fallopian tube':both([[247,128,36,27],[203,121,36,24],[166,157,22,42],[172,215,22,35]]),Ovary:both([[200,240,38,20]]),Cervix:[[320,328,34,20]],Uterus:[[320,185,62,58],[320,265,42,62]],Lining:[[320,200,40,42],[320,275,14,70]],Vagina:[[320,420,42,75]]}},
+ m:{
+  body:{Nipples:[[224,178,12,12],[264,178,12,12]],'Belly button':[[244,238,20,20]],'Pubic hair':[[243,284,24,14]],Penis:[[245,303,10,15]],Scrotum:[[244,311,19,17]],...BACK},
+  out:{'Pubic area':[[320,145,85,55]],Foreskin:[[320,272,34,14]],Testicle:[[279,371,28,36],[363,344,28,36]],Shaft:[[320,204,34,56]],Glans:[[320,302,34,24]],Urethra:[[320,314,14,14]],Scrotum:[[276,330,42,88],[364,330,42,88]]},
+  in:{'Vas deferens':both([[216,232,20,120],[247,118,30,22]]),Epididymis:both([[232,398,18,46]]),Testicle:[[257,400,27,40],[384,390,27,40]],Bladder:[[320,146,54,50]],Prostate:[[320,222,36,24]],Urethra:[[320,310,14,125]]}}};
 ['f','m'].forEach(k=>{
  const wrap=$('#map'+k),svgs=[...wrap.querySelectorAll('svg')];
  const V=['body','out','in','vary'],show=i=>svgs.forEach((s,j)=>s.style.display=j===i?'block':'none');show(1);
- $$(`.tabs[data-map=${k}] button`).forEach(b=>b.addEventListener('click',()=>{$$(`.tabs[data-map=${k}] button`).forEach(x=>x.setAttribute('aria-pressed',x===b));const cv=b.dataset.v==='clit';if(k==='f'){$('#clitpane').hidden=!cv;wrap.style.display=cv?'none':'';if(cv){$('.game[data-game=f]').style.display='none';window.YB.clitOpen();return}}show(V.indexOf(b.dataset.v));$(`.game[data-game=${k}]`).style.display=b.dataset.v==='vary'?'none':'';pick()}));
- const g=$(`.game[data-game=${k}]`);g.querySelector('[data-act=hide]').className='go';g.querySelector('[data-act=hide]').style.margin='0';const _g=0,w2=g.querySelector('.w2'),bh=g.querySelector('[data-act=hide]'),bs=g.querySelector('[data-act=show]'),bn=g.querySelector('[data-act=next]');
- let cur=null;
+ $$(`.tabs[data-map=${k}] button`).forEach(b=>b.addEventListener('click',()=>{$$(`.tabs[data-map=${k}] button`).forEach(x=>x.setAttribute('aria-pressed',x===b));const cv=b.dataset.v==='clit';if(k==='f'){$('#clitpane').hidden=!cv;wrap.style.display=cv?'none':'';if(cv){$('.game[data-game=f]').style.display='none';window.YB.clitOpen();return}}show(V.indexOf(b.dataset.v));const nl=b.dataset.v==='vary';$(`.game[data-game=${k}]`).style.display=nl?'none':'';wrap.querySelector('.lblsw').hidden=nl;pick()}));
+// one state: labels off means the game is on. The switch on the drawing and the button under it both flip it
+ const g=$(`.game[data-game=${k}]`),sw=wrap.querySelector('.lblsw'),word=g.querySelector('.gword'),bh=g.querySelector('[data-act=hide]'),bs=g.querySelector('[data-act=show]'),bn=g.querySelector('[data-act=next]'),ask=word.textContent;
+ const gb=g.querySelector('.fb');let cur=null,got=false;
  const vis=()=>svgs.find(s=>s.style.display!=='none');
- function pick(){if(!wrap.classList.contains('hide'))return;const terms=[...vis().querySelectorAll('.term')];if(!terms.length)return;cur=terms[Math.floor(Math.random()*terms.length)];w2.textContent=cur.textContent;wrap._t=null}
- bh.addEventListener('click',()=>{const on=!wrap.classList.contains('hide');wrap.classList.toggle('hide',on);bh.textContent=on?'Show the labels':'Hide the labels';[w2,bs,bn].forEach(e=>e.hidden=!on);if(on)pick();else wrap._t=null});
+ function pick(){if(!wrap.classList.contains('hide'))return;const all=[...vis().querySelectorAll('.term')],terms=all.length>1?all.filter(t=>t!==cur):all;if(!terms.length)return;cur=terms[Math.floor(Math.random()*terms.length)];word.innerHTML='<span>Find:</span> ';word.append(cur.textContent);wrap._t=null;got=false;gb.hidden=true;svgs.forEach(s=>s.querySelectorAll('.term,.msub').forEach(t=>t.style.opacity=''))}
+ function labels(on){gb.hidden=true;wrap.classList.toggle('hide',!on);sw.setAttribute('aria-checked',on);g.classList.toggle('on',!on);bh.hidden=!on;bs.hidden=bn.hidden=on;if(on){word.textContent=ask;wrap._t=null}else pick()}
+ sw.addEventListener('click',()=>labels(wrap.classList.contains('hide')));
+ bh.addEventListener('click',()=>{labels(false);bn.focus({preventScroll:true})});
  bs.addEventListener('click',()=>{if(!cur)return;cur.style.opacity=1;cur.classList.remove('flash');void cur.getBBox();cur.classList.add('flash');wrap._t=cur;setTimeout(()=>{cur&&(cur.style.opacity='')},2600)});
  bn.addEventListener('click',pick);
+ // tap the drawing to answer. Each part is a few ovals [x,y,rx,ry]; a miss says what you did tap
+ svgs.forEach((s,vi)=>{const Z=ZONES[k][V[vi]];if(!Z)return;s.addEventListener('click',e=>{if(!cur||got||!wrap.classList.contains('hide'))return;
+  const m=s.getScreenCTM(),x=(e.clientX-m.e)/m.a,y=(e.clientY-m.f)/m.d,name=cur.textContent,on=n=>(Z[n]||[]).filter(([a,b,c,d])=>((x-a)/c)**2+((y-b)/d)**2<=1).map(z=>z[2]*z[3]);
+  gb.hidden=false;if(on(name).length){got=true;const sub=cur.nextElementSibling;cur.style.opacity=1;if(sub&&sub.matches('.msub'))sub.style.opacity=1;wrap._t=cur;return YB.bar(gb,true,`${name}${sub&&sub.matches('.msub')?`: ${sub.textContent}`:''}.`)}
+  const hit=Object.keys(Z).map(n=>[n,Math.min(...on(n))]).filter(h=>isFinite(h[1])).sort((a,b)=>a[1]-b[1])[0];YB.bar(gb,false,hit?`That spot is: ${hit[0].toLowerCase()}.`:'')})});
  targets.push(c=>{if(!c.contains(wrap))return;const t=wrap._t;if(!t)return hide;const r=t.getBoundingClientRect();return onScreen(r)?{x:r.left-12,y:r.top+r.height/2,s:12}:hide});
 });
 // clitoris tab: drag or tap to wipe from outside to inside
@@ -118,8 +137,8 @@ FX.strike=(o,p)=>{const k0=cl((p-.48)/.4)*SWAPS.length;let tgt=null;
  $('#clitpeek').addEventListener('click',()=>{const t=$('.tabs[data-map=f] [data-v=clit]');t.click();t.scrollIntoView({block:'center',behavior:calm?'auto':'smooth'})})}
 const SHARE=[['Nipples',1],['Belly button',1],['Urethra',1],['Anus',1],['Pubic hair',1],['Uterus',0],['Testicles',0],['Bottom',1]];
 const sh=$('#share12');sh.className='goods';
-sh.innerHTML=SHARE.map(([n])=>`<button type="button" aria-pressed="false">${n}</button>`).join('')+'<p id="sharemsg" style="flex-basis:100%;margin:4px 0 0;font-style:italic" aria-live="polite"></p>';
-$$('#share12 button').forEach((b,i)=>b.addEventListener('click',()=>{b.setAttribute('aria-pressed','true');YB.mark(b,!!SHARE[i][1]);$('#sharemsg').textContent=SHARE[i][1]?`${SHARE[i][0]}: on both maps.`:`${SHARE[i][0]}: only on one map.`}));
+sh.innerHTML=SHARE.map(([n])=>`<button type="button" aria-pressed="false">${n}</button>`).join('')+'<p id="sharemsg" class="fb" aria-live="polite"></p>';
+$$('#share12 button').forEach((b,i)=>b.addEventListener('click',()=>{b.setAttribute('aria-pressed','true');YB.mark(b,!!SHARE[i][1]);YB.bar($('#sharemsg'),!!SHARE[i][1],`${SHARE[i][0]}: ${SHARE[i][1]?'on both maps.':'only on one map.'}`)}));
 
 /* ---------- 16 periods ---------- */
 FX.drop=(o,p)=>{const h=VH(),w=vw(),fall=cl((p-.5)/.22),spread=eio(cl((p-.72)/.28));
@@ -132,12 +151,13 @@ const N=29,PHA=[
  ['Period',1,5,'#FF5C8A','The lining leaves, with some blood, out through the vagina. Day 1 is the first day of bleeding.','feeling crampy or tired, and wanting rest and warmth. Some get a lift once it starts.'],
  ['Build up',6,13,'#9EE6C9','The lining grows back, soft and thick. In one ovary, an egg gets ready.','more energy, and feeling a bit brighter.'],
  ['Egg day',14,16,'#FFE14D','An ovary lets go of one tiny egg. The soft fingers on the end of the tube sweep it in.','feeling upbeat and chatty, or a small ache low down on one side.'],
- ['Wait',17,29,'#8FD3FF','The lining waits for a fertilised egg. None this time, so soon it will leave, and round we go again.','feeling tired, touchy or teary, or sore breasts, in the week or two before the next period.']];
+ ['Wait',17,29,'#8FD3FF','The lining stays thick for about two weeks, in case a fertilised egg turns up. None this time, so soon it will leave, and round we go again.','feeling tired, touchy or teary, or sore breasts, in the week or two before the next period.']];
 // rest and warmth, energy sprouting, sunny, slowing down
 const ICON=['<path d="M-9 -27 H9 V-17 Q26 -14 26 2 V20 Q26 31 14 31 H-14 Q-26 31 -26 20 V2 Q-26 -14 -9 -17Z" fill="#FF5C8A"/><path d="M-12 -28 H12" stroke-width="9"/><path d="M0 20 C-20 6 -9 -8 0 2 C9 -8 20 6 0 20Z" fill="#F4EDE1" stroke-width="3"/>',
  '<path d="M0 30 V-4" stroke="#9EE6C9" stroke-width="7"/><path d="M0 0 C-4 -20 -20 -26 -34 -22 C-32 -6 -18 4 0 0Z M0 -8 C4 -28 20 -34 34 -30 C32 -14 18 -4 0 -8Z" fill="#9EE6C9"/><path d="M-26 31 H26" stroke="#9EE6C9" stroke-width="7"/>',
  '<g stroke="#FFE14D" stroke-width="7">'+[0,45,90,135,180,225,270,315].map(a=>`<path transform="rotate(${a})" d="M0 -24 V-32"/>`).join('')+'</g><circle r="17" fill="#FFE14D"/>',
  '<path d="M8 -30 A30 30 0 1 0 28 14 A24 24 0 0 1 8 -30Z" fill="#8FD3FF"/>'];
+const GONE='No sperm? The egg breaks down in about a day, and your body reabsorbs it.';
 const clk=$('#clk'),womb=$('#womb'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const R=148,ang=t=>((t-1)/N*360-90)*Math.PI/180,pol=(t,r)=>[200+Math.cos(ang(t))*r,200+Math.sin(ang(t))*r];
 const arcP=(a,b,r)=>{const [x,y]=pol(a,r),[u,v]=pol(b,r);return`M${x} ${y} A${r} ${r} 0 ${(b-a)/N>.5?1:0} 1 ${u} ${v}`};
@@ -146,7 +166,7 @@ clk.innerHTML=PHA.map(([n,a,b,c],i)=>`<path d="${arcP(a+G,b+1-G,R)}" fill="none"
  +Array.from({length:N},(_,i)=>{const [x,y]=pol(i+1.5,R);return`<text x="${x}" y="${y+5}" font-size="14" style="fill:#141213">${i+1}</text>`}).join('')
  +`<text id="cday" x="200" y="172" font-size="40"></text><text id="cname" x="200" y="204" font-size="24"></text><g id="cicon" transform="translate(200 258)" fill="none" stroke="#141213" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"></g>`
  +`<circle class="grab" cx="200" cy="200" r="${R}" fill="none" stroke="#000" stroke-opacity="0" stroke-width="80" pointer-events="stroke"/>`
- +`<g class="hand grab" id="hand" tabindex="0" role="slider" aria-label="Day of the cycle" aria-valuemin="1" aria-valuemax="${N}"><circle class="foc" r="35" fill="none" stroke="transparent" stroke-width="4"/><circle r="27" fill="none" stroke="#F4EDE1" stroke-width="6"/></g>`;
+ +`<g class="hand grab" id="hand" tabindex="0" role="slider" aria-label="Day of the cycle" aria-valuemin="1" aria-valuemax="${N}"><circle r="28" fill="#000" fill-opacity="0"/><circle class="foc" r="27" fill="none" stroke="transparent" stroke-width="3"/><circle r="19" fill="none" stroke="#F4EDE1" stroke-width="5"/></g>`;
 
 /* same drawing style as Inside on page 15 */
 const TUBE='M366 150 C394 118 440 100 466 124 C482 140 480 160 470 176',O='#141213';
@@ -158,10 +178,10 @@ womb.innerHTML=`<defs><clipPath id="cavc"><path d="${CAV}"/></clipPath><clipPath
 <path d="M320 122 C333 122 350 123 362 128 C374 133 386 142 389 154 C392 166 388 180 385 194 C381 212 371 230 364 246 C357 262 352 272 350 286 C348 300 349 308 347 318 C345 328 345 334 340 338 C335 342 327 342 320 342 C313 342 305 342 300 338 C295 334 295 328 293 318 C291 308 292 300 290 286 C288 272 283 262 276 246 C269 230 259 212 255 194 C252 180 248 166 251 154 C254 142 266 133 278 128 C290 123 307 122 320 122Z" fill="#E58F93" stroke="${O}" stroke-width="3"/>
 <path d="${CAV}" fill="#5A1228" stroke="${O}" stroke-width="2"/>
 <g clip-path="url(#cavc)"><g clip-path="url(#linc)"><path id="lin" d="${CAV}" fill="none" stroke="#FF5C8A" stroke-linejoin="round"/></g></g>
-<g id="flow" fill="#C3123F" stroke="${O}" stroke-width="1.4">${[0,1,2,3,4].map(i=>`<path d="M0 -9 C5 -2 7 2 7 5 A7 7 0 0 1 -7 5 C-7 2 -5 -2 0 -9Z" data-i="${i}"/>`).join('')}</g>
+<g id="flow" stroke="${O}" stroke-width="1.4" stroke-linejoin="round">${[0,1,2,3,4,5,6,7].map(i=>i%2?`<path d="${['M-9 -3 C-6 -9 0 -5 4 -8 C10 -8 9 -1 7 2 C9 8 2 8 -1 6 C-6 9 -11 4 -9 -3Z','M-8 -6 C-2 -10 7 -8 8 -3 C11 2 5 4 4 8 C-1 10 -3 4 -8 5 C-12 2 -7 -2 -8 -6Z'][(i-1)/2%2]}" fill="#FF5C8A"/>`:`<path d="M0 -9 C5 -2 7 2 7 5 A7 7 0 0 1 -7 5 C-7 2 -5 -2 0 -9Z" fill="#C3123F"/>`).join('')}</g>
 <path id="tubep" d="M462 214 C466 196 472 184 474 170 C478 150 480 136 466 124 C440 100 394 118 366 150" fill="none"/>
 <circle id="foll" cx="446" cy="229" fill="#FFE14D" stroke="${O}" stroke-width="2"/><circle id="egg13" r="10" fill="#FFE14D" stroke="${O}" stroke-width="2.5"/>
-<g><path d="M236 292 L300 262" stroke="#F4EDE1" stroke-width="2"/><circle cx="296" cy="264" r="4" fill="#F4EDE1"/><text x="230" y="300" text-anchor="end">lining</text>
+<g><path d="M212 278 L286 207" stroke="#F4EDE1" stroke-width="2"/><circle cx="286" cy="207" r="4" fill="#F4EDE1"/><text x="230" y="300" text-anchor="end">lining</text>
 <text x="392" y="322">uterus</text><path d="M390 310 L366 254" stroke="#F4EDE1" stroke-width="2"/><circle cx="366" cy="254" r="4" fill="#F4EDE1"/>
 <text x="446" y="277" text-anchor="middle">ovary</text><text x="466" y="100" text-anchor="middle">tube</text><text x="368" y="424">vagina</text></g>`;
 const tubeP=$('#tubep'),TL=tubeP.getTotalLength(),drops=[...$('#flow').children];
@@ -172,32 +192,36 @@ function draw(){
  const v=wrap(t),[x,y]=pol(v+.5,R),d=dayOf(v);
  $('#hand').setAttribute('transform',`translate(${x} ${y})`);
  // lining: sheds over the period, builds, then holds
- const th=v<6?lerp(1,.14,(v-1)/4.6):v<15?lerp(.14,.86,(v-6)/8):v<29?lerp(.86,1,(v-15)/8):1;
- $('#lin').setAttribute('stroke-width',(th*62).toFixed(1));
+ const th=v<6?lerp(1,.11,(v-1)/4.6):v<15?lerp(.11,.86,(v-6)/8):v<29?lerp(.86,1,(v-15)/8):1;
+ $('#lin').setAttribute('stroke-width',(th*80).toFixed(1));
  const fl=v<6?cl((6-v)/1.2):v>29.6?cl((v-29.6)/.4):0;$('#flow').setAttribute('opacity',fl);
- drops.forEach((e,i)=>{const q=((phase+i/5)%1);e.setAttribute('transform',`translate(${320+Math.sin(i*2.4)*9*cl(q*3)} ${lerp(250,478,q)})`);e.setAttribute('opacity',Math.min(1,q*6,(1-q)*6))});
- // the egg ripens in one ovary, pops out mid cycle, drifts along the tube and breaks down
+ // blood and scraps of lining come off the walls, squeeze single file through the cervix, then spread out again
+ drops.forEach((e,i)=>{const q=(phase+i*.375+i%2*.06)%1,y=lerp(176,478,q),s=i%4<2?1:-1,hw=y<250?lerp(30,9,(y-176)/74):lerp(9,0,(y-250)/45),x=320+s*(y<330?hw:lerp(0,15,(y-352)/50)),k=y<290?lerp(1,.58,(y-250)/40):lerp(.58,1.05,(y-345)/35);
+  e.setAttribute('transform',`translate(${x} ${y}) scale(${k})${i%2?` rotate(${q*200*s})`:''}`);e.setAttribute('opacity',Math.min(1,q*9,(1-q)*8))});
+ // the egg ripens in one ovary, pops out mid cycle, sets off along the tube, and within about a day shrinks and is gone
  const ripe=v<6?0:v<14.5?cl((v-6)/8):0;$('#foll').setAttribute('r',(ripe*13).toFixed(1));$('#foll').setAttribute('opacity',ripe>.05?1:0);
- const out=cl((v-14.5)/.7),go=cl((v-15.2)/3),pt=tubeP.getPointAtLength(TL*go*.72);
- const ex=lerp(446,pt.x,out),ey=lerp(229,pt.y,out);$('#egg13').setAttribute('transform',`translate(${ex} ${ey})`);$('#egg13').setAttribute('opacity',v<14.5?0:1-cl((v-17)/1.4));
+ const out=cl((v-14.5)/.4),go=cl((v-14.9)/1.3),pt=tubeP.getPointAtLength(TL*go*.42),left=1-cl((v-15.4)/.8);
+ const ex=lerp(446,pt.x,out),ey=lerp(229,pt.y,out);$('#egg13').setAttribute('transform',`translate(${ex} ${ey}) scale(${.25+.75*left})`);$('#egg13').setAttribute('opacity',v<14.5?0:Math.min(1,left*2));
+ const gone=v>=15.7&&v<19;if(gone!==draw.gone){draw.gone=gone;const p=PHA.find(p=>d>=p[1]&&d<=p[2]);$('#cmsg').textContent=gone?GONE:p[4]}
  if(d!==draw.d){draw.d=d;const i=PHA.findIndex(p=>d>=p[1]&&d<=p[2]),p=PHA[i];
   $('#cday').textContent='Day '+d;$('#cname').textContent=p[0];$('#cname').style.fill=p[3];
   const h=$('#hand');h.setAttribute('aria-valuenow',d);h.setAttribute('aria-valuetext',`Day ${d}, ${p[0]}`);
-  if(i!==draw.i){draw.i=i;$('#cphase').textContent=p[0];$('#cphase').style.color=p[3];$('#cmsg').textContent=p[4];$('#cfeel').textContent=p[5];$('#cicon').innerHTML=ICON[i];$$('#phs [data-i]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===i))}}}
+  if(i!==draw.i){draw.i=i;$('#cphase').textContent=p[0];$('#cphase').style.color=p[3];$('#cmsg').textContent=draw.gone?GONE:p[4];$('#cfeel').textContent=p[5];$('#cicon').innerHTML=ICON[i];$$('#phs [data-i]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===i))}}}
 let was=0;
 function tick(n){const dt=Math.min(50,n-was||16);was=n;
- if(playing){t+=dt/1000*N/16;if(t>=play.end){t=wrap(play.end);stopPlay()}to=t}
+ if(playing){const v=wrap(t);t+=dt/1000*N/16*(v<6?.7:v>14.3&&v<16.4?.28:1); // slower while the egg is out
+  if(t>=play.end){t=wrap(play.end);stopPlay()}to=t}
  else{const gap=to-t;t=Math.abs(gap)<.02?to:t+gap*Math.min(1,dt/130)}
  const bleed=wrap(t)<6&&!calm;if(bleed)phase=(phase+dt/2600)%1;draw();
  const r=clk.getBoundingClientRect(),vis=r.bottom>0&&r.top<VH();
  raf=playing||Math.abs(to-t)>0||bleed&&vis?requestAnimationFrame(tick):0}
 const wake=()=>{if(!raf){was=performance.now();raf=requestAnimationFrame(tick)}};
 function set(day,jump){stopPlay();t=wrap(t);let g=wrap(day)-t;if(g>N/2)g-=N;if(g<-N/2)g+=N;to=t+g;if(calm||jump)t=to;wake()}
-const play={end:0};
-function stopPlay(){playing=false;$('#cplay').textContent='Play a whole cycle'}
-$('#phs').innerHTML=PHA.map(([n,a,b,c],i)=>`<button type="button" data-i="${i}" style="--c:${c}">${n}<span style="font-weight:400">, ${i===2?'about 15':a+' to '+b}</span></button>`).join('')+'<button type="button" class="playc" id="cplay">Play a whole cycle</button>';
+const play={end:0},PLAY='<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M4 2 L18 10 L4 18Z" fill="currentColor"/></svg>Play the whole cycle',HALT='<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M3 2 H8 V18 H3Z M12 2 H17 V18 H12Z" fill="currentColor"/></svg>Pause';
+function stopPlay(){playing=false;$('#cplay').innerHTML=PLAY}
+$('#phs').innerHTML=`<button type="button" class="playc" id="cplay">${PLAY}</button>`+PHA.map(([n,a,b,c],i)=>`<button type="button" data-i="${i}" style="--c:${c}">${n}<span style="font-weight:400">, ${i===2?'about 15':a+' to '+b}</span></button>`).join('');
 $$('#phs [data-i]').forEach(b=>b.addEventListener('click',()=>set([2,10,15,22][b.dataset.i])));
-$('#cplay').addEventListener('click',()=>{if(playing){stopPlay();return}t=to=wrap(t);play.end=Math.ceil(t/1)+N;playing=true;$('#cplay').textContent='Pause';wake()});
+$('#cplay').addEventListener('click',()=>{if(playing){stopPlay();return}t=to=wrap(t);play.end=Math.ceil(t/1)+N;playing=true;$('#cplay').innerHTML=HALT;wake()});
 let drag=false;
 const fromEvt=e=>{const m=clk.getScreenCTM(),x=(e.clientX-m.e)/m.a-200,y=(e.clientY-m.f)/m.d-200;set(Math.floor(((Math.atan2(y,x)*180/Math.PI+90+360)%360)/360*N)+1)};
 clk.addEventListener('pointerdown',e=>{if(!e.target.closest('.grab'))return;drag=true;fromEvt(e);$('#hand').focus({preventScroll:true});e.preventDefault();try{clk.setPointerCapture(e.pointerId)}catch(_){}});
@@ -227,20 +251,36 @@ FX.weather=(o,p)=>{const storm=cl(1-(p-.3)/.25),sun=eio(cl((p-.45)/.3));
 $$('.wx').forEach(g=>g.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b)))));
 
 /* ---------- 9 tug ---------- */
-const TUG=[['group chat',-1,-.6],['ads',1,-.5],['trends',-1,.55],['pushy people',1,.6]];
-$('#tug').innerHTML=TUG.map(([t])=>`<span style="position:absolute;font-family:'Archivo Black';font-size:clamp(16px,2.2vw,26px);color:#00B3B3;white-space:nowrap;translate:-50% -50%">${t}</span>`).join('')+`<span id="youlbl" style="position:absolute;font-family:'Archivo Black';font-size:18px;color:#F4EDE1;translate:-50% 0">you</span>`;
-const tugs=$$('#tug span:not(#youlbl)');
-FX.tug=(o,p)=>{const w=vw(),h=VH(),cx=w>760?w*.7:w*.5,cy=w>760?h*.55:h*.7,R=Math.min(w,h)*(w>760?.26:.22);
- const pull=cl((p-.1)/.3)*(1-cl((p-.55)/.15)),t=p*30;
- let ox=0,oy=0;tugs.forEach((e,i)=>{const [,dx,dy]=TUG[i],f=Math.max(0,Math.sin(t+i*1.7));ox+=dx*f*pull*R*.18;oy+=dy*f*pull*R*.18;
-  css(e,{left:cx+dx*R*(1+.1*f*pull)+'px',top:cy+dy*R*(1+.1*f*pull)+'px',opacity:cl(p*5)*(1-cl((p-.65)/.15)*.8)})});
- css($('#youlbl'),{left:cx+ox+'px',top:cy+oy+18+'px',opacity:cl(p*5)});
- if(p<.06)return null;
- return{x:cx+ox,y:cy+oy,s:p>.65?24:20}};
+// four things pulling on straps tied to the dot. Each has its own symbol, and each takes turns to yank
+const TUG=[
+ ['group chat',-1,-1,'#FF8FC7','<g class="ch"><path d="M8 66 h52 a12 12 0 0 1 12 12 v6 a12 12 0 0 1 -12 12 H24 L10 108 V96 a12 12 0 0 1 -10 -12 v-6 a12 12 0 0 1 8 -12Z"/></g><g class="ch"><path d="M52 34 h56 a12 12 0 0 1 12 12 v6 a12 12 0 0 1 -12 12 H52 a12 12 0 0 1 -12 -12 v-6 a12 12 0 0 1 12 -12Z"/></g><g class="ch"><path d="M14 0 h62 a12 12 0 0 1 12 12 v6 a12 12 0 0 1 -12 12 H14 a12 12 0 0 1 -12 -12 v-6 a12 12 0 0 1 12 -12Z"/><g fill="#201E1F"><circle cx="30" cy="15" r="4"/><circle cx="45" cy="15" r="4"/><circle cx="60" cy="15" r="4"/></g></g>'],
+ ['ads',1,-1,'#FFE14D',`<path class="bst" d="${Array.from({length:32},(_,i)=>{const a=i*Math.PI/16,r=i%2?42:58;return`${i?'L':'M'}${(60+Math.cos(a)*r).toFixed(1)} ${(54+Math.sin(a)*r).toFixed(1)}`}).join('')}Z"/><g fill="none" stroke="#201E1F" stroke-width="8"><circle cx="45" cy="40" r="8"/><circle cx="75" cy="68" r="8"/><path d="M78 32 L42 76" stroke-linecap="round"/></g>`],
+ ['trends',-1,1,'#8FD3FF','<path class="clm" pathLength="1" d="M4 98 L36 66 L58 82 L100 26" fill="none" stroke="#8FD3FF" stroke-width="17" stroke-linejoin="round" stroke-linecap="round"/><path class="tipa" d="M68 14 L118 2 L112 54Z"/>'],
+ ['pushy people',1,1,'#9EE6C9','<path d="M50 24 H94 a18 18 0 0 1 18 18 V80 a18 18 0 0 1 -18 18 H62 a24 24 0 0 1 -22 -22 V56 H10 a11 11 0 0 1 0 -22 H46Z"/><path d="M58 24 C52 12 60 0 72 6 L88 24Z"/><path d="M42 58 H66 M46 74 H66" stroke="#201E1F" stroke-width="5" stroke-linecap="round"/>']];
+$('#tug').innerHTML=`<svg id="straps">${TUG.map(t=>`<path stroke="${t[3]}"/>`).join('')}</svg>`+TUG.map(([t,,,c,g])=>`<div class="tugger" style="color:${c}"><svg viewBox="0 0 120 110" fill="${c}">${g}</svg><b>${t}</b></div>`).join('')+'<b id="youlbl">you</b>';
+const pop=t=>1+3*(t-1)**3+2*(t-1)**2;
+const tugs=$$('#tug .tugger'),straps=$$('#straps path');
+FX.tug=(o,p)=>{const w=vw(),h=VH(),side=w>760,cx=side?w*.715:w*.5,low=h<=520,cy=low?h*.5-9:side?h*.47:h*.68,X=Math.min(side?w*.185:w*.3,290),Y=low?h/2-124:Math.min(h*(side?.25:.17),220),t=o.t;
+ const let0=cl((p-.52)/.1),pull=cl((p-.1)/.12)*(1-let0),z=Math.max(low?46:56,Math.min(h*.15,w*.1,124));
+ let ox=0,oy=0;const F=TUG.map((_,i)=>Math.max(0,Math.sin(t*2.6-i*Math.PI/2))**2*pull);
+ F.forEach((f,i)=>{ox+=TUG[i][1]*f*X*.3;oy+=TUG[i][2]*f*Y*.3});
+ const wob=pull*Math.sin(t*23)*3;ox+=wob;
+ tugs.forEach((e,i)=>{const [,dx,dy]=TUG[i],inn=pop(cl((p-.02-i*.035)/.06)),out=1+.1*F[i]+.06*let0,x=cx+dx*X*out,y=cy+dy*Y*out;
+  css(e,{left:x+'px',top:y+'px',opacity:cl(inn*2),width:z+'px',transform:`translate(-50%,-50%) scale(${Math.max(0,inn)*(1+.12*F[i]-.1*let0)})`});
+  // the strap goes tight when that one pulls, and drops off at the end
+  const sx=cx+ox,sy=cy+oy,ex=x-dx*z*.62,ey=y-dy*z*(dy<0?.05:.42),sag=(1-F[i])*26*(1-let0);
+  straps[i].setAttribute('d',`M${sx} ${sy} Q${(sx+ex)/2} ${(sy+ey)/2+sag} ${sx+(ex-sx)*inn} ${sy+(ey-sy)*inn}`);css(straps[i],{opacity:p<.03?0:1-let0,strokeWidth:4+4*F[i]})});
+ const live=1-let0,ch=t*1.5%3.6;$$('#tug .ch').forEach((g,i)=>g.style.opacity=let0||ch>i*.7?1:0);
+ css($('#tug .bst'),{fill:live&&t*3%1>.5?'#F4EDE1':''});
+ const cm=let0?1:cl(t*.7%1.5);css($('#tug .clm'),{strokeDasharray:1,strokeDashoffset:1-cm});css($('#tug .tipa'),{opacity:cm>.9?1:0});
+ css($('#youlbl'),{left:cx+ox+'px',top:cy+oy+22+let0*14+'px',opacity:cl(p*12)});
+ if(p<.02)return null;
+ return{x:cx+ox,y:cy+oy,s:20+let0*16,own:1,hop:0}};
+
 
 {
 // spot the edits: each switch is one edit, 1 = on. The drawing is rebuilt from the five values.
-const K=['skin','waist','arms','light','shots'],V={skin:1,waist:1,arms:1,light:1,shots:1},W={...V},svg=$('#dan'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let who='dan';const K=['skin','waist','arms','light','shots'],V={skin:1,waist:1,arms:1,light:1,shots:1},W={...V},svg=$('#dan'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const SW=[['skin','Smooth skin',"Pimple, freckles, laugh lines, arm hair. All back, all standard issue."],['waist','Smaller waist','There goes the waist. Look at the door frame: it was bending too. Doors don\'t do that.'],['arms','Bigger muscles','Those arms took one thumb and four seconds.'],['light','Golden light','Sunset off. Hello bin. Hello seagull.'],['shots','Best of 47 shots','47 photos to get one serious face. This is the one Dan nearly deleted.']];
 const L=(a,b,k)=>a+(b-a)*k,f=n=>n.toFixed(1),O='#141213',SK='#C98A5E';
 svg.innerHTML=`<defs><linearGradient id="gold" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE14D"/><stop offset=".6" stop-color="#FF8A3D"/><stop offset="1" stop-color="#C2417A"/></linearGradient></defs>
@@ -248,19 +288,30 @@ svg.innerHTML=`<defs><linearGradient id="gold" x1="1" y1="0" x2="0" y2="1"><stop
 <rect id="dglow" width="300" height="330" fill="url(#gold)"/>
 <path id="ddoor" fill="#2F6F78" stroke="${O}" stroke-width="4"/><g id="djunk"><path d="M30 246 h44 l-5 62 h-34z" fill="#3E5B3A" stroke="${O}" stroke-width="3"/><path d="M25 246 q27 -16 54 0z" fill="#587A50" stroke="${O}" stroke-width="3"/><path d="M44 236 l6 -14 10 2 2 12" fill="#F4EDE1" stroke="${O}" stroke-width="2.5"/>
 <g transform="translate(248 268)"><path d="M-22 14 C-24 -4 -8 -12 4 -10 C6 -22 20 -24 22 -12 C24 0 14 14 0 16Z" fill="#fff" stroke="${O}" stroke-width="3"/><path d="M-24 12 C-10 -2 2 0 6 6 C-4 14 -14 16 -24 12Z" fill="#8B9398" stroke="${O}" stroke-width="2.5"/><circle cx="13" cy="-13" r="2.2"/><path d="M4 -13 l-13 4 13 3z" fill="#FFB000" stroke="${O}" stroke-width="2"/><path d="M-4 16 v14 m-5 0 h8 M6 15 v15 m-5 0 h8" stroke="#D9822B" stroke-width="3"/></g></g><g id="dman"></g><rect id="dwash" width="300" height="330" fill="#FFB000"/>`;
-function man(){const {skin,waist,arms,light,shots}=W,cx=150;
- const sw=L(45,57,arms),ww=L(45,27,waist),hw=L(43,38,waist),aw=L(20,33,arms),fw=L(16,23,arms),tilt=L(-7,0,shots);
+function man(){const {skin,waist,light,shots}=W,cx=150,sam=who==='sam',arms=sam?0:W.arms,big=sam?W.arms:0; // the third switch is muscles for Dan, eyes and lips for Sam
+ const sw=sam?42:L(45,57,arms),ww=L(45,27,waist),hw=L(43,38,waist),aw=sam?18:L(20,34,arms),fw=sam?15:L(16,22,arms),tilt=L(-7,0,shots);
  const T=`M${cx-22} 122 L${f(cx-sw+5)} 132 C${f(cx-sw+8)} 160 ${f(cx-ww-3)} 178 ${f(cx-ww)} 212 C${f(cx-ww-L(3,0,waist))} 232 ${f(cx-hw)} 240 ${f(cx-hw)} 262 L${f(cx+hw)} 262 C${f(cx+hw)} 240 ${f(cx+ww+L(3,0,waist))} 232 ${f(cx+ww)} 212 C${f(cx+ww+3)} 178 ${f(cx+sw-8)} 160 ${f(cx+sw-5)} 132 L${cx+22} 122 Q${cx} 150 ${cx-22} 122Z`;
  // left arm hangs with the chips, or sits on the hip; right arm lifts a chip, or hangs flexed
- const A=[[cx-sw+6,140],[L(cx-sw-10,cx-sw-22,shots),L(192,190,shots)],[L(cx-sw+4,cx-hw-2,shots),L(236,238,shots)]],B=[[cx+sw-6,140],[L(cx+sw+14,cx+sw+22,shots),L(186,190,shots)],[L(cx+sw+2,cx+hw+2,shots),L(134,238,shots)]];
- const arm=([a,b,c])=>{const p=q=>q.map(f).join(' ');return`<path d="M${p(a)} L${p(b)}" stroke="${O}" stroke-width="${f(aw+6)}"/><path d="M${p(b)} L${p(c)}" stroke="${O}" stroke-width="${f(fw+6)}"/><path d="M${p(a)} L${p(b)}" stroke="${SK}" stroke-width="${f(aw)}"/><path d="M${p(b)} L${p(c)}" stroke="${SK}" stroke-width="${f(fw)}"/>${arms>.3?`<path d="M${f(L(a[0],b[0],.3))} ${f(L(a[1],b[1],.75))} q${a[0]<cx?-6:6} 6 ${a[0]<cx?-2:2} 12" stroke="${O}" stroke-width="2" opacity="${f(arms)}"/>`:''}<g opacity="${f(1-skin)}" stroke="#5B3520" stroke-width="1.8">${[.2,.4,.6,.8].map(k=>`<path d="M${f(L(b[0],c[0],k)-3)} ${f(L(b[1],c[1],k))} l-3 5 M${f(L(b[0],c[0],k)+4)} ${f(L(b[1],c[1],k)+1)} l3 5"/>`).join('')}</g>`};
+ const A=[[cx-sw+6,140],[L(cx-sw-10,cx-sw-22,shots),L(192,190,shots)],[L(cx-sw+4,cx-hw-2,shots),L(236,238,shots)]],B=sam?[[cx+sw-6,140],[L(cx+56,cx+76,shots),L(186,142,shots)],[L(cx+44,cx+34,shots),L(134,92,shots)]]:[[cx+sw-6,140],[L(cx+sw+14,cx+sw+22,shots),L(186,190,shots)],[L(cx+sw+2,cx+hw+2,shots),L(134,238,shots)]];
+ // each half of an arm is one swelling shape, and both halves share a round elbow, so nothing pinches where they meet
+ const arm=([a,b,c])=>{const e=fw*.5+1,seg=(p,q,r0,rm,r1)=>{const dx=q[0]-p[0],dy=q[1]-p[1],n=Math.hypot(dx,dy)||1,u=-dy/n,v=dx/n,m=[p[0]+dx*.42,p[1]+dy*.42],at=(o,k)=>`${f(o[0]+u*k)} ${f(o[1]+v*k)}`;
+   return`<path d="M${at(p,r0)} Q${at(m,rm*1.35)} ${at(q,r1)} L${at(q,-r1)} Q${at(m,-rm*1.35)} ${at(p,-r0)}Z"/>`},dot=(o,r)=>`<circle cx="${f(o[0])}" cy="${f(o[1])}" r="${f(r)}"/>`,
+  all=dot(a,aw*.46)+seg(a,b,aw*.46,aw*.5,e)+dot(b,e)+seg(b,c,e,fw*.52,fw*.38)+dot(c,fw*.48);
+  return`<g fill="${O}" stroke="${O}" stroke-width="6.500">${all}</g><g fill="${SK}" stroke="none">${all}</g><g opacity="${f(1-skin)}" stroke="#5B3520" stroke-width="1.8">${[.2,.4,.6,.8].map(k=>`<path d="M${f(L(b[0],c[0],k)-3)} ${f(L(b[1],c[1],k))} l-3 5 M${f(L(b[0],c[0],k)+4)} ${f(L(b[1],c[1],k)+1)} l3 5"/>`).join('')}</g>`};
  const r=1-shots,cur=[[-34,48],[-36,28],[-26,10],[-10,0],[8,-1],[24,8],[35,26],[35,46]];
  const legs=`<path d="M${f(cx-hw-1)} 258 L${f(cx-hw-7)} 330 H${cx-5} L${cx} 290 L${cx+5} 330 H${f(cx+hw+7)} L${f(cx+hw+1)} 258Z" fill="#2B2D8C" stroke="${O}" stroke-width="3.5"/><path d="M${cx-4} 262 l-3 15 M${cx+4} 262 l3 15" stroke="#F4EDE1" stroke-width="2.5"/>`;
  const shut=`<path d="M129 70 q7 -8 14 0 M157 70 q7 -8 14 0" stroke-width="3.5"/><path d="M131 84 Q150 89 169 84 Q167 106 150 106 Q133 106 131 84Z" fill="#7A1F2E" stroke-width="3"/><path d="M135 87 Q150 91 165 87 L164 92 Q150 95 136 92Z" fill="#fff" stroke="none"/><path d="M128 60 q7 -5 14 -1 M158 59 q7 -4 14 1" stroke-width="3"/>`;
  const cool=`<path d="M127 61 l17 3 M173 61 l-17 3" stroke-width="4.5"/><path d="M129 71 h14 M157 71 h14" stroke-width="3"/><circle cx="137" cy="74" r="3" fill="${O}" stroke="none"/><circle cx="163" cy="74" r="3" fill="${O}" stroke="none"/><path d="M139 97 q12 1 20 -4" stroke-width="3.5"/>`;
  const bits=`<g opacity="${f(1-skin)}" stroke="none"><circle cx="131" cy="86" r="3.4" fill="#D8433B"/><circle cx="131" cy="85" r="1.2" fill="#F4EDE1"/>${[[143,80],[147,83],[155,80],[160,83],[165,79],[139,82]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.3" fill="#7A4526"/>`).join('')}<path d="M122 66 l-4 -3 M122 71 h-5 M178 66 l4 -3 M178 71 h5 M136 78 q5 3 9 1 M155 79 q5 2 9 -1" fill="none" stroke="#7A4526" stroke-width="1.8"/></g>`;
- return`<g fill="none" stroke-linecap="round" stroke-linejoin="round">${legs}${arm(A)}${arm(B)}<rect x="135" y="98" width="30" height="34" rx="8" fill="${SK}" stroke="${O}" stroke-width="3"/><path d="${T}" fill="#FF9EC4" stroke="${O}" stroke-width="3.5"/><path d="M${cx-19} 121 Q${cx} 145 ${cx+19} 121 L${cx+13} 116 H${cx-13}Z" fill="${SK}" stroke="none"/><path d="M${f(cx-ww+14)} 236 q${f(ww-14)} ${f(L(11,2,waist))} ${f(2*ww-28)} 0" stroke="${O}" stroke-width="2.2" opacity="${f(1-waist)}"/>
- <g transform="rotate(${f(tilt)} 150 110)"><circle cx="150" cy="38" r="26" fill="#2A1B17"/>${cur.map(([x,y])=>`<circle cx="${150+x*.92}" cy="${26+y}" r="13" fill="#2A1B17"/>`).join('')}<path d="M118 66 C118 42 182 42 182 66 C182 92 172 ${f(L(114,117,shots))} 150 ${f(L(114,117,shots))} C128 ${f(L(114,117,shots))} 118 92 118 66Z" fill="${SK}" stroke="${O}" stroke-width="3.5"/><path d="M119 58 Q135 40 150 48 Q165 40 181 58 Q172 34 150 34 Q128 34 119 58Z" fill="#2A1B17"/><path d="M150 74 q6 7 -1 10" stroke="${O}" stroke-width="2.4"/><g stroke="${O}" opacity="${f(cl(1-r*2))}">${cool}</g><g stroke="${O}" opacity="${f(cl(r*2-1))}">${shut}</g>${bits}</g>
+ const k2=1+big*.55,HR='#4A1F1A',top=sam?'#FFE14D':'#FF9EC4';
+ // Sam: long hair behind the shoulders, a T-shirt with sleeves. The body is the same with every edit except the waist
+ const hairB=sam?`<path d="M150 14 C104 12 100 58 104 92 C106 122 92 138 98 164 C112 176 126 166 128 150 H172 C174 166 188 176 202 164 C208 138 194 122 196 92 C200 58 196 12 150 14Z" fill="${HR}" stroke="${O}" stroke-width="3.500"/>`:'';
+ const sleeve=([a,b])=>{const q=[L(a[0],b[0],.5),L(a[1],b[1],.5)];a=[L(a[0],b[0],-.35),L(a[1],b[1],-.1)];const d=(w,c)=>`<path d="M${f(a[0])} ${f(a[1])} L${f(q[0])} ${f(q[1])}" stroke="${c}" stroke-width="${w}" stroke-linecap="butt"/>`;return d(33,O)+`<path d="M${f(a[0])} ${f(a[1])} L${f(L(a[0],q[0],.87))} ${f(L(a[1],q[1],.87))}" stroke="${top}" stroke-width="26" stroke-linecap="butt"/>`};
+ const samCool=`<path d="M126 ${f(61-3*big)} q9 -6 18 -2 M174 ${f(59-3*big)} q-9 -4 -18 0" stroke-width="3.500"/>${[136,164].map((x,i)=>`<g transform="translate(${x} 73) scale(${f(k2)})"><path d="M-7 0 Q0 -7 7 0 Q0 6 -7 0Z" fill="#fff" stroke-width="2"/><circle r="3" fill="${O}" stroke="none"/><path d="M${i?7:-7} 0 l${i?4:-4} -4 M${i?4:-4} -3 l${i?3:-3} -4" stroke-width="1.800"/></g>`).join('')}<g transform="translate(150 98) scale(${f(1+big*.7)} ${f(1+big*1.1)})"><path d="M-9 0 Q-4 -5 0 -2.500 Q4 -5 9 0 Q0 6 -9 0Z" fill="#C2415C" stroke-width="1.600"/><path d="M-8 0 Q0 2 8 0" stroke-width="1.300"/></g>`;
+ const shirt=`<path d="${T}" fill="${top}" stroke="${O}" stroke-width="3.5"/><path d="M${cx-19} 121 Q${cx} 145 ${cx+19} 121 L${cx+13} 116 H${cx-13}Z" fill="${SK}" stroke="none"/>`;
+ const crown=sam?`<path d="M117 72 C112 30 188 30 183 72 C178 52 164 44 146 42 C138 54 124 58 117 72Z" fill="${HR}"/><g opacity="${f(1-skin)}" stroke="${HR}" stroke-width="2.500"><path d="M136 16 q-3 -7 -10 -6 M160 14 q3 -8 10 -6 M105 84 q-7 3 -9 10 M196 92 q7 3 8 11"/></g>`:'';
+ return`<g fill="none" stroke-linecap="round" stroke-linejoin="round">${hairB}${legs}${arm(A)}${sam&&shots>.5?'':arm(B)}${sam?sleeve(A)+(shots>.5?'':sleeve(B)):''}<rect x="135" y="98" width="30" height="34" rx="8" fill="${SK}" stroke="${O}" stroke-width="3"/>${shirt}<path d="M${f(cx-ww+14)} 236 q${f(ww-14)} ${f(L(11,2,waist))} ${f(2*ww-28)} 0" stroke="${O}" stroke-width="2.2" opacity="${f(1-waist)}"/>
+ <g transform="rotate(${f(tilt)} 150 110)">${sam?'':`<circle cx="150" cy="38" r="26" fill="#2A1B17"/>${cur.map(([x,y])=>`<circle cx="${150+x*.92}" cy="${26+y}" r="13" fill="#2A1B17"/>`).join('')}`}<path d="M118 66 C118 42 182 42 182 66 C182 92 172 ${f(L(114,117,shots))} 150 ${f(L(114,117,shots))} C128 ${f(L(114,117,shots))} 118 92 118 66Z" fill="${SK}" stroke="${O}" stroke-width="3.5"/>${sam?crown:'<path d="M119 58 Q135 40 150 48 Q165 40 181 58 Q172 34 150 34 Q128 34 119 58Z" fill="#2A1B17"/>'}<path d="M150 74 q6 7 -1 10" stroke="${O}" stroke-width="2.4"/><g stroke="${O}" opacity="${f(cl(1-r*2))}">${sam?samCool:cool}</g><g stroke="${O}" opacity="${f(cl(r*2-1))}">${shut}</g>${bits}</g>${sam&&shots>.5?arm(B)+sleeve(B)+shirt:''}
  <g opacity="${f(r)}"><path d="M${f(B[2][0]-4)} ${f(B[2][1]-4)} l-7 -22" stroke="${O}" stroke-width="10"/><path d="M${f(B[2][0]-4)} ${f(B[2][1]-4)} l-7 -22" stroke="#FFD25A" stroke-width="5.5"/><g transform="translate(${f(A[2][0])} ${f(A[2][1]+6)})"><path d="M-14 -6 l-3 -16 M-4 -8 l0 -18 M6 -8 l5 -16 M12 -6 l9 -11" stroke="${O}" stroke-width="9"/><path d="M-14 -6 l-3 -16 M-4 -8 l0 -18 M6 -8 l5 -16 M12 -6 l9 -11" stroke="#FFD25A" stroke-width="5"/><path d="M-21 -8 H21 L15 20 H-15Z" fill="#fff" stroke="${O}" stroke-width="3"/><path d="M-19 2 H19" stroke="#E8175D" stroke-width="4"/></g></g></g>`}
 function draw(){const w=W.waist*17;
  $('#ddoor').setAttribute('d',`M92 288 V240 C92 226 ${f(92+w)} 224 ${f(92+w)} 208 C${f(92+w)} 190 92 188 92 172 V44 H208 V172 C208 188 ${f(208-w)} 190 ${f(208-w)} 208 C${f(208-w)} 224 208 226 208 240 V288Z`);
@@ -269,11 +320,14 @@ let raf=0;const step=()=>{let live=false;K.forEach(k=>{const g=V[k]-W[k];if(Math
 const left=()=>K.filter(k=>V[k]).length;
 function sync(msg){$$('#sws button').forEach(b=>b.setAttribute('aria-checked',!!V[b.dataset.k]));const n=left();
  $('#dancap').textContent=n?'Woke up like this.':'Best chips of my life. Seagull got two.';$('#edall').textContent=n?'All off':'Put them all back';
- $('#spotsay').textContent=msg||(n?'':'');if(!raf)raf=requestAnimationFrame(step)}
-const DONE="That's Dan. Same day, same beach. Which one would you rather share chips with?";
+ $('#spotsay').innerHTML=msg||'';if(!raf)raf=requestAnimationFrame(step)}
+const EYES=['arms','Bigger eyes and lips','Eyes and lips, back to the size they came in.'],sw=i=>who==='sam'&&i===2?EYES:SW[i];
+const DONE=()=>`That's ${who==='sam'?'Sam':'Dan'}. Same day, same beach. Which one would you rather share chips with? <strong>Boobs, bums, abs and jawlines get edited too. So if yours don't look like the photos, neither do theirs.</strong>`;
 $('#sws').innerHTML=SW.map(([k,n])=>`<button type="button" role="switch" data-k="${k}" aria-checked="true"><span>${n}</span><i aria-hidden="true"></i></button>`).join('');
-$$('#sws button').forEach((b,i)=>b.addEventListener('click',()=>{const k=b.dataset.k;V[k]=V[k]?0:1;sync(V[k]?'Back on. Easy, right? That\'s the trouble.':SW[i][2]+(left()?'':' '+DONE))}));
-$('#edall').addEventListener('click',()=>{const to=left()?0:1;K.forEach(k=>V[k]=to);sync(to?'Five edits, all on. See them now?':DONE)});
+$$('#sws button').forEach((b,i)=>b.addEventListener('click',()=>{const k=b.dataset.k;V[k]=V[k]?0:1;sync(V[k]?'Back on. Easy, right? That\'s the trouble.':sw(i)[2].replace('Dan',who==='sam'?'Sam':'Dan')+(left()?'':' '+DONE()))}));
+$('#edall').addEventListener('click',()=>{const to=left()?0:1;K.forEach(k=>V[k]=to);sync(to?'Five edits, all on. See them now?':DONE())});
+$$('#who15 button').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.w===who)return;who=b.dataset.w;K.forEach(k=>V[k]=W[k]=1);$$('#who15 button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+ $('#handle15').textContent='your.mate.'+who;$('#spot').dataset.who=who;$('#sws [data-k=arms] span').textContent=sw(2)[1];svg.setAttribute('aria-label',`A drawn photo of ${who==='sam'?'Sam in a T-shirt':'Dan in a singlet'} and shorts at the beach`);sync('Five edits, all on. Look at the door frame for a clue.')}));
 draw();sync('Look at the door frame for a clue.');
 }
 const NO=[['no.','16px','italic'],['No.','34px','normal'],['NO.','clamp(56px,12vw,96px)','normal'],['YES!','clamp(60px,13vw,110px)','normal']];
@@ -312,14 +366,15 @@ const wave=$('#crackv path'),W=Array.from({length:201},(_,i)=>{const x=i/200,e=x
 FX.crack=(o,p)=>{const d=cl((p-.06)/.72),n=Math.max(1,Math.round(d*200));wave.setAttribute('d',d>0?'M'+W.slice(0,n+1).map(q=>q[0]+' '+q[1].toFixed(1)).join('L'):'');
  $('#crackfill').style.opacity=cl((p-.86)/.14);if(p>.86)return hide;return d>0?{...svgPt($('#crackv'),W[n][0],W[n][1]),s:13}:null};
 // the wheel of reasons
-const O='#141213',NO=['No','reason'],SL=[NO,NO,['You','woke up'],NO,NO,['A nice','thought'],NO,NO],CO=['#FFE14D','#9EE6C9','#FF5A36','#FFE14D','#9EE6C9','#FF8FC7','#FFE14D','#9EE6C9'];
-const SAY=['No reason. Carry on.','Still no reason.','Nope. Nothing. It just did.','No reason. Your body is testing the equipment.','No reason. Again.'];
+const O='#141213',NO=['No','reason'],SL=[NO,['Dreamy','sleep'],NO,['Full','bladder'],NO,['Touch'],NO,['A','thought'],NO,['Puberty']],CO=['#FFE14D','#FF5A36','#9EE6C9','#8FD3FF','#FFE14D','#FF8FC7','#9EE6C9','#FF5A36','#FFE14D','#8FD3FF'],SA=360/SL.length;
+const SAY=['No reason. Carry on.','Still no reason.','No reason. In maths. Of course.','Nope. Nothing. It just did.','No reason. Your body is testing the equipment.','No reason. Again.'];
+const WHY={1:['Dreamy sleep.','You get a few erections every night, often while you\'re dreaming. Testosterone climbs overnight too. You just woke up during one.'],3:['Full bladder.','It can press on a nerve that sets one off. Go and wee.'],5:['Something rubbed.','Undies, a doona, rolling over. Touch can do it without you deciding anything.'],7:['A thought.','A crush, a daydream, a scene in a movie. Your brain can start one too.'],9:['Puberty.','Your hormones are changing, and erections come with that.']};
 const at=(d,r)=>{const a=d*Math.PI/180;return(r*Math.cos(a)).toFixed(1)+' '+(r*Math.sin(a)).toFixed(1)};
-$('#wheel18').innerHTML='<g transform="translate(160 178)"><g class="rot">'+SL.map((t,i)=>`<path d="M0 0 L${at(i*45-112.5,140)} A140 140 0 0 1 ${at(i*45-67.5,140)}Z" fill="${CO[i]}" stroke="${O}" stroke-width="4" stroke-linejoin="round"/><g transform="rotate(${i*45})">${t.map((x,j)=>`<text y="${-112+j*18}" fill="${O}">${x}</text>`).join('')}</g>`).join('')+`</g><circle r="20" fill="#F4EDE1" stroke="${O}" stroke-width="4"/></g><path d="M142 8 H178 L160 48Z" fill="#F4EDE1" stroke="${O}" stroke-width="4" stroke-linejoin="round"/>`;
-let turn=0,nth=0,said=0,wt;const PLAN=[1,4,0,2,6,3,5,7],still=matchMedia('(prefers-reduced-motion:reduce)').matches;
-$('#why18').textContent='Eight slices. Have a guess.';
-$('#spin18').addEventListener('click',()=>{const i=PLAN[nth++%8];clearTimeout(wt);turn+=720+((360-i*45-turn%360)+360)%360;$('#wheel18 .rot').style.transform=`rotate(${turn}deg)`;$('#why18').textContent='...';
- wt=setTimeout(()=>{$('#why18').textContent=i===2?'You woke up. Very common.':i===5?'You had a nice thought. Also fine.':SAY[said++%SAY.length];$('#spin18').textContent='Spin again'},still?0:1600)});
+$('#wheel18').innerHTML='<g transform="translate(160 178)"><g class="rot">'+SL.map((t,i)=>`<path d="M0 0 L${at((i-.5)*SA-90,140)} A140 140 0 0 1 ${at((i+.5)*SA-90,140)}Z" fill="${CO[i]}" stroke="${O}" stroke-width="4" stroke-linejoin="round"/><g transform="rotate(${i*SA})">${t.map((x,j)=>`<text y="${(t[1]?-119:-110)+j*17}" fill="${O}">${x}</text>`).join('')}</g>`).join('')+`</g><circle r="20" fill="#F4EDE1" stroke="${O}" stroke-width="4"/></g><path d="M142 8 H178 L160 48Z" fill="#F4EDE1" stroke="${O}" stroke-width="4" stroke-linejoin="round"/>`;
+let turn=0,nth=0,said=0,wt;const PLAN=[0,1,4,3,8,2,5,6,7,9],still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+$('#why18').textContent='Ten slices. Have a guess before you spin.';
+$('#spin18').addEventListener('click',()=>{const i=PLAN[nth++%PLAN.length];clearTimeout(wt);turn+=720+((360-i*SA-turn%360)+360)%360;$('#wheel18 .rot').style.transform=`rotate(${turn}deg)`;$('#why18').textContent='...';
+ wt=setTimeout(()=>{const w=$('#why18');if(WHY[i])w.innerHTML=`<b>${WHY[i][0]}</b> ${WHY[i][1]}`;else w.innerHTML=`<b>${SAY[said++%SAY.length]}</b>`;$('#spin18').textContent='Spin again'},still?0:1600)});
 // a throat with a window in it: two cords stretch across, they buzz, and the wave follows
 const V=[{l:44,w:5,f:15,a:26,m:'Short, thin cords. A higher sound.'},{l:62,w:9,f:0,a:44,m:'Growing cords. You\'re still learning to drive them, so the sound jumps about.'},{l:84,w:15,f:6,a:44,m:'Longer, thicker cords. A lower sound.'}];
 const vx=$('#vox18');let vi=0,on=0;
@@ -342,7 +397,7 @@ $('#hear18').addEventListener('click',()=>{if(on)return;on=1;try{hum()}catch(e){
 }
 
 /* ---------- before 23: the dot finishes the question mark ---------- */
-FX.wonder=(o,p)=>{const s=$('#qmark'),d=cl((p-.1)/.4);s.firstElementChild.style.strokeDashoffset=1.05*(1-d);const f0=cl((p-.86)/.14);$('#qfill').style.opacity=f0;o.sec.querySelector('.wrap').style.color=f0>.5?'#141213':'';
+FX.wonder=(o,p)=>{const s=$('#qmark'),d=cl((p-.1)/.4);s.firstElementChild.style.strokeDashoffset=1.05*(1-d);const f0=cl((p-.86)/.14);$('#qfill').style.opacity=f0;
  if(p<.5)return null;if(p>.86)return hide;const f=cl((p-.5)/.14),q=svgPt(s,100,276);return{x:q.x,y:q.y-(1-f*f)*VH()*.4,s:s.getScreenCTM().a*44}};
 
 /* ---------- 19 pleasure ---------- */
@@ -355,36 +410,53 @@ function goods(){$('#goods').innerHTML=[...GOODS,...mine].map(g=>`<button type="
 goods();
 const addGood=()=>{const v=$('#goodadd').value.trim();if(!v)return;mine.push(v);try{localStorage.setItem(KEYG,JSON.stringify(mine))}catch(e){}$('#goodadd').value='';goods()};
 $('#goodbtn').addEventListener('click',addGood);$('#goodadd').addEventListener('keydown',e=>{if(e.key==='Enter')addGood()});
-let knocks=0;
-$('#door').addEventListener('click',()=>{const on=++knocks%2===1,d=$('#door'),m=$('#doormsg');d.classList.toggle('open',on);$('#doorway').classList.toggle('open',on);d.setAttribute('aria-expanded',on);
- m.classList.remove('in');void m.offsetWidth;if(on)m.classList.add('in');
- m.innerHTML=on?'<strong>Knocking works. This is your space.</strong>A private space means you can feel safe, relaxed and expressive. Not tight, scared or worried. Not secret, not shameful. Just yours.':'Door closed again. Your space, your call.'});
-targets.push(c=>{if(!c.querySelector('#door'))return;const r=$('#door').getBoundingClientRect();return onScreen(r)?{x:r.right-26,y:r.top+r.height*.52,s:12}:hide});
+// the door. The kid picks the sign, the grown-up knocks and can't open it, the kid answers
+{const O='#141213',SIGN=[['Do not disturb',['DO NOT','DISTURB'],'#D62D20','#fff'],['Knock first',['KNOCK','FIRST'],'#FFE14D',O],['Thinking',['THINKING','...'],'#8FD3FF',O],['None of your business (love you)',['NONE OF','YOUR','BUSINESS','(love you)'],'#FF8FC7',O]];
+const ANS=[['Come in','“Thanks. I knocked because it’s your room.”',1],['Give me a sec','“Take your time.”',0],['Not now','“No worries.”',0]],calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const dv=$('#doorsvg'),bt=$('#dbt'),KX=302,KY=150;
+dv.innerHTML=`<rect width="480" height="300" fill="#FFE7B0"/><path d="M0 272 H480 V300 H0Z" fill="#B8601F"/><path d="M0 272 H480" stroke="${O}" stroke-width="4"/>
+ <path d="M134 272 V20 H346 V272" fill="#FFF7E0" stroke="${O}" stroke-width="5" stroke-linejoin="round"/>
+ <g><rect x="146" y="32" width="188" height="240" fill="#FFE14D"/><circle cx="286" cy="86" r="54" fill="#FFF3B8"/><path d="M146 246 H334 V272 H146Z" fill="#F0A92E"/><g stroke="${O}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M286 32 V60" fill="none"/><path d="M264 82 C266 62 306 62 308 82Z" fill="#FF5A36"/><path d="M208 262 C192 224 220 186 250 192 C282 190 300 226 288 262Z" fill="#6B2FE0"/><path d="M226 214 q22 14 44 0" fill="none"/><path d="M294 250 h34 v12 h-34z M298 238 h28 v12 h-28z" fill="#9EE6C9"/></g></g>
+ <g id="dleaf"><rect x="146" y="32" width="188" height="240" fill="#7A3F14" stroke="${O}" stroke-width="5"/><path d="M168 54 H312 V122 H168Z M168 182 H312 V250 H168Z" fill="#8F4E1D" stroke="#5A2C0C" stroke-width="4" stroke-linejoin="round"/>
+  <g id="dhang"><path fill-rule="evenodd" d="M${KX-40} ${KY-26} H${KX+40} Q${KX+46} ${KY-26} ${KX+46} ${KY-20} V${KY+92} Q${KX+46} ${KY+98} ${KX+40} ${KY+98} H${KX-40} Q${KX-46} ${KY+98} ${KX-46} ${KY+92} V${KY-20} Q${KX-46} ${KY-26} ${KX-40} ${KY-26}Z M${KX-17} ${KY} a17 17 0 1 0 34 0 a17 17 0 1 0 -34 0Z" stroke="${O}" stroke-width="4"/><g id="dtx"></g></g>
+  <circle id="dknob" cx="${KX}" cy="${KY}" r="11" fill="#FF5A36" stroke="${O}" stroke-width="3.500"/></g>
+ <g id="dknock" opacity="0"><text x="68" y="112" transform="rotate(-9 68 112)">knock</text><text x="80" y="158" transform="rotate(5 80 158)">knock</text></g>`;
+const run=(e,c)=>{e.classList.remove(c);void e.getBoundingClientRect();e.classList.add(c)};
+function hang(n){const [,l,f,c]=SIGN[n],tall=l.length>2;$('#dhang').style.display='';$('#dhang path').setAttribute('fill',f);
+ $('#dtx').innerHTML=l.map((x,i)=>`<text x="${KX}" y="${KY+(tall?38:l[1]==='...'?52:50)+i*(tall?17:22)}" font-size="${tall?12.5:x==='THINKING'||x==='DISTURB'?15:17}" fill="${c}">${x}</text>`).join('');run($('#dhang'),'swing');dv.setAttribute('aria-label',`A closed bedroom door. The sign on the handle says ${SIGN[n][0]}`)}
+let ac;const thump=()=>{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;ac=ac||new AC();ac.resume();[0,.2,.4].forEach(t=>{const n=ac.currentTime+.02+t,o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.setValueAtTime(210,n);o.frequency.exponentialRampToValueAtTime(70,n+.09);g.gain.setValueAtTime(.0001,n);g.gain.exponentialRampToValueAtTime(.55,n+.006);g.gain.exponentialRampToValueAtTime(.0001,n+.13);o.connect(g);g.connect(ac.destination);o.start(n);o.stop(n+.15)})};
+const say=(who,t)=>{$('#dwho').textContent=who;$('#dsay').innerHTML=t};
+const but=(list,fn,cls='btn')=>{bt.innerHTML='';list.forEach((t,i)=>{const b=document.createElement('button');b.type='button';b.className=cls;b.textContent=t;b.addEventListener('click',()=>fn(i));bt.append(b)})},first=()=>bt.querySelector('button').focus({preventScroll:true});
+let step=0,wt;const open=on=>dv.classList.toggle('open',on);
+function pick(){step=0;open(false);say('Kid','This is your door. Pick a sign for the handle.');but(SIGN.map(x=>x[0]),i=>{hang(i);ready();first()})}
+function ready(){step=1;open(false);say('Grown-up','You can’t open it. You can knock.');but(['Knock'],knock,'go')}
+function knock(){if(step!==1)return;step=2;try{thump()}catch(e){}run($('#dleaf'),'thud');run($('#dknock'),'pop');clearTimeout(wt);wt=setTimeout(()=>{say('Kid','Your door, your answer.');but(ANS.map(x=>x[0]),answer);first()},calm?200:800)}
+function answer(i){step=3;open(!!ANS[i][2]);say('Grown-up says',`${ANS[i][1]}<b>Some things are just for you. That’s part of what makes them good.</b>`);but(['Knock again','Change the sign'],j=>{if(j){pick()}else{ready();knock()}});first()}
+$('#dhang').style.display='none';pick();dv.addEventListener('click',knock);
+// the book's dot is the door knob
+targets.push(c=>{if(c.dataset.page!=='19')return;const r=$('#dknob').getBoundingClientRect();return onScreen(r)&&!dv.classList.contains('open')?{x:r.left+r.width/2,y:r.top+r.height/2,s:r.width*.8}:{x:r.left+r.width/2,y:r.top+r.height/2,s:0}})}
 
 /* ---------- 21 slow road ---------- */
-const STOPS=['Talking','Holding hands','Hugging','Kissing','Touching','Sex, much later'];
-$('#roadstops').innerHTML=STOPS.map((s,i)=>`<span style="position:absolute;left:${2+i*19.2}%;translate:${i===0?'0':i===5?'-100%':'-50%'} 0;font-family:'Archivo Black';font-size:clamp(11px,1.5vw,18px);color:#B6F03C;white-space:nowrap;opacity:0">${s}</span>`).join('');
-const rstops=$$('#roadstops span');
-FX.road=(o,p)=>{const d=cl((p-.3)/.28),r=$('#roadsvg').getBoundingClientRect();
- $('#roadl').style.strokeDashoffset=1-d;rstops.forEach((s,i)=>s.style.opacity=cl(d*6-i));
- if(d<=0)return null;
- const t=cl((p-.6)/.34)*5,i=Math.floor(t),f=t-i,ff=f<.55?0:eio((f-.55)/.45),pos=Math.min(5,i+ff);
- const x=r.left+r.width*(.02+pos*.192),y=r.top+r.height/2-(f>=.55&&i<5?Math.sin(Math.PI*ff)*22:0);
- return{x,y,s:18}};
-$('#road').innerHTML=STOPS.map((s,i)=>`<li><button type="button">${s}<small>stop ${i+1}</small></button></li>`).join('');
+const STOPS=['Noticing','Talking','Holding hands','Hugging','Kissing','Touching','Sex, much later'];
+$('#road').innerHTML=STOPS.map((s,i)=>`<li><button type="button">${s} <small>stop ${i+1}</small></button></li>`).join('');
 // the road itself, drawn to fit however tall the signs come out
-const roadArt=()=>{const q=$('.road').getBoundingClientRect(),W=q.width,H=q.height;if(!W)return;const pts=$$('#road li').map((l,i)=>[W*(i%2?.2:.8),l.offsetTop+l.offsetHeight/2+$('#road').offsetTop]);
- let d=`M${W*.8} -20 L${pts[0]}`;for(let i=1;i<pts.length;i++){const [a,b]=pts[i-1],[x,y]=pts[i],m=(b+y)/2;d+=` C${a} ${m+8} ${x} ${m-8} ${x} ${y}`}d+=` V${H+20}`;
- $('#roadart').setAttribute('viewBox',`0 0 ${W} ${H}`);$('#roadart').innerHTML=`<rect width="${W}" height="${H}" fill="#8FCB2B"/><path d="${d}" fill="none" stroke="#141213" stroke-width="58"/><path d="${d}" fill="none" stroke="#4A4446" stroke-width="50"/><path d="${d}" fill="none" stroke="#F4EDE1" stroke-width="4" stroke-dasharray="16 14"/>`};
+const rx=(W,i)=>W*.2+W*.095*Math.sin(i*Math.PI/2+.6);// a slow wiggle down the left, signs down the right
+const roadArt=()=>{const q=$('.road').getBoundingClientRect(),W=q.width,H=q.height;if(!W)return;const Y=$$('#road li').map(l=>l.offsetTop+l.offsetHeight/2+$('#road').offsetTop),n=Y.length,gap=Y[1]-Y[0];
+ // stop number for any height, so the bends keep time with the signs, with extra bends in the long gap
+ const at=y=>{if(y<=Y[n-2])return(y-Y[0])/gap;return n-2+(y-Y[n-2])/(Y[n-1]-Y[n-2])*(Y[n-1]>Y[n-2]+gap*1.6?5:1)};
+ let d='';for(let y=-20;y<=H+20;y+=6)d+=(d?'L':'M')+rx(W,at(y)).toFixed(1)+' '+y;
+ const w=Math.min(46,W*.1),tree=(x,y,z)=>`<g transform="translate(${x} ${y}) scale(${z})"><path d="M0 0 V-22" stroke="#6B3E1E" stroke-width="7"/><path d="M-22 -18 C-34 -34 -20 -50 -8 -46 C0 -60 22 -52 20 -40 C34 -34 26 -16 12 -18Z" fill="#2E8B57" stroke="#141213" stroke-width="3.500"/></g>`;
+ roadArt.pt=Y.map(y=>[rx(W,at(y)),y]);
+ $('#roadart').setAttribute('viewBox',`0 0 ${W} ${H}`);$('#roadart').innerHTML=`<rect width="${W}" height="${H}" fill="#8FCB2B"/>${roadArt.pt.map(([x,y])=>`<path d="M${x} ${y} H${W*.42}" stroke="#141213" stroke-width="5"/>`).join('')}<path d="${d}" fill="none" stroke="#141213" stroke-width="${w+8}" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="#4A4446" stroke-width="${w}" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="#F4EDE1" stroke-width="4" stroke-dasharray="16 14"/>${roadArt.pt.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="10" fill="#F4EDE1" stroke="#141213" stroke-width="4"/>`).join('')}${tree(W*.055,Y[2]+16,.8)}${tree(W*.055,Y[n-2]+34,.9)}`};
 new ResizeObserver(roadArt).observe($('.road'));
 let stopI=-1;
 function goStop(i,rushed){stopI=i;$$('#road button').forEach((b,j)=>{b.toggleAttribute('aria-current',j===i);if(j===i)b.setAttribute('aria-current','step');b.classList.toggle('past',j<i)});
  const box=$('#rcheck');box.style.background=rushed?'#D62D20':'#141213';
- box.innerHTML=rushed?`<p style="margin:0"><strong>Whoa. Skipped straight to "${STOPS[i]}".</strong> Skipping stops is a warning sign. That's pressure, and it can be unsafe. Go back, and talk to someone you trust.</p>`:`<p style="margin:0"><strong>${STOPS[i]}.</strong> Check your compass quietly: yes, no or not yet? Keep the answer to yourself. Any answer is fine, and it can change.</p>`;
+ box.innerHTML=rushed?`<p style="margin:0"><strong>Whoa. Skipped straight to "${STOPS[i]}".</strong> Skipping stops is a warning sign. That's pressure, and it can be unsafe. Go back, and talk to someone you trust.</p>`:`<p style="margin:0"><strong>${STOPS[i]}.</strong> ${i?'Check your compass quietly: yes, no or not yet? Keep the answer to yourself. Any answer is fine, and it can change.':"Are they kind? How do they treat other people? What are you both into? And how do you feel when they're around?"}</p>`;
  box.querySelectorAll('.opts button').forEach(b=>b.addEventListener('click',()=>{const m={Yes:'Good to know. That can change too.',No:'That\'s a full answer. You never need a reason.','Not yet':'That\'s your stop for now, and that\'s fine. Stops can be years apart.'};box.querySelector('.opts').outerHTML=`<p style="margin:8px 0 0">${m[b.textContent]}</p>`}))}
 $$('#road button').forEach((b,i)=>b.addEventListener('click',()=>goStop(i)));
-$('#rush').addEventListener('click',()=>goStop(5,true));
-targets.push(c=>{if(!c.querySelector('#road'))return;const i=Math.max(0,stopI),b=$$('#road button')[i],r=b.getBoundingClientRect(),q=$('.road').getBoundingClientRect();return onScreen(r)?{x:q.left+q.width*(i%2?.2:.8),y:r.top+r.height/2,s:22}:hide});
+$('#rush').addEventListener('click',()=>goStop(STOPS.length-1,true));
+targets.push(c=>{if(!c.querySelector('#road'))return;const i=Math.max(0,stopI),b=$$('#road button')[i],r=b.getBoundingClientRect(),q=$('.road').getBoundingClientRect(),pt=roadArt.pt&&roadArt.pt[i];return pt&&onScreen(r)?{x:q.left+pt[0],y:q.top+pt[1],s:22}:hide});
 
 /* ---------- 22 FRIES ---------- */
 const FR={F:'Freely given. No pressure, no guilt trips, no "if you liked me you would".',R:'Reversible. You can change your mind at any time, even halfway through.',I:'Informed. You know what you\'re agreeing to.',E:'Enthusiastic. A clear, happy yes. Not silence, not "I guess".',S:'Specific. Yes to one thing isn\'t yes to everything.'};

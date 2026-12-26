@@ -1,5 +1,5 @@
 {
-const CARDS=[[1, "-2.2", "#FF5A36", "#141213", "Threshold"], [2, "1.4", "#FFE14D", "#141213", "Yes. No. Not yet."], [3, "-0.8", "#F4EDE1", "#141213", "Where feelings live"], [4, "2", "#9EE6C9", "#141213", "Feeling words"], [5, "-1.6", "#2B2D8C", "#F4EDE1", "Big feelings"], [6, "0.9", "#FFFFFF", "#141213", "Your feelings map"], [7, "-2.2", "#00A86B", "#141213", "Your bubble"], [8, "1.4", "#6B2FE0", "#F4EDE1", "Butterflies or alarm bells"], [9, "-0.8", "#00B3B3", "#141213", "Who's steering?"], [10, "2", "#8FD3FF", "#141213", "Freeze is not yes"], [11, "-1.6", "#FF9E6B", "#141213", "Hot face"], [12, "0.9", "#3D1C5C", "#F4EDE1", "Life's big loop"], [13, "-2.2", "#FF8FC7", "#141213", "Lights on"], [14, "1.4", "#1F3BFF", "#F4EDE1", "All of it is yours"], [15, "-0.8", "#FFE3D3", "#141213", "Body map: female"], [16, "2", "#E8175D", "#F4EDE1", "Periods, for everyone"], [17, "-1.6", "#DDEFE6", "#141213", "Body map: male"], [18, "0.9", "#0B6E99", "#F4EDE1", "Erections. No big deal"], [19, "-2.2", "#FFB000", "#141213", "Your pleasure"], [20, "1.4", "#0F5C4D", "#F4EDE1", "Good company"], [21, "-0.8", "#B6F03C", "#141213", "The slow road"], [22, "2", "#FFE14D", "#141213", "Sex, plainly"], [23, "-1.6", "#FFC2B0", "#141213", "Curiosity and porn"], [24, "0.9", "#C9B6FF", "#141213", "Making a baby"], [25, "-2.2", "#14213D", "#F4EDE1", "Your turn, grown-up"], [26, "1.4", "#F4EDE1", "#141213", "Completion"]];
+const CARDS=[[1, "-2.2", "#FF5A36", "#141213", "Threshold"], [2, "1.4", "#FFE14D", "#141213", "Yes. No. Not yet."], [3, "-0.8", "#F4EDE1", "#141213", "Where feelings live"], [4, "2", "#9EE6C9", "#141213", "Feeling words"], [5, "-1.6", "#2B2D8C", "#F4EDE1", "Big feelings"], [6, "0.9", "#FFFFFF", "#141213", "Your feelings map"], [7, "-2.2", "#00A86B", "#141213", "Your bubble"], [8, "1.4", "#6B2FE0", "#F4EDE1", "Butterflies or alarm bells"], [9, "-0.8", "#00B3B3", "#141213", "Who's steering?"], [10, "2", "#8FD3FF", "#141213", "Freeze is not yes"], [11, "-1.6", "#FF9E6B", "#141213", "Hot face"], [12, "0.9", "#3D1C5C", "#F4EDE1", "Life's big loop"], [13, "-2.2", "#FFC83D", "#141213", "Lights on"], [14, "1.4", "#1F3BFF", "#F4EDE1", "All of it is yours"], [15, "-0.8", "#FFE3D3", "#141213", "Body map: female"], [16, "2", "#E8175D", "#F4EDE1", "Periods, for everyone"], [17, "-1.6", "#DDEFE6", "#141213", "Body map: male"], [18, "0.9", "#0B6E99", "#F4EDE1", "Erections. No big deal"], [19, "-2.2", "#FFB000", "#141213", "Your pleasure"], [20, "1.4", "#0F5C4D", "#F4EDE1", "Good company"], [21, "-0.8", "#B6F03C", "#141213", "The slow road"], [22, "2", "#FFE14D", "#141213", "Sex, plainly"], [23, "-1.6", "#FFC2B0", "#141213", "Curiosity and porn"], [24, "0.9", "#C9B6FF", "#141213", "Making a baby"], [25, "-2.2", "#14213D", "#F4EDE1", "Your turn, grown-up"], [26, "1.4", "#F4EDE1", "#141213", "Completion"]];
 const SIT={1:'Noticing',7:'Your bubble and other people',12:'Growing up',15:'Body maps, periods and erections',19:'Pleasure and your people',21:'Getting close, and sex',23:'Curiosity, screens, babies and finishing up'};
 document.getElementById('cards').innerHTML=CARDS.map(([pg,t,bg,fg,ct])=>(SIT[pg]?`<h3 class="sit">Sitting ${Object.keys(SIT).indexOf(String(pg))+1}: ${SIT[pg]}</h3>`:'')+`<button class="card" type="button" data-pg="${pg}" style="--t:${t}deg"><span class="pic" style="background:${bg};color:${fg}">${pg}</span><span class="ct">${ct}</span></button>`).join('');
 }
@@ -14,7 +14,7 @@ const limbs=[[150,87,133,226,20],[250,87,267,226,20],[178,232,175,372,32],[222,2
 const shape=(col,grow)=>limbs.map(([a,b,c,d,w])=>`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="${col}" stroke-width="${w+grow}" stroke-linecap="round"/>`).join('')+`<path d="${torso}" fill="${col}" stroke="${col}" stroke-width="${grow||.01}" stroke-linejoin="round"/><rect x="189" y="50" width="22" height="30" fill="${col}" stroke="${col}" stroke-width="${grow||.01}"/><circle cx="200" cy="32" r="28" fill="${col}" stroke="${col}" stroke-width="${grow||.01}"/>`;
 window.YBbody={shape,COLS};
 const defs='<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>'+COLS.map(c=>`<radialGradient id="g${c}"><stop offset="0" stop-color="#${c}" stop-opacity=".95"/><stop offset=".55" stop-color="#${c}" stop-opacity=".6"/><stop offset="1" stop-color="#${c}" stop-opacity="0"/></radialGradient>`).join('')+'</defs></svg>';
-const figs=BLOBS.map((bl,i)=>`<button class="fig" type="button" aria-expanded="false" data-n="${NAMES[i][0]}" data-d="${NAMES[i][1]}"><svg viewBox="0 0 292 236" aria-hidden="true"><g transform="translate(36,4) scale(0.55)">${shape('#111',7)}${shape('#fff',0)}<defs><mask id="m${i}">${shape('#fff',0)}</mask></defs><g mask="url(#m${i})">${bl.map(([x,y,rx,ry,c])=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="url(#g${c})"/>`).join('')}</g></g></svg><b></b><small></small></button>`).join('');
+const figs=BLOBS.map((bl,i)=>`<button class="fig" type="button" aria-expanded="false" data-n="${NAMES[i][0]}" data-d="${NAMES[i][1]}"><svg viewBox="66 0 160 236" aria-hidden="true"><g transform="translate(36,4) scale(0.55)">${shape('#111',7)}${shape('#fff',0)}<defs><mask id="m${i}">${shape('#fff',0)}</mask></defs><g mask="url(#m${i})">${bl.map(([x,y,rx,ry,c])=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="url(#g${c})"/>`).join('')}</g></g></svg><b></b><small></small></button>`).join('');
 document.getElementById('figslot').outerHTML=defs+'<div class="figs" id="figs">'+figs+'</div>';
 }
 
@@ -135,10 +135,15 @@ function beat(o){const N=o.words.length,t=o.t;if(!N)return[cl(t/o.dur),0];
  if(t<.2)return[.04*t/.2,t/.2-1];
  if(t>=o.end)return[o.b+(1-o.b)*cl((t-o.end)/(o.dur-o.end)),N];
  let i=0;while(i<N-1&&o.on[i+1]<=t)i++;const k=i+(t-o.on[i])/((i<N-1?o.on[i+1]:o.end)-o.on[i]);return[.04+(o.b-.04)*k/N,k]}
+// a scene that has filled with the next page's colour wears that page's text colour
+const FILLS='weather loop lights draw drop crack sunrise people wonder clapper swap bubble'.split(' ');
+function fillUp(o,p){const on=FILLS.includes(o.fx)&&p>.93;if(on===!!o.full)return;o.full=on;o.sec.classList.toggle('filled',on);
+ const nx=chunks[chunks.indexOf(o.sec)+1];o.next=on?nx:null;o.sec.querySelectorAll('.wrap').forEach(w=>w.style.color=on?nx.dataset.fg:'')}
+const look=c=>scenes.find(o=>o.sec===c&&o.full)?.next?.dataset||c.dataset;
 function sceneFrame(o){
  const r=o.sec.getBoundingClientRect(),h=VH();
  if(r.bottom<0||r.top>h)return null;
- const N=o.words.length,[p,k]=beat(o),fs0=o.fs||(o.fs=o.words.map(w=>parseFloat(getComputedStyle(w).fontSize)));
+ const N=o.words.length,[p,k]=beat(o);fillUp(o,p);const fs0=o.fs||(o.fs=o.words.map(w=>parseFloat(getComputedStyle(w).fontSize)));
  o.words.forEach((w,i)=>{const t=k-i,e=cl(t*2);w.style.opacity=e;w._y=(1-back(e))*-.35;
   let tr=`translateY(${w._y}em)`;
   if(w.classList.contains('fx-loud'))tr+=` scale(${1+cl(t-1,0,1.6)*1.4})`;
@@ -147,17 +152,22 @@ function sceneFrame(o){
  if(o.win){const q=cl((p-.46)/.54);o.win.style.opacity=cl(q*4);
   const a=q*360;o.win.style.backgroundImage=`radial-gradient(circle at ${30+Math.sin(a/57)*25}% ${45+Math.cos(a/40)*20}%,#FF3B1F,transparent 34%),radial-gradient(circle at ${70+Math.cos(a/50)*20}% 40%,#FF8A00,transparent 30%),radial-gradient(circle at 50% ${70-q*40}%,#FFD000,transparent 32%),radial-gradient(circle at ${15+q*70}% 85%,#2E7BFF,transparent 30%)`;
   const z=cl((q-.72)/.28);o.win.style.transform=`scale(${1+z*z*2.2})`;o.win.style.opacity=cl(q*4)*(1-z*.85);o.win.style.transformOrigin='42% 55%'}
- if(o.fx&&FX[o.fx]){const t=FX[o.fx](o,p);if(t&&!(N&&k<N))return t}
+ if(o.fx&&FX[o.fx]){const t=FX[o.fx](o,p);if(t&&(t.own||!(N&&k<N)))return t} // own: the dot belongs to the picture, not the words
  // dot: hop along the words like a bouncing ball
  if(k<0){const f=o.words[0]?.getBoundingClientRect();return f?{x:o.tail?vw()/2:f.left+8,y:o.tail?h/2-cl(-k)*0:f.top-14,s:16}:null}
  if(k>=N){if(o.stop){const s=o.stop.getBoundingClientRect();const fs=parseFloat(getComputedStyle(o.stop).fontSize);return{x:s.left+s.width*.5,y:s.bottom-fs*.2,s:fs*.19}}
   if(o.win&&p>.5)return{x:vw()/2,y:h*.18,s:o.win.style.opacity>0?10:16};
-  const l=o.words[N-1].getBoundingClientRect();return{x:l.right+12,y:l.bottom-l.height*.32,s:12}}
+  const s=fullStop(o.words[N-1]);if(s)return s;const l=o.words[N-1].getBoundingClientRect();return{x:l.right+12,y:l.bottom-l.height*.32,s:12}}
  // one hop per word: it lands on a word just as that word appears
  const ci=Math.min(N-1,Math.floor(k)),fr=k-ci,at=i=>{const e=o.words[i],q=e.getBoundingClientRect();return{x:q.left+q.width/2,y:q.top-e._y*fs0[i]-7,h:q.height}};
  const a=at(ci),z=ci+1<N?at(ci+1):{x:a.x+a.h*.6,y:a.y,h:a.h};
  return{x:a.x+(z.x-a.x)*fr,y:a.y+(z.y-a.y)*fr-4*fr*(1-fr)*Math.min(46,a.h*.75),s:14,hop:Math.max(0,1-Math.min(fr,1-fr)*7)}
 }
+// where the full stop of a line sits, so the dot can land on it
+const pen=document.createElement('canvas').getContext('2d');
+function fullStop(w){const n=w.firstChild,k=w.textContent.length;if(!/\.$/.test(w.textContent)||n.nodeType!==3)return null;
+ const g=document.createRange();g.setStart(n,k-1);g.setEnd(n,k);const r=g.getBoundingClientRect(),cs=getComputedStyle(w),fs=parseFloat(cs.fontSize);
+ pen.font=`${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;return{x:r.left+r.width/2,y:r.bottom-pen.measureText('.').fontBoundingBoxDescent-fs*.06,s:Math.max(11,fs*.21)}}
 const targets=[];
 function plateTarget(c){
  const t78=plateTarget78(c);if(t78!==undefined)return t78;
@@ -175,12 +185,17 @@ function plateTarget(c){
  const y=mode==='chest'?r.top+r.height*.3:mode==='corner'?r.top+4:mode==='top'?r.top-12:mode==='left'?r.top+r.height/2:r.top+r.height/2;
  return{x,y,s}
 }
+const iris=$('#iris');let irisUp=null;
 function arch(c){if(c.dataset.enter==='cut'){c.style.clipPath='none';return null}const r=c.getBoundingClientRect(),h=VH(),w=vw();
  if(c.dataset.enter==='side'){if(r.top>=h||r.top<=0){c.style.clipPath=r.top<=0?'none':'inset(0 0 0 100%)';return null}const q=eio(cl((h-r.top)/h));c.style.clipPath=`inset(0 0 0 ${(1-q)*100}%)`;return q>.02&&q<.98?{x:w*(1-q),y:h*.5,s:16}:null}
- if(r.top>=h){c.style.clipPath='circle(0px at 50% 0px)';return null}
- if(r.top<=0){c.style.clipPath='none';return null}
+ const box=c.querySelector('.wrap');
+ if(r.top>=h||r.top<=0){c.style.clipPath=r.top<=0?'none':'circle(0px at 50% 0px)';if(c.classList.contains('rising')){c.classList.remove('rising');box.style.opacity='';iris.style.display='';if(irisUp===c)irisUp=null}return null}
  const q=eio(cl((h-r.top)/h)),rx=Math.max(1,.8*w*q),ry=Math.max(1,1.45*h*q);
  c.style.clipPath=`ellipse(${rx}px ${ry}px at 50% ${h-r.top}px)`;
+ // the page only exists below its own top edge, so #iris draws the same circle across the whole screen behind it
+ if(!reduce){c.classList.add('rising');iris.style.cssText=`display:block;background:${c.dataset.bg};clip-path:ellipse(${rx}px ${ry}px at 50% 100%)`;irisUp=h-ry<30?c:null;
+  const b=box.getBoundingClientRect(),up=h-r.top-60; // words wait until the circle is past the corners of the text
+  box.style.opacity=up<=0?0:cl((1-(b.width/2/rx)**2-(up/ry)**2)*5)}
  return q>.02&&q<.98?{x:w/2,y:Math.max(70,h-ry),s:16}:null}
 
 let last=performance.now();
@@ -198,7 +213,7 @@ function frame(now){
  // HUD follows whatever is under it
  const at=y=>chunks.find(c=>live(c)&&(()=>{const r=c.getBoundingClientRect();return r.top<=y&&r.bottom>y})());
  const top=at(30),mid=at(h*.5);
- if(top){const R=document.documentElement.style;R.setProperty('--hb',top.dataset.bg);R.setProperty('--hf',top.dataset.fg)}
+ if(top){const R=document.documentElement.style;const L=irisUp?irisUp.dataset:look(top);R.setProperty('--hb',L.bg);R.setProperty('--hf',L.fg)}
  if(mid){cur=chunks.indexOf(mid);if(!saving){$('#who').textContent=mid.dataset.who}$('#crumb').textContent=mid.dataset.crumb}
  fbUpdate(mid);
  if(watching)watchStep(dt);
@@ -213,7 +228,7 @@ function watchStep(dt){
  if(r.bottom<=VH()+4){setWatch(false,true);fb.classList.remove('pulse');void fb.offsetWidth;fb.classList.add('pulse');fb.focus({preventScroll:true});return}
  const sc=scenes.find(o=>o.sec===chunks[cur]);if(sc&&sc.t<sc.dur){const r=sc.sec.getBoundingClientRect();if(Math.abs(r.top)<4)return;scrollBy(0,Math.sign(r.top)*Math.min(Math.abs(r.top),VH()*.6*dt/1000));return}
  const inPlate=chunks[cur]?.classList.contains('plate');
- const th=chunks[cur];if(th&&th.classList.contains('thinking')){const tr=th.querySelector('.think').getBoundingClientRect();if(tr.top<VH()*.45){setWatch(false,true);fb.classList.remove('pulse');void fb.offsetWidth;fb.classList.add('pulse');return}}
+ const th=chunks[cur];if(th&&th.classList.contains('thinking')){const tr=th.querySelector('.think').getBoundingClientRect();if(tr.top<VH()*.45){setWatch(false,true);[fb,th.querySelector('.tgo')].forEach(e=>{e.classList.remove('pulse');void e.offsetWidth;e.classList.add('pulse')});return}}
  scrollBy(0,VH()*(inPlate?.36:.3)*dt/1000)}
 const fb=$('#fnext');let fbKey='',fbGo=null;
 // Next takes you to Try this and Talk about it before it takes you off the page
@@ -234,15 +249,16 @@ function fbUpdate(mid){
  const stop=think?null:nextStop(mid);
  const mode=think||stop?'gate':gate?'gate':nx?'go':'top',dis=!think&&!stop&&gate&&g.disabled;
  const label=think?'We\'ve both guessed. Show me':stop?stop.label:dis?'Say all three lines first':gate?g.textContent:mode==='go'?'Next page':'Back to the start';
- const key=label+mode+mid.dataset.bg;if(key===fbKey)return;
+ const L=look(mid),tg=think&&mid.querySelector('.tgo').getBoundingClientRect(),tucked=tg&&tg.top>60&&tg.bottom<VH()-10; // the same button is already on screen, in the card
+ const key=label+mode+L.bg+tucked;if(key===fbKey)return;
  const changed=fbKey&&fb.textContent!==label;fbKey=key;
- fb.hidden=false;fb.textContent=label;fb.disabled=dis;fb.dataset.mode=mode;
- fb.style.setProperty('--fb',mid.dataset.fg);fb.style.setProperty('--ff',mid.dataset.bg);
+ fb.hidden=!!tucked;fb.textContent=label;fb.dataset.dir=think||dis?'':stop?'down':mode==='top'?'':'on';if(!fb.dataset.dir)delete fb.dataset.dir;fb.disabled=dis;fb.dataset.mode=mode;
+ fb.style.setProperty('--fb',L.fg);fb.style.setProperty('--ff',L.bg);
  if(changed){fb.classList.remove('swap');void fb.offsetWidth;fb.classList.add('swap')}
  fbGo=think?()=>{mid.classList.remove('thinking');fbKey=''}:stop?()=>scrollBy({top:stop.el.getBoundingClientRect().top-92,behavior:reduce?'auto':'smooth'}):mode==='gate'?()=>g.click():mode==='go'?()=>{const t=chunks.slice(i+1).find(c=>live(c)&&c.classList.contains('plate'))||nx;t.scrollIntoView({behavior:reduce?'auto':'smooth'})}:()=>scrollTo({top:0,behavior:reduce?'auto':'smooth'})}
 fb.addEventListener('click',()=>{fb.classList.remove('pulse');fbGo&&fbGo()});
 wb.addEventListener('click',()=>setWatch(!watching));
-$('#crumb').addEventListener('click',()=>setWatch(true));
+$('#crumb').addEventListener('click',()=>$('#open').click());
 const resumeWatch=()=>{if(watchWanted&&!watching)setTimeout(()=>{if(watchWanted)setWatch(true)},1100)};
 document.addEventListener('click',e=>{if(e.target.closest('.next,#fnext'))resumeWatch()});
 ['wheel','touchstart','keydown'].forEach(t=>addEventListener(t,e=>{if(watching&&!(t==='keydown'&&(e.target===wb||e.target===fb)))setWatch(false)},{passive:true}));
@@ -253,7 +269,7 @@ requestAnimationFrame(frame);
 const PARTS=[['Eyes',100,44,'Seeing. Taking in the world. Winking.'],['Mouth',100,64,'Eating, talking. Singing. Kissing.'],['Hands',34,236,'Touching and holding. Wrestling.'],['Heart',110,142,'Pumping blood. And sensing.'],['Pelvis',100,252,'Pee, poo, pleasure, baby-making. Dancing. A lot goes on here.'],['Feet',75,402,'Walking, kicking. Standing up. Leaving, when you need to.']];
 const svgPt=(svg,x,y)=>{const r=svg.getBoundingClientRect(),vb=svg.viewBox.baseVal;return{x:r.left+x/vb.width*r.width,y:r.top+y/vb.height*r.height}};
 const drawSvg=$('#draw'),bos=[...drawSvg.querySelectorAll('.bo')];
-$('#lbls7').innerHTML=PARTS.map(([n,x,y],i)=>`<text class="lbl7" x="${x<100?x-14:x===100?x+44:x+18}" y="${y+5}" text-anchor="${x<100?'end':'start'}">${n.toLowerCase()}</text>`).join('');
+$('#lbls7').innerHTML=PARTS.map(([n,x,y],i)=>`<text class="lbl7" x="${x<100?x-14:n==='Heart'||n==='Pelvis'?176:x+44}" y="${y+5}" text-anchor="${x<100?'end':'start'}">${n.toLowerCase()}</text>`).join('');
 const lbls=[...drawSvg.querySelectorAll('.lbl7')];
 const FX={
  draw(o,p){ // outline draws itself, parts light up, then the camera pushes into the heart
@@ -261,7 +277,6 @@ const FX={
   const l=cl((p-.4)/.3)*PARTS.length;lbls.forEach((t,i)=>t.style.opacity=cl(l-i));
   const z=cl((p-.74)/.26),hx=110,hy=142,h7=$('#heart7');h7.setAttribute('opacity',z>0?1:0);
   drawSvg.style.transformOrigin=`${hx/200*100}% ${hy/420*100}%`;drawSvg.style.transform=`scale(${1+z**2.4*260})`;
-  o.sec.querySelector('.drawtxt').style.opacity=1-z*3;
   if(z>0)return{...svgPt(drawSvg,hx,hy),s:z>.15?0:16};
   if(l>0&&l<PARTS.length+.5){const i=Math.min(PARTS.length-1,Math.floor(l)),pt=svgPt(drawSvg,PARTS[i][1],PARTS[i][2]);return{...pt,s:14}}
   return null},
@@ -276,7 +291,6 @@ const FX={
   const big=Math.hypot(w,h)*1.1;R=R+(big-R)*fill**2;
   bub.style.width=bub.style.height=2*R+'px';bub.style.transform=`translate(${ax-R}px,${ay-R}px) scaleX(${1-dent*.18})`;bub.style.transformOrigin='left center';
   bub.style.background=`rgba(0,168,107,${.32+.68*fill})`;
-  o.sec.querySelector('.bubtxt').style.opacity=1-cl((fill-.3)*3);
   if(g<.15)return{x:ax,y:ay-fh*.1,s:16+g*120};
   if(fill>.2)return{x:D.x,y:D.y,s:0};
   return{x:ax,y:ay-R+(dent*6),s:14}}
@@ -285,7 +299,7 @@ scenes.forEach(o=>{o.fx=o.sec.dataset.fx;if(o.sec.dataset.b)o.b=+o.sec.dataset.b
 
 // page 14: tap a part, say the names, body scan
 const body7=$('#body7'),bsvg=body7.querySelector('svg');let part7=0,scanIdx=-1,scanT=null;
-body7.insertAdjacentHTML('beforeend',PARTS.map(([n,x,y],i)=>`<button type="button" class="hot${n==='Mouth'?' lfar':x<100?' l':''}${n==='Pelvis'||n==='Eyes'?' far':n==='Heart'?' xfar':''}" style="left:${x/2}%;top:${y/4.2}%" aria-pressed="${i===0}"><span>${n}</span></button>`).join(''));
+body7.insertAdjacentHTML('beforeend',PARTS.map(([n,x,y],i)=>`<button type="button" class="hot${n==='Mouth'?' lfar':x<100?' l':''}${n==='Pelvis'||n==='Eyes'?' far':n==='Heart'?' xfar':''}${n==='Eyes'||n==='Mouth'?' sm':''}" style="left:${x/2}%;top:${y/4.2}%" aria-pressed="${i===0}"><span>${n}</span></button>`).join(''));
 const hots=[...body7.querySelectorAll('.hot')];
 function showPart(i){part7=i;hots.forEach((h,j)=>h.setAttribute('aria-pressed',j===i));$('#job7').innerHTML=`<h3>${PARTS[i][0]}</h3><p>${PARTS[i][3]}</p>`}
 hots.forEach((h,i)=>h.addEventListener('click',()=>{stopScan();showPart(i)}));showPart(0);
@@ -293,7 +307,7 @@ const NAMES=['vulva','vagina','clitoris','labia','penis','testicles','scrotum','
 $('#names').innerHTML=NAMES.map(n=>`<button type="button" aria-pressed="false">${n}</button>`).join('');
 $$('#names button').forEach(b=>b.addEventListener('click',()=>{b.setAttribute('aria-pressed','true');const k=$$('#names button[aria-pressed=true]').length;$('#ncount').textContent=k===10?'All ten said out loud. Now say them all again, twice. Laugh it up.':`Said out loud: ${k} of 10`}));
 function stopScan(){clearTimeout(scanT);scanIdx=-1;$('#scan').textContent='Start the body scan';$('#scanmsg').textContent=''}
-function scanStep(){scanIdx++;if(scanIdx>=PARTS.length){stopScan();$('#scanmsg').textContent='Done. Can you feel them all?';return}showPart(scanIdx);$('#scanmsg').textContent=`One slow breath on your ${PARTS[scanIdx][0].toLowerCase()}…`;scanT=setTimeout(scanStep,5500)}
+function scanStep(){scanIdx++;if(scanIdx>=PARTS.length){stopScan();$('#scanmsg').textContent='Done. Can you feel them all?';return}showPart(scanIdx);$('#scanmsg').textContent=`One slow breath on your ${PARTS[scanIdx][0].toLowerCase()}…`;scanT=setTimeout(scanStep,9000)}
 $('#scan').addEventListener('click',()=>{if(scanIdx>=0){stopScan();return}$('#scan').textContent='Stop the scan';scanStep()});
 
 // page 7: four ways bubbles meet
@@ -324,7 +338,9 @@ $('#close').addEventListener('click',shut);addEventListener('keydown',e=>{if(e.k
 $$('.card[data-pg]').forEach(c=>c.addEventListener('click',()=>{const n=chunks.indexOf($(`.chunk[data-page="${c.dataset.pg}"]`));if(n<0)return;idx.hidden=true;unlock(Math.max(reached,n),false);requestAnimationFrame(()=>chunks[n].scrollIntoView())}));
 
 // ---------- conversation pieces: think first, talk cards, sorters, scenarios, question jar
-$$('.think').forEach(t=>{const b=document.createElement('button');b.type='button';b.className='tgo';b.textContent="We've both guessed. Show me";b.addEventListener('click',()=>{t.closest('.plate').classList.remove('thinking');fbKey=''});t.append(b)});
+$$('.think').forEach(t=>{const b=document.createElement('button');b.type='button';b.className='tgo';b.textContent="We've both guessed. Show me";b.addEventListener('click',()=>{t.closest('.plate').classList.remove('thinking');fbKey=''});t.append(b);
+ t.querySelectorAll('.tpick button').forEach(g=>{g.setAttribute('aria-pressed','false');g.addEventListener('click',()=>{if(t.closest('.thinking'))g.setAttribute('aria-pressed',g.getAttribute('aria-pressed')!=='true')})});
+ const ok=t.querySelector('.tpick [data-ok]');if(ok)new MutationObserver((m,o)=>{if(!t.closest('.thinking')){o.disconnect();const mine=[...t.querySelectorAll('.tpick [aria-pressed=true]')],ta=t.querySelector('.ta'),hit=mine.includes(ok);mine.forEach(g=>g!==ok&&YB.mark(g,false));YB.mark(ok,true);t.querySelectorAll('.tpick button').forEach(g=>g.disabled=true);ta.className='ta fb yes';ta.innerHTML=YB.sign(true)+`<span>${hit?'<b>Yes, you got it.</b> ':''}${ta.innerHTML}</span>`}}).observe(t.closest('.plate'),{attributes:true,attributeFilter:['class']})});
 const TK='ybhay-talks',JK='ybhay-jar';let talks={},jar=[];
 try{talks=JSON.parse(localStorage.getItem(TK))||{}}catch(e){}try{jar=JSON.parse(localStorage.getItem(JK))||[]}catch(e){}
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
@@ -340,7 +356,7 @@ $$('.talk').forEach((t,i)=>{const pg=t.closest('[data-page]')?.dataset.page||'x'
  done.addEventListener('click',()=>{talks[pg]=talks[pg]||{};talks[pg][lv]=1;try{localStorage.setItem(TK,JSON.stringify(talks))}catch(e){}mark();tally()});mark()});
 $$('[data-scn]').forEach(s=>{const bs=[...s.querySelectorAll('.opts button')],res=s.querySelector('.res');bs.forEach(b=>b.addEventListener('click',()=>{const ok='ok' in b.dataset;
  if(ok)bs.forEach(x=>x.setAttribute('aria-pressed',x===b));else b.classList.add('out');
- YB.mark(b,ok);res.className='res '+(ok?'yes':'no');res.innerHTML=YB.sign(ok)+`<span><b>${ok?'Yes.':'Try again.'}</b> ${b.dataset.r}</span>`}))});
+ YB.mark(b,ok);res.className='res '+(ok?'yes':'no');res.innerHTML=YB.sign(ok)+`<span><b>${ok?'Yes, you got it.':'Try again.'}</b> ${b.dataset.r}</span>`}))});
 function drawJar(){$('#jarl').innerHTML=jar.map((q,i)=>`<p><span>${esc(q)}</span><button type="button" data-i="${i}">Answered</button></p>`).join('');
  $$('#jarl button').forEach(b=>b.addEventListener('click',()=>{jar.splice(+b.dataset.i,1);saveJar()}));
  const l=$('#jarlist24');if(l)l.innerHTML=jar.length?jar.map(q=>`<p>${esc(q)}</p>`).join(''):'<p>Nothing in the jar. Add one with the jar button at the bottom of the screen.</p>';tally()}
@@ -355,5 +371,7 @@ $('#sosx').addEventListener('click',()=>{$('#sos').hidden=true;$('#helpbtn').foc
 window.YB={FX,targets,cl,eio,vw,VH,svgPt,D,$,$$,store,live,chunks,unlock,freeze:false};
 // a tick or a cross on the corner of an answer
 YB.sign=ok=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ok?'M6 12.500 L10.500 17 L18 8':'M7.500 7.500 L16.500 16.500 M16.500 7.500 L7.500 16.500'}"/></svg>`;
+// the bar every right-or-wrong answer uses: tick or cross, then the reason
+YB.bar=(el,ok,why='')=>{el.className='fb '+(ok?'yes':'no');el.innerHTML=YB.sign(ok)+`<span><b>${ok?'Yes, you got it.':'Try again.'}</b> ${why}</span>`};
 YB.mark=(b,ok)=>{b.querySelector('.mk')?.remove();b.setAttribute('aria-label',`${b.textContent}, ${ok?'yes':'not this one'}`);b.insertAdjacentHTML('beforeend',`<span class="mk ${ok?'ok':'no'}" aria-hidden="true">${YB.sign(ok)}</span>`)};
 }

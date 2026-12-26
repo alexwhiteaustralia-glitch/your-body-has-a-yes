@@ -1,0 +1,269 @@
+/* Layout pass, last in the cascade. Shared spacing and alignment first, then single pages.
+   "Laptop" below means at least 960px wide and taller than a phone held sideways. */
+
+/* ---------- shared ---------- */
+.plate h2,.plate h3,.inter .kar,.dq,.tq{text-wrap:balance}
+.plate p,.plate li{text-wrap:pretty}
+.plate h3{line-height:1.15;margin-bottom:8px}
+
+/* guess first: the button sits under the question, never on top of it */
+.think{margin-bottom:22px!important}
+.think .tl{opacity:1}
+.think .tgo{position:static;display:block;margin:16px 0 0;border-radius:999px;padding:12px 22px;box-shadow:none}
+.think .tgo.pulse{animation:pulse .9s ease 3}
+
+/* a rule only when something sits under it */
+.pause:not(:has(>:not(.next))){border:0;margin:0!important;padding:0!important}
+
+/* Try this and Talk about it start on the same line */
+.pause>h3,.talk .hd{min-height:42px;display:flex;align-items:center;margin:0 0 6px}
+.talk .hd{gap:8px 14px}
+.talk .lv button,.nos .btn,.goods button,.chr .btn,.pause .say button{margin:0}
+.talk .lv{gap:8px}
+.talk .lv button{min-height:42px;padding:5px 16px}
+.talk .first{opacity:1}
+.talk .done{min-height:44px!important;padding:6px 18px!important;margin-right:8px}
+.nos,.goods{gap:10px}
+
+/* card games: a line in poster type, a flat picture, big answers, the reply beside Next one */
+.sort{position:relative;display:grid;grid-template-columns:minmax(0,1fr)}
+.sort .dq{margin:0!important;padding:20px 84px 10px 24px;display:flex;align-items:center;line-height:1.12}
+.sort.t1 .dq{font-size:clamp(28px,3vw,42px);min-height:2.6em}
+.sort.t2 .dq{font-size:clamp(23px,2.1vw,30px);min-height:3.3em}
+.sort.t3 .dq{font-size:clamp(20px,1.7vw,24px);min-height:4.4em}
+.dct{position:absolute;right:18px;top:18px;font-size:15px;line-height:1.4;font-variant-numeric:tabular-nums;opacity:.85}
+.dst{background:none;max-height:min(30vh,230px)}
+.dcard{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 14px;align-items:center;padding:14px 20px 20px}
+.dcard .op{grid-column:1/-1;gap:10px}
+.sort .op button{flex:1 1 auto;min-height:52px;font-size:17px;padding:6px 12px}
+.sort .fb{min-height:80px;margin-top:14px!important}
+.sort .fb:empty{background:none}
+.dnav{margin:14px 0 0}
+@media (prefers-reduced-motion:no-preference){
+ .g1{animation:glow 1.6s infinite alternate ease-in-out}.g2{animation:glow 1.6s .25s infinite alternate ease-in-out}
+ .beat{animation:beat .62s infinite}.gigl{animation:gigl .9s infinite}.pinch{animation:pinch 1.5s infinite alternate ease-in-out}
+ .clampT{animation:clampT 1.5s infinite alternate ease-in-out}.clampB{animation:clampB 1.5s infinite alternate ease-in-out}
+ .shrk{animation:shrk 3.2s infinite cubic-bezier(.5,0,.2,1)}.swt{animation:swt 1.35s infinite ease-in}
+ .inch{animation:inch 1.8s infinite ease-in-out}.inch.bk{animation-name:inchb}.wavr{animation:wavr 2.6s infinite ease-in-out}
+ .roll{animation:roll 1.5s cubic-bezier(.45,.1,.5,1) both}.cool{animation:cool 1.6s ease-out both}
+}
+@media (prefers-reduced-motion:reduce){.shrk{transform:scale(.5)}.cool{opacity:.15}.stmp{transform:rotate(-4deg)}}
+@keyframes glow{from{transform:scale(.86)}to{transform:scale(1.12)}}
+@keyframes beat{0%,45%,100%{transform:scale(1)}12%{transform:scale(1.2)}30%{transform:scale(1.14)}20%{transform:scale(1)}}
+@keyframes gigl{0%,50%,100%{transform:none}8%,28%{transform:translate(-4px,-5px) rotate(-4deg)}18%,38%{transform:translate(4px,-2px)}}
+@keyframes pinch{to{transform:scale(1.1,.72)}}@keyframes clampT{to{transform:translateY(5px)}}@keyframes clampB{to{transform:translateY(-5px)}}
+@keyframes shrk{0%{transform:scale(1)}55%,85%{transform:scale(.36)}100%{transform:scale(1)}}
+@keyframes swt{0%{transform:translateY(-14px);opacity:0}30%{opacity:1}100%{transform:translateY(30px);opacity:0}}
+@keyframes inch{0%,100%{transform:none}55%{transform:translateX(26px)}}@keyframes inchb{0%,100%{transform:none}55%{transform:translateX(-26px)}}
+@keyframes wavr{0%,100%{transform:translateX(-80px)}50%{transform:translateX(100px)}}
+@keyframes roll{0%{transform:translate(-326px,0)}38%{transform:translate(-206px,-6px)}52%{transform:translate(-164px,-52px)}66%{transform:translate(-110px,-6px)}100%{transform:none}}
+@keyframes cool{from{opacity:.6}to{opacity:0;transform:scale(1.02)}}
+.g1,.g2,.cool{transform-box:fill-box;transform-origin:center}
+
+/* spot the edits: whose photo */
+.photo15 .cp{min-height:0;padding-bottom:10px}
+#who15{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:#DDD3C2;border-radius:999px;padding:4px}
+#who15 button{border:0;background:none;color:#141213;border-radius:999px;min-height:40px;font-weight:600;font-size:16px}
+#who15 button[aria-pressed=true]{background:#141213;color:#F4EDE1}
+#spot[data-who=sam] .hd i{background:#FFB000}
+#spotsay{min-height:5.6em}#spotsay strong{display:block;margin-top:6px}
+
+/* tug scene */
+#straps{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke-linecap:round}
+.tugger{position:absolute;text-align:center}.tugger svg{display:block;width:100%;height:auto;overflow:visible}
+.tugger b,#youlbl{font:400 clamp(17px,2vw,28px)/1.1 "Archivo Black",sans-serif;white-space:nowrap}
+.tugger b{position:absolute;left:50%;top:100%;margin-top:12px;translate:-50% 0}
+#youlbl{position:absolute;color:#F4EDE1;translate:-50% 0}
+
+/* the circle that brings a page in */
+#iris{display:none;position:fixed;inset:0;z-index:2;pointer-events:none}
+.plate.rising{z-index:3}
+
+/* what would you do: room for the reply only once there is one */
+.scn .res:empty{display:none}
+
+/* top and bottom bars */
+#watch{right:138px}
+#turn{gap:4px}#turn b{margin-right:6px}#jarn:empty{margin:0}
+#fnext[data-dir]::after{content:"";display:inline-block;width:.5em;height:.5em;margin-left:.6em;border:solid currentColor;border-width:0 2.5px 2.5px 0;vertical-align:.12em}
+#fnext[data-dir=on]::after{transform:rotate(-45deg)}
+#fnext[data-dir=down]::after{transform:rotate(45deg);vertical-align:.25em}
+
+/* scenes that fill with the next page's colour take its text colour too */
+.scene .wrap{transition:color .4s}
+.scene.filled .fig8 .bo{stroke:#141213}
+
+/* ---------- pages ---------- */
+.fig b:empty::before{opacity:.7}
+.stat{margin:0 0 16px}
+.tips p:last-child:nth-child(odd){grid-column:1/-1}
+.bmap .msub{font-size:16.5px}
+.hot.sm{width:26px;height:26px;margin:-13px 0 0 -13px}
+.hot.sm span{top:1px}.hot.sm.far span{left:80px}.hot.sm.lfar span{left:auto;right:80px}
+.hot.far:not(.sm) span,.hot.xfar span{left:118px}
+.hot.far::before,.hot.xfar::before,.hot.lfar::before{content:"";position:absolute;top:50%;height:2px;margin-top:-1px;background:rgba(244,237,225,.6)}
+.hot.far::before,.hot.xfar::before{left:100%;width:66px}.hot.sm.far::before{width:48px}
+.hot.lfar::before{right:100%;width:48px}
+.duo2{display:grid;gap:14px}
+
+@media (min-width:760px){
+ .inter .wrap,#intro .wrap,.drawtxt .wrap,[data-fx=strike] .wrap{width:min(1160px,100% - 80px)}
+ .inter[data-side] .stick>.wrap{margin-left:max(40px,(100vw - 1160px)/2);width:min(44vw,560px)}
+ .plate .wrap>.wide{grid-column:1/-1}
+ .duo2{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:16px;margin-top:22px}
+ .duo2>*{margin:0!important}
+ [data-page="24"] .wrap>.fx{grid-row:1/span 5}
+ [data-page="24"] .famx{grid-column:2!important;grid-row:6/span 20}
+}
+
+@media (min-width:960px){
+ .plate .wrap>.pause:not(:has(>h3))>.talk{grid-column:1/-1}
+ .fig svg{max-height:200px}
+}
+
+/* ---------- laptop ---------- */
+@media (min-width:960px) and (min-height:521px){
+ .plate{padding-top:88px}
+ [data-page="12"] .wrap>.fx{align-self:center}
+ .sort.wide{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);grid-template-areas:"pic line" "pic card"}
+ .sort.wide .dst{grid-area:pic;height:100%;max-height:none}.sort.wide .dq{grid-area:line}.sort.wide .dcard{grid-area:card}
+ #sw10{bottom:20svh!important}
+}
+
+/* ---------- type scale: title, lead, body ---------- */
+.plate{--lead:20px}
+.plate h2+p:not(.who),.think .ta{font-size:var(--lead);line-height:1.45;text-wrap:pretty}
+.plate h2+p:not(.who){margin-bottom:.8em}
+@media (min-width:960px) and (min-height:521px){
+ .plate{--lead:clamp(22px,1.75vw,26px);font-size:19px;line-height:1.55}
+ .think .tq{font-size:clamp(24px,2vw,30px)}
+ .think{padding:24px 28px}
+}
+[data-page="1"] h2+p{font-weight:600}
+[data-page="1"] #touch{margin:8px 0 18px}
+.glm{transform-box:fill-box;transform-origin:center}
+@media (prefers-reduced-motion:no-preference){.wv{stroke-dasharray:1;animation:wv 1.1s ease-out both}@keyframes wv{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}}
+
+/* you are here */
+#youhere,.yh{fill:#FFE14D;font-family:"Archivo Black",sans-serif}#youhere{font-size:43px}
+#loop9 .yh text{font-size:25px}
+
+/* lights on: switches are dark until they're flicked */
+.board .sw{background:#2A2320;color:#F4EDE1;border-color:#2A2320;transition:background-color .2s,color .2s,box-shadow .3s}
+.board .sw i{background:#5E524A}.board .sw i::after{background:#C9BCAE}
+.board .sw[aria-pressed=true]{background:#FFF8D6;color:#141213;border-color:#FFF8D6;box-shadow:0 0 0 3px #FFF8D6,0 0 34px 8px #FFF3B0}
+.board .sw[aria-pressed=true] i{background:#141213}
+#swinfo{min-height:7.4em}
+
+@media (max-height:520px){
+ #loopsvg{width:min(52vh,30vw)!important;top:46%!important;right:11vw!important}
+ #loopl>text{font-size:32px}
+ .tugger b{margin-top:5px}
+}
+@media (max-height:520px){.sort .op button{font-size:16px;padding:6px 8px;min-height:46px}}
+/* page 15: guesses inside the opening question */
+.tpick{display:flex;flex-wrap:wrap;gap:12px;margin:16px 0 0}
+.tpick button{position:relative;font-family:"Archivo Black",sans-serif;font-size:clamp(20px,1.8vw,26px);color:inherit;background:transparent;border:2px solid currentColor;border-radius:999px;padding:10px 24px;min-height:52px;opacity:1}
+.tpick button[aria-pressed=true]{background:var(--pb);color:var(--pf);border-color:var(--pb)}
+.think .tpick+.ta{margin-top:16px}
+#holes{background:rgba(255,255,255,.55);margin:18px 0 0}#holes>p:first-child{margin:0}
+@media (max-height:520px){.tpick{gap:8px}.tpick button{font-size:17px;padding:8px 14px;min-height:44px}}
+@media (min-width:700px){#holes .opts{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.plate:not(.thinking) .think .cupa{display:flex;align-items:center;gap:20px;margin-top:14px}
+.cups{flex:none;width:132px;height:auto;background:#FFF7F1;border-radius:14px;padding:10px 12px}
+/* page 16: play is the main button, the four parts sit beside it */
+.phs{align-items:center;gap:10px}
+.phs .playc{display:inline-flex;align-items:center;gap:12px;background:#FF5A36;color:#141213;margin:0 14px 0 0}.cyc .playc svg{width:18px;height:18px}
+
+/* body maps: labels switch on the drawing, one tidy panel for the word game */
+.lblsw{position:absolute;top:10px;right:10px;z-index:1;display:inline-flex;align-items:center;gap:10px;border:0;background:none;color:#141213;font-size:16px;font-weight:600;min-height:44px;padding:0 6px}
+.lblsw[hidden]{display:none}
+.lblsw i{width:44px;height:26px;border-radius:999px;background:#8A8280;position:relative;transition:background .15s}
+.lblsw i::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .15s}
+.lblsw[aria-checked=true] i{background:#00804F}.lblsw[aria-checked=true] i::after{transform:translateX(18px)}
+.game{background:#141213;color:#F4EDE1;border-radius:20px;padding:18px 20px 20px;margin:14px 0 0}
+.game .gword{font:400 clamp(20px,1.6vw,24px)/1.2 "Archivo Black",sans-serif;margin:0 0 4px}
+.game.on .gword{font-size:clamp(26px,2.3vw,34px);color:#FFE14D}.gword span{color:#F4EDE1}
+.game .ghow{margin:0 0 14px;font-size:17px}
+.gbtn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.gbtn button{margin:0!important;width:100%}
+.game .go{background:#FFE14D;color:#141213}
+
+/* ---------- one set of button sizes ----------
+   L: does something. M: picks one of a few. S: small and beside text. Boxes with a sentence in them keep their own shape. */
+.plate{--L:52px;--M:46px;--S:44px;--Lf:18px;--Mf:18px;--Sf:16px}
+@media (max-height:520px){.plate{--L:46px;--M:44px;--Lf:17px;--Mf:16px;--Sf:15px}}
+.plate :is(.btn,.go,.next,.wipeall,.tgo,.playc):not(.done,.skip){min-height:var(--L)!important;padding:8px 24px!important;font-family:Newsreader,serif;font-size:var(--Lf)!important;font-weight:600;line-height:1.2;border-radius:999px;border-width:2px}
+.plate :is(.tgo,.playc){border:2px solid transparent}
+.plate :is(.chips,.names,.goods,.tabs,.seg,.modes,.crit,.voxs,.phs,.airb)>button:not(.playc,.btn,.go){min-height:var(--M)!important;padding:6px 16px!important;font-size:var(--Mf)!important;font-weight:600;line-height:1.2}
+.plate :is(.lv button,.done,.dnx,.duo button,.qpick button){min-height:var(--S)!important;padding:6px 18px!important;font-size:var(--Sf)!important;font-weight:600;line-height:1.2}
+.plate .sort .op button{font-size:var(--Mf)}
+
+/* page 18: the wheel. Room for the longest reason is held open so nothing jumps */
+.spin #why18{font:400 var(--Lf)/1.4 Newsreader,serif;min-height:8.6em}
+.spin #why18 b{display:block;font:400 22px/1.2 "Archivo Black",sans-serif;margin:0 0 4px}
+#wheel18 text{font-size:14px}
+.plate .spin .btn{background:#FFE14D;color:#141213;border-color:#FFE14D}
+@media (max-height:520px) and (min-width:600px){.pair18:has(.spin){grid-template-columns:minmax(0,1fr)}.spin svg{max-height:66vh}}
+
+/* the page is set to a dark colour scheme, so browsers type in white unless told otherwise: every light field says dark, out loud */
+#shrink textarea,.hb input,.addrow input,#jar textarea{color:#141213;caret-color:#141213;color-scheme:light}
+#shrink textarea::placeholder,.hb input::placeholder,.addrow input::placeholder,#jar textarea::placeholder{color:#5C5550;opacity:1}
+#about{caret-color:currentColor}#about::placeholder{color:currentColor;opacity:.72}
+.addrow{gap:18px!important}.addrow input{min-height:var(--L)}
+
+/* page 20: two friends on the bridge */
+#bridge .dst{max-height:min(38vh,300px)}
+@media (max-height:520px){#bridge .dst{max-height:54vh}}
+@media (prefers-reduced-motion:no-preference){
+ .fig.wave .a2{animation:hiya .34s 5 alternate ease-in-out}.fig.out .up{animation:wobl .3s 4 alternate ease-in-out;transform-origin:0 -40px}
+ .fig.walk .l1{animation:stp .19s infinite alternate linear}.fig.walk .l2{animation:stp .19s infinite alternate-reverse linear}
+}
+@keyframes hiya{from{transform:rotate(-14deg)}to{transform:rotate(16deg)}}
+@keyframes wobl{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+@keyframes stp{from{transform:rotate(-20deg)}to{transform:rotate(20deg)}}
+
+/* page 19: the door */
+.dgame{border-radius:22px;overflow:hidden;background:#141213;color:#F4EDE1;margin:0 0 16px}
+.dgame svg{display:block;width:100%;height:auto;cursor:pointer}
+#doorsvg text{font-family:"Archivo Black",sans-serif;text-anchor:middle}#dknock text{font-size:28px;fill:#D62D20}
+#dleaf{transform-origin:146px 152px;transition:transform .6s cubic-bezier(.4,0,.2,1)}#doorsvg.open #dleaf{transform:skewY(7deg) scaleX(.2)}
+#dhang{transform-origin:302px 140px}
+.dpan{padding:16px 20px 20px;min-height:226px}
+.dpan p{margin:0}.dpan .dwho{font-size:16px;font-style:italic}
+.dpan .dsay{font:400 clamp(20px,1.6vw,24px)/1.25 "Archivo Black",sans-serif;margin:2px 0 14px}
+.dsay b{display:block;font:400 19px/1.45 Newsreader,serif;margin-top:8px}
+.dbt{display:flex;flex-wrap:wrap;gap:10px}.dbt button{margin:0!important}.dbt .go{background:#FFE14D;color:#141213}
+@media (prefers-reduced-motion:no-preference){
+ #dhang.swing{animation:swg 1.3s ease-out}#dleaf.thud{animation:thd .2s 3 linear}#dknock.pop{animation:kpop 1.2s ease-out}
+}
+@media (prefers-reduced-motion:reduce){#dknock.pop{opacity:1}}
+@keyframes swg{0%{transform:rotate(24deg)}25%{transform:rotate(-15deg)}50%{transform:rotate(8deg)}75%{transform:rotate(-4deg)}100%{transform:none}}
+@keyframes thd{50%{transform:translate(-3px,1px)}}@keyframes kpop{0%{opacity:0}12%,70%{opacity:1}100%{opacity:0}}
+@media (max-height:520px){.dgame svg{max-height:62vh}.dpan{min-height:200px;padding:12px 16px 16px}}
+
+/* page 20: house of cards and the road trip */
+.duo svg{max-height:none}.duo p{min-height:2.9em}
+.duo .alt{background:none;border:2px solid currentColor;color:inherit;margin-left:8px}
+@media (max-height:520px){.duo svg{max-height:58vh}}
+#trip .view{background:#8FD3FF;color:#141213}
+#trip .view svg{display:block;width:100%;height:auto;margin-top:-26px;overflow:hidden}
+#trip .view text{font:400 18px "Archivo Black",sans-serif;text-anchor:middle}
+#trip .dq{position:relative;z-index:1;width:fit-content;max-width:calc(100% - 40px);min-height:4.3em;display:flex;align-items:center;margin:16px 20px 0!important;padding:12px 20px;font-size:clamp(20px,1.7vw,25px);line-height:1.15;background:#FFE14D;border:4px solid #141213;border-radius:12px;box-shadow:inset 0 0 0 4px #FFE14D,inset 0 0 0 6px #141213}
+#trip .dq::after{content:"";position:absolute;right:34px;top:100%;width:10px;height:70px;background:#141213;z-index:-1}
+#trip .tmap{display:block;width:100%;height:auto;background:#141213;padding:8px 12px 0}
+#trip .dcard{padding-top:8px}#trip .op[hidden]{display:none}#trip.fin .fb{background:rgba(255,255,255,.12)}
+@media (prefers-reduced-motion:no-preference){
+ #trip .dq.in{animation:sgn .5s .25s cubic-bezier(.3,1.4,.5,1) both}#trip.go .whl{animation:spinw .45s infinite linear}
+ #trip .drop{animation:drp .5s cubic-bezier(.3,1.5,.5,1) both}#trip .pop{animation:hmpup .3s ease-out both;transform-origin:235px 182px}
+}
+@keyframes sgn{from{transform:translateX(60px);opacity:0}}@keyframes spinw{to{transform:rotate(360deg)}}
+@keyframes drp{from{transform:translateY(-150px)}}@keyframes hmpup{from{transform:scaleY(0)}}
+@media (max-height:520px){#trip .dq{min-height:3.4em;font-size:18px}#trip .view svg{margin-top:-20px}}
+
+/* right or wrong: the same bar everywhere */
+.fb:is(.yes,.no){display:flex;gap:10px;align-items:center;margin:14px 0 0!important;padding:10px 14px;min-height:56px;border-radius:12px;font-size:17px!important;line-height:1.35!important;font-style:normal;color:#fff}
+.fb.yes{background:#00804F}.fb.no{background:#C4281C}.fb[hidden],.fb:not(.sort *):empty{display:none!important}
+.fb:is(.yes,.no) svg{flex:none;width:30px;height:30px;fill:none;stroke:#fff;stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round}
+.fb b{font-family:"Archivo Black",sans-serif;font-weight:400;font-size:18px}.goods .fb{flex-basis:100%}
+.game .fb{margin:0 0 14px!important}.mapwrap.hide svg.bmap{cursor:pointer}
+.plate:not(.thinking) .think .ta.fb{display:flex}

@@ -4,55 +4,98 @@
 const {$,$$}=window.YB,{shape}=window.YBbody,O='#141213',calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const ink=(s,w=4)=>`<g fill="none" stroke="${O}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round">${s}</g>`;
 
-/* ---------- sorting decks: one card at a time, and a picture that answers back ---------- */
-// each stage gets the index of the right answer, or -1 while the card is waiting
-const FACE=(x,y,inner)=>`<path d="M${x-46} ${y-12} C${x-46} ${y-66} ${x+46} ${y-66} ${x+46} ${y-12} C${x+46} ${y+38} ${x+24} ${y+58} ${x} ${y+58} C${x-24} ${y+58} ${x-46} ${y+38} ${x-46} ${y-12}Z" fill="#C98A5E"/><path d="M${x-50} ${y-14} C${x-56} ${y-74} ${x+56} ${y-74} ${x+50} ${y-14} C${x+34} ${y-40} ${x-10} ${y-26} ${x-20} ${y-42} C${x-26} ${y-28} ${x-40} ${y-26} ${x-50} ${y-14}Z" fill="#2A1B17"/>${inner}`;
+/* ---------- sorting decks: a line in big type, and a picture that answers back ---------- */
+// One picture language for every deck: the coral dot is you, the cream dot is someone else. Flat shapes, no outlines.
+// Each stage gets the index of the right answer (-1 while the card is waiting) and the number of the card.
+// Anything with class mv slides from where it was to where the answer puts it.
+const YOU='#FF5A36',ELSE='#F4EDE1',DIM='#4A4345',c=(x,y,r,f,a='')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${a}/>`,
+ mv=(x,y,inner,extra='')=>`<g class="mv" style="transform:translate(${x}px,${y}px) ${extra||'scale(1)'}">${inner}</g>`,
+ type=(x,y,z,t,f=ELSE,a='middle')=>`<text x="${x}" y="${y}" font-size="${z}" text-anchor="${a}" class="tx" style="fill:${f};text-anchor:${a}">${t}</text>`;
+// page 8: the dot has the feeling the card names
+const FEEL=[
+ ()=>`${c(0,0,50,'#FFB000','class="g2" opacity=".28"')}${c(0,0,42,'#FF8A3D','class="g1" opacity=".6"')}`+c(0,0,34,YOU),
+ ()=>`<g class="pinch"><ellipse rx="42" ry="20" fill="${YOU}"/></g><g class="clampT"><rect x="-50" y="-40" width="100" height="14" rx="7" fill="#8FD3FF"/></g><g class="clampB"><rect x="-50" y="26" width="100" height="14" rx="7" fill="#8FD3FF"/></g>`,
+ ()=>`<g class="beat">${c(0,0,34,YOU)}</g>`,()=>`<g class="gigl">${c(0,0,34,YOU)}</g>`,
+ ()=>`${c(0,0,33,'none',`stroke="${DIM}" stroke-width="2.500"`)}<g class="shrk">${c(0,0,34,YOU)}</g>`,
+ ()=>c(0,0,34,YOU)+[[-30,-12],[2,30],[31,-4]].map(([x,y],i)=>c(x,y+10,6,'#8FD3FF',`class="swt" style="animation-delay:${i*.45}s"`)).join(''),
+ ()=>`<g class="inch">${c(0,0,34,YOU)}</g>`,()=>`<g class="inch bk">${c(0,0,34,YOU)}</g>`];
+// page 11: flat heads for the six moments. look = where the pupils point, mouth = a path or a name
+const MO={flat:'M-13 27 H13',sad:'M-13 31 Q0 20 13 31',grin:'M-16 22 Q0 40 16 22',wob:'M-15 28 q5 -6 10 0 t10 0 t10 0'};
+const face=(x,y,z,o={})=>{const {skin='#C98A5E',hair='#2A1B17',cut='short',look=[0,0],lid=0,brow=0,mouth='flat',hot=0,rot=0,over=''}=o;
+ return mv(x,y,`<g>${cut==='long'?`<path d="M-52 50 C-60 -20 -50 -62 0 -62 C50 -62 60 -20 52 50Z" fill="${hair}"/>`:''}<path d="M-42 -10 C-42 -60 42 -60 42 -10 C42 34 24 52 0 52 C-24 52 -42 34 -42 -10Z" fill="${skin}"/>
+ ${cut==='curl'?[[-36,-32],[-20,-48],[0,-54],[20,-48],[36,-32]].map(([a,b])=>c(a,b,17,hair)).join(''):`<path d="M-46 -6 C-52 -66 52 -66 46 -6 C38 -26 14 -30 -6 -34 C-18 -26 -38 -24 -46 -6Z" fill="${hair}"/>`}
+ ${hot?[-27,27].map(a=>`<ellipse class="${hot>1?'cool':''}" cx="${a}" cy="14" rx="12" ry="9" fill="#FF3B1F" opacity="${hot>1?0:.75}"/>`).join(''):''}
+ ${[-16,16].map((a,i)=>lid?`<path d="M${a-8} 0 q8 ${lid>1?-8:6} 16 0" fill="none" stroke="#141213" stroke-width="4" stroke-linecap="round"/>`:`<circle cx="${a}" cy="0" r="9.500" fill="#fff"/><circle cx="${a+look[0]*5}" cy="${look[1]*5}" r="4.500" fill="#141213"/>`).join('')}
+ ${brow?`<path d="M-25 ${-14-(brow>0?-2:5)} L-9 ${-14-(brow>0?6:0)} M25 ${-14-(brow>0?-2:5)} L9 ${-14-(brow>0?6:0)}" stroke="#141213" stroke-width="4" stroke-linecap="round"/>`:''}
+ ${mouth==='open'?'<ellipse cx="0" cy="29" rx="11" ry="13" fill="#5E1220"/><path d="M-8 22 h16" stroke="#fff" stroke-width="4"/>':mouth==='laugh'?'<path d="M-18 20 H18 Q16 42 0 42 T-18 20Z" fill="#5E1220"/><path d="M-16 21 H16 V26 H-16Z" fill="#fff"/>':`<path d="${MO[mouth]}" fill="none" stroke="#141213" stroke-width="4.500" stroke-linecap="round"/>`}${over}</g>`,`rotate(${rot}deg) scale(${z})`)};
+const tee=(x,y,w,f)=>`<path d="M${x-w} 212 V${y+22} Q${x-w} ${y} ${x-w+24} ${y} H${x+w-24} Q${x+w} ${y} ${x+w} ${y+22} V212Z" fill="${f}"/>`;
+// shame: a heavy scribble that hangs over you, and shrinks once somebody else knows
+const gloom=(x,y,z)=>mv(x,y,'<path class="glm" d="M-58 14 C-74 -14 -38 -36 -22 -22 C-10 -46 34 -42 36 -20 C62 -30 74 4 54 16 C44 32 -44 32 -58 14Z" fill="#6B5A78"/><path class="glm" d="M-40 4 q14 -18 26 0 t26 0 t26 0" fill="none" stroke="#3B2F45" stroke-width="6" stroke-linecap="round"/>',`scale(${z})`);
+const SKIN2='#8A5638',SKIN3='#F0C3A0';
+const MOMENT=[
+ // face down in front of everyone. The eyes in the dark are the class; when it passes, they've gone back to their own business
+ on=>{const eyes=[[40,30],[100,20],[160,34],[222,20],[284,32],[346,20],[408,32]].map(([x,y],i)=>on&&i!==3?`<path d="M${x-14} ${y} q7 5 14 0 M${x+6} ${y} q7 5 14 0" fill="none" stroke="#6F666A" stroke-width="4" stroke-linecap="round"/>`:[-7,13].map(d=>c(x+d,y,9.5,'#F4EDE1')+c(x+d+(240-x)/60,y+4,4,'#141213')).join('')).join('');
+  return`${eyes}<path d="M-200 190 H680 V212 H-200Z" fill="#3A3436"/><path d="M196 150 H300 Q326 150 326 168 V190 H196Z" fill="#8FD3FF"/><path d="M312 178 L372 172 L384 112" fill="none" stroke="#3D57A8" stroke-width="25" stroke-linejoin="round" stroke-linecap="round"/><path d="M384 112 L386 92" stroke="#F4EDE1" stroke-width="17" stroke-linecap="round"/>${mv(on?440:424,on?181:88,'<path d="M-20 8 H22 Q22 -4 8 -5 L-4 -16 H-20Z" fill="#FFE14D"/><path d="M-20 8 H22" stroke="#F4EDE1" stroke-width="5"/>',on?'rotate(0deg)':'rotate(38deg)')}
+  <path d="M206 176 L122 186" stroke="#C98A5E" stroke-width="17" stroke-linecap="round"/>${face(166,136,1,on?{lid:2,mouth:'laugh',hot:2,rot:-6}:{look:[0,-1],mouth:'wob',hot:1,brow:1,rot:-12})}`},
+ // the least convincing innocent face in the house
+ on=>{const smear='<path d="M-24 24 C-30 12 -12 14 -4 17 C6 12 28 10 25 26 C28 40 12 44 0 41 C-14 46 -30 40 -24 24Z" fill="#4A2412"/><circle cx="-31" cy="18" r="4" fill="#4A2412"/><circle cx="30" cy="8" r="5" fill="#4A2412"/><circle cx="16" cy="47" r="4" fill="#4A2412"/>';
+  const bar='<g transform="rotate(-8)"><rect x="-19" y="-30" width="38" height="34" fill="#4A2412"/><path d="M0 -30 V4 M-19 -14 H19" stroke="#6E3B20" stroke-width="3"/><path d="M-23 -4 L-14 -10 L-5 -4 L5 -10 L14 -4 L23 -10 V38 H-23Z" fill="#8E5BD6"/><path d="M-23 12 H23" stroke="#FFE14D" stroke-width="8"/></g>';
+  return`${tee(150,164,76,'#00B3B3')}${mv(150,104,'<g></g>')}${face(150,104,1.28,on?{look:[1,.2],brow:1,mouth:'grin'}:{look:[-1,-.8],brow:1,over:smear+'<path d="M-9 30 q9 -7 18 0" fill="none" stroke="#F4EDE1" stroke-width="3.500" stroke-linecap="round"/>'})}
+  ${on?'':'<path d="M186 186 h30 v26 h-30Z" fill="#008C8C"/><g transform="translate(202 186) rotate(12)"><path d="M-12 8 V-22 L-6 -28 L0 -22 L6 -28 L12 -22 V8Z" fill="#8E5BD6"/><path d="M-12 -8 H12" stroke="#FFE14D" stroke-width="6"/></g>'}
+  ${tee(376,186,52,'#FF8FC7')}${face(376,138,.98,{skin:'#C98A5E',cut:'curl',...(on?{look:[-1,.4],mouth:'laugh'}:{look:[-1,0],brow:-1,mouth:'flat'})})}${mv(on?272:272,on?164:290,bar,'rotate(0deg)')}`},
+ // everyone else, as far as you can tell. Then the bubbles show what they're all thinking
+ on=>`${[[62,SKIN3,'long','#7A3B1E'],[152,SKIN2,'curl','#1E1412'],[328,'#D9A277','short','#5A3A22'],[418,SKIN2,'long','#1E1412']].map(([x,skin,cut,hair],i)=>tee(x,184,38,['#8FD3FF','#FFE14D','#9EE6C9','#FF8FC7'][i])+face(x,146,.7,{skin,cut,hair,...(on?{look:[i<2?-.6:.6,-1],brow:1,mouth:'wob'}:{lid:2,mouth:'grin'})})+(on?`${c(x-6,94,4,'#fff')}${c(x-2,82,6,'#fff')}<ellipse cx="${x}" cy="48" rx="35" ry="26" fill="#fff"/>${type(x,60,33,'?','#6B5A78')}`:'')).join('')}
+  ${tee(240,186,46,YOU)}${face(240,140,.92,on?{look:[-1,-.6],mouth:'grin'}:{look:[-.7,.9],brow:1,mouth:'sad',hot:1})}${gloom(240,on?70:52,on?.34:1.05)}`,
+ // a perfectly good sentence, and then that
+ on=>`${tee(108,176,66,'#9EE6C9')}${face(108,116,1.2,on?{skin:SKIN2,lid:2,mouth:'laugh',hot:2}:{skin:SKIN2,look:[1,.3],mouth:'open',hot:1,brow:1})}
+  ${on?'<path class="wv" pathLength="1" d="M186 140 q14 -26 28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0" fill="none" stroke="#FFE14D" stroke-width="9" stroke-linecap="round"/>':'<path class="wv" pathLength="1" d="M186 140 q12 -22 24 0 t24 0 t24 0 L276 34 L292 190 L310 12 L328 198 L346 24 L362 176 L376 104 L388 140 q10 -16 20 0 t20 0 t20 0" fill="none" stroke="#FFE14D" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>'}`,
+ // the words land, and you both know it. Then better ones go over
+ on=>`${tee(100,180,62,'#FFE14D')}${face(100,120,1.15,on?{skin:SKIN3,hair:'#7A3B1E',cut:'long',look:[1,0],brow:1,mouth:'grin'}:{skin:SKIN3,hair:'#7A3B1E',cut:'long',look:[1,.5],brow:1,mouth:'wob',hot:1})}${tee(384,180,62,'#8FD3FF')}${face(384,120,1.15,on?{skin:SKIN2,cut:'curl',look:[-1,0],mouth:'grin'}:{skin:SKIN2,cut:'curl',look:[0,1],brow:1,mouth:'sad'})}
+  ${on?mv(242,72,`<path d="M-52 -30 H52 Q66 -30 66 -16 V14 Q66 28 52 28 H-30 L-50 46 L-46 28 H-52 Q-66 28 -66 14 V-16 Q-66 -30 -52 -30Z" fill="#F4EDE1"/>${type(0,10,32,'sorry','#141213')}`):mv(272,78,'<path d="M-64 -8 L-40 -18 L-46 -42 L-20 -30 L-4 -54 L10 -30 L38 -44 L34 -18 L64 -4 L36 8 L46 34 L16 24 L0 46 L-12 24 L-42 36 L-36 10Z" fill="#D62D20"/><path d="M-22 -14 l14 14 m0 -14 l-14 14 M8 -14 l14 14 m0 -14 l-14 14 M-14 14 h30" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none"/>')}`,
+ // all the way inside the hoodie. Then the hood comes back, because somebody's there
+ on=>{const x=on?168:240,y0=on?122:136,hood=on?'':'<path d="M-62 62 C-74 -20 -52 -82 0 -82 C52 -82 74 -20 62 62Z" fill="#6B8FD6"/><path d="M-34 26 C-42 -28 -24 -44 0 -44 C24 -44 42 -28 34 26 C20 34 -20 34 -34 26Z" fill="#1F1A2B"/>'+[-14,14].map(a=>c(a,-4,9.5,'#fff')+c(a+1,-1,4.5,'#141213')).join('')+'<path d="M-24 -18 L-9 -23 M24 -18 L9 -23" stroke="#C98A5E" stroke-width="4" stroke-linecap="round"/><path d="M-12 40 V66 M12 40 V60" stroke="#F4EDE1" stroke-width="5" stroke-linecap="round"/>';
+  return`${on?`<path d="M${x-60} 190 C${x-66} 130 ${x+66} 130 ${x+60} 190Z" fill="#4F70B4"/>`:''}${tee(x,168,72,'#6B8FD6')}${on?face(x,122,1.05,{look:[1,-.1],mouth:'grin'}):face(x,y0,1.05,{look:[0,.5]})}${on?'':mv(x,y0,hood)}
+  ${on?tee(326,150,72,'#FF8FC7')+face(326,92,1.15,{skin:'#C98A5E',hair:'#5A3A22',cut:'long',look:[-1,.4],mouth:'grin'}):''}${gloom(x,on?40:44,on?.3:.9)}`}];
 const STAGE={
- // 14: which way does the body lean?
- lean:k=>`<g class="${k===0||k===2?'flap':''}" transform="translate(74 88)">${ink(`<path d="M0 0 C-14 -50 -62 -44 -54 -10 C-50 6 -24 10 0 4 C-20 14 -40 34 -20 46 C-6 50 0 26 0 8 C0 26 6 50 20 46 C40 34 20 14 0 4 C24 10 50 6 54 -10 C62 -44 14 -50 0 0Z" fill="#FF8FC7"/><circle cx="-32" cy="-14" r="8" fill="#FFE14D"/><circle cx="32" cy="-14" r="8" fill="#FFE14D"/><path d="M0 -8 V30" stroke-width="8"/><path d="M0 -10 q-4 -16 -14 -20 M0 -10 q4 -16 14 -20"/>`)}</g>
- <g class="${k===1||k===2?'ring14':''}" transform="translate(406 82)">${ink(`<path d="M-44 40 C-30 26 -36 -36 0 -38 C36 -36 30 26 44 40Z" fill="#FFE14D"/><circle cx="0" cy="52" r="10" fill="#FF5A36"/><path d="M0 -38 v-10"/>`)}</g>
- <path d="M0 194 H480" stroke="#F4EDE1" stroke-width="4"/>
- <g class="tip" style="transform:rotate(${[-19,19,0][k]??0}deg);transform-origin:240px 190px" ><g class="${k===2?'wob':''}" style="transform-origin:240px 190px"><g transform="translate(144 8) scale(.48)">${shape(O,12)}${shape('#F4EDE1',0)}</g></g></g>`,
- // 15: who has hold of the wheel?
- wheel:k=>`<path d="M96 200 L196 26 H284 L384 200Z" fill="${O}" opacity=".18"/><path d="M240 36 v24 M240 160 v40" stroke="#F4EDE1" stroke-width="8"/>
- ${[-1,1].map(s=>`<g class="shove" style="opacity:${k===0?1:0};transform:translateX(${k===0?0:s*60}px)"><path d="M${240+s*208} ${s<0?62:128} h${-s*70} v-16 l${-s*34} 30 l${s*34} 30 v-16 h${s*70}z" fill="#D62D20" stroke="${O}" stroke-width="4" stroke-linejoin="round"/></g>`).join('')}
- <g class="tip" style="transform:rotate(${k===0?-58:0}deg);transform-origin:240px 106px">${ink(`<circle cx="240" cy="106" r="74" stroke-width="28"/><circle cx="240" cy="106" r="74" stroke="#F4EDE1" stroke-width="16"/><path d="M166 106 H314 M240 106 V180" stroke-width="26"/><path d="M170 106 H310 M240 106 V176" stroke="#F4EDE1" stroke-width="14"/><circle cx="240" cy="106" r="27" fill="#FF5A36"/>`)}</g><text x="240" y="112" class="tx" font-size="16">${k===0?'hey!':'you'}</text>`,
- // 17: three faces that look alike until you look twice
- // a head and the thought above it: a thought floats, a hand gets stopped
- wonder:k=>`${ink(FACE(150,130,k===1?'<path d="M122 112 l18 7 M178 112 l-18 7 M136 148 q14 -9 28 0"/>':`<circle cx="134" cy="116" r="4" fill="${O}"/><circle cx="166" cy="116" r="4" fill="${O}"/><path d="M134 140 q16 ${k===0?16:4} 32 0"/>`))}<g class="tip" style="transform:translate(0px,${k===0?-6:k===1?-2:4}px)">${ink(`<circle cx="214" cy="100" r="7" fill="#fff"/><circle cx="238" cy="86" r="11" fill="#fff"/><path d="M272 106 C244 104 242 66 270 62 C270 30 318 20 336 38 C358 18 402 34 396 62 C424 70 418 106 390 106Z" fill="#fff"/>`)}<text x="332" y="88" text-anchor="middle" font-family="Archivo Black" font-size="50" fill="${O}">?</text></g>${k===1?ink('<path d="M236 144 h62 q8 -12 22 -10 l-4 10 h54 q9 0 9 8 t-9 8 h-22 q8 2 6 9 t-9 6 h-12 q4 9 -8 9 h-24 q-8 0 -14 -8 h-51Z" fill="#C98A5B"/><path d="M412 122 V192" stroke="#D62D20" stroke-width="14"/>'):''}`,
- face:k=>k===2?ink(`<path d="M120 196 C130 60 180 26 240 24 C300 26 350 60 360 196Z" fill="#6B4A8E"/><path d="M196 104 C210 84 270 84 284 104 C288 128 270 138 240 138 C210 138 192 128 196 104Z" fill="#2A1B17"/><circle cx="222" cy="112" r="9" fill="#F4EDE1"/><circle cx="258" cy="112" r="9" fill="#F4EDE1"/><circle cx="222" cy="115" r="3" fill="${O}"/><circle cx="258" cy="115" r="3" fill="${O}"/><path d="M160 192 C166 150 176 130 190 110 M320 192 C314 150 304 130 290 110 M222 196 q4 -26 0 -44" stroke-width="3"/>`)
- :ink(FACE(240,104,k===0?`<ellipse cx="212" cy="118" rx="15" ry="10" fill="#E8175D" stroke="none"/><ellipse cx="268" cy="118" rx="15" ry="10" fill="#E8175D" stroke="none"/><path d="M212 98 q8 -8 16 0 M252 98 q8 -8 16 0"/><path d="M216 132 h48 q-4 14 -24 14 t-24 -14Z" fill="#fff"/><path d="M228 133 v10 M240 133 v12 M252 133 v10" stroke-width="2.500"/><path d="M302 56 q10 14 0 20 q-10 -6 0 -20Z" fill="#8FD3FF"/>`
-  :k===1?`<circle cx="220" cy="104" r="4" fill="${O}"/><circle cx="260" cy="104" r="4" fill="${O}"/><path d="M206 92 l18 -8 M274 92 l-18 -8 M224 142 q16 -12 32 0"/><g transform="translate(330 58) rotate(6)"><rect x="-10" y="-22" width="104" height="70" rx="6" fill="#F4EDE1"/><path d="M-10 -22 L42 18 L94 -22"/><text x="42" y="42" class="tx" font-size="18" stroke="none" style="fill:${O}">sorry</text></g>`
-  :`<circle cx="220" cy="106" r="4" fill="${O}"/><circle cx="260" cy="106" r="4" fill="${O}"/><path d="M226 138 h28"/>`)),
- // 21: a rumour, stamped
- stamp:k=>`<g transform="rotate(-3 240 100)">${ink(`<path d="M126 22 L200 14 L282 24 L356 14 L352 74 L362 132 L350 186 L262 178 L196 190 L122 180 L130 116 L118 70Z" fill="#F4EDE1"/><path d="M150 56 h176 M150 84 h150 M150 112 h170 M150 140 h110" stroke="#B9AF9F" stroke-width="5"/>`)}</g>${k<0?`<text x="240" y="118" class="tx" font-size="56" style="fill:${O}">psst</text>`:`<g class="stmp"><rect x="138" y="58" width="204" height="86" rx="10" fill="#F4EDE1" stroke="${k?'#D62D20':'#00804F'}" stroke-width="9"/><text x="240" y="120" class="tx" font-size="54" style="fill:${k?'#D62D20':'#00804F'}">${k?'NOPE':'TRUE'}</text></g>`}`,
- // 21b: a real yes gets you a chip
- chips:k=>{const yes=k===0,no=k===1,skin='#C98A5E',L=(d,w,c)=>`<path d="${d}" stroke-width="${w+7}"/><path d="${d}" stroke="${c}" stroke-width="${w}"/>`;
-  const fries=[[-46,56],[-28,34],[-9,48],[11,28],[31,52],[48,38]].map(([x,y],i)=>L(`M${x} ${y} l${i%2?4:-4} 80`,14,'#F2B705')).join('');
-  // a sleeve, a palm, three curled fingers, then a finger and thumb pinching
-  const hand=`${yes?L('M190 118 l38 -52',13,'#F2B705'):''}<path d="M-190 74 H52 V150 H-190Z" fill="#8FD3FF"/><path d="M48 68 H72 V156 H48Z" fill="#F4EDE1"/>`
-   +`<path d="M72 84 C96 72 122 72 140 80 C168 72 196 84 206 106 C210 118 196 124 189 115 C182 104 168 100 154 104 C158 112 156 118 150 121 C166 118 178 118 190 116 C202 116 204 131 192 134 C172 139 150 144 128 146 C108 148 88 148 72 142Z" fill="${skin}"/><path d="M154 104 C146 103 138 104 132 108 M150 121 C140 124 132 124 124 122" stroke-width="4"/>`;
-  return`<rect width="480" height="200" fill="${yes?'#00804F':no?'#A81F15':'none'}"/><g transform="translate(384 0)">${ink(`${no?'':fries}<path d="M-68 92 H68 L52 188 H-52Z" fill="#D62D20"/><path d="M-62 116 H62" stroke="#F4EDE1" stroke-width="9"/>${no?'<path d="M-76 66 H76 V96 H-76Z" fill="#F4EDE1"/><path d="M-22 66 q22 -26 44 0" fill="#F4EDE1"/>':''}`)}</g>
-  <g class="tip" style="transform:translate(${yes?78:no?-128:22}px,${yes?18:no?6:-8}px)">${ink(hand)}</g>${yes?'<text x="150" y="52" class="tx" font-size="40">REAL YES</text>':no?'<text x="196" y="94" class="tx" font-size="46">NOT A</text><text x="196" y="142" class="tx" font-size="46">YES</text>':''}`},
- // 19c: a speed bump, or a road you turn back from
- bump:k=>`<path d="M0 158 H480 V200 H0Z" fill="${O}"/><path d="M14 180 H480" stroke="#F4EDE1" stroke-width="5" stroke-dasharray="30 22"/>
- ${k===1?ink(`<path d="M352 158 V96 M424 158 V96" stroke-width="9"/><path d="M330 52 H446 V112 H330Z" fill="#D62D20" stroke-width="6"/>`)+'<text x="388" y="79" class="tx" font-size="23">TURN</text><text x="388" y="103" class="tx" font-size="23">BACK</text>':ink(`<path d="M206 160 Q258 ${k===0?104:112} 310 160Z" fill="#FFE14D"/><path d="M232 146 l14 -20 M262 134 l16 14" stroke-width="8"/>`)}
- <g class="tip" style="transform:${k===0?'translate(258px,64px) rotate(0deg)':k===1?'translate(210px,112px) rotate(0deg)':'translate(104px,112px) rotate(0deg)'}">${ink(`<path d="M-72 24 V2 Q-70 -6 -58 -8 L-36 -10 L-18 -36 H26 L42 -10 L64 -4 Q72 0 72 24Z" fill="#8FD3FF"/><path d="M-24 -10 L-11 -28 H1 V-10Z M10 -28 H22 L32 -10 H10Z" fill="#F4EDE1"/><circle cx="-40" cy="26" r="17" fill="#4A4446"/><circle cx="42" cy="26" r="17" fill="#4A4446"/><circle cx="-40" cy="26" r="6" fill="#F4EDE1"/><circle cx="42" cy="26" r="6" fill="#F4EDE1"/>${k===0?'<path d="M-66 56 q8 10 -2 18 M66 56 q-8 10 2 18" stroke="#F4EDE1"/>':''}`)}</g>${k===0?'<text x="84" y="84" class="tx" font-size="34">bump</text>':k===1?'<text x="98" y="58" class="tx" font-size="34">bad news</text>':''}`,
- // 23b: open it, or tell someone
- box:k=>k===1?ink(`<path d="M86 122 L212 62 V166 L86 140 C66 142 66 120 86 122Z" fill="#FFE14D"/><path d="M104 142 l14 40 h26 l-12 -34" fill="#F4EDE1"/><path d="M212 58 q26 56 0 112" fill="#F4EDE1"/><path class="shout" d="M250 92 l44 -22 M256 116 h56 M250 140 l44 22" stroke="#F4EDE1" stroke-width="9"/>`)+'<text x="394" y="132" class="tx" font-size="44">TELL</text>'
- :ink(`<rect x="178" y="98" width="124" height="90" fill="#8FD3FF"/><path d="M240 98 V188" stroke="#F4EDE1" stroke-width="20" stroke-linecap="butt"/><g class="tip" style="transform:${k===0?'translate(56px,-44px) rotate(26deg)':'none'};transform-origin:240px 80px"><rect x="166" y="70" width="148" height="30" fill="#8FD3FF"/><path d="M240 70 C200 20 178 54 240 70 C302 54 280 20 240 70Z" fill="#F4EDE1"/></g>${k===0?[[120,60,'#FFE14D'],[150,28,'#FF8FC7'],[206,34,'#9EE6C9'],[368,40,'#FFE14D'],[388,96,'#FF8FC7'],[104,112,'#9EE6C9'],[232,58,'#FFE14D']].map(([x,y,c],i)=>`<rect x="${x}" y="${y}" width="14" height="14" fill="${c}" stroke-width="2.500" transform="rotate(${i*23} ${x} ${y})"/>`).join(''):`<text x="240" y="160" class="tx" font-size="44" stroke="none">?</text>`}`)};
+ // 8: towards someone, away from someone, or wavering
+ lean:(k,i)=>{const x=[266,62,166][k]??166,both=k===2;
+  return`${c(362,76,34,ELSE)}${both?[86,266].map(g=>c(g,76,33,'none',`stroke="${YOU}" stroke-width="3" stroke-dasharray="3 8" stroke-linecap="round"`)).join(''):''}
+  ${mv(x,76,`<g class="${both?'wavr':''}">${FEEL[i]()}</g>`,k===0?'scale(1.12,.94)':k===1?'scale(.86,1.06)':'')}${type(362,146,19,'them')}${mv(x,0,`<g class="${both?'wavr':''}">${type(0,146,19,'you',YOU)}</g>`)}`},
+ // 9: whoever sits in the middle has the wheel
+ wheel:k=>`${mv(240,80,`${c(0,0,66,'none',`stroke="#7B7073" stroke-width="19"`)}<path d="M-62 0 H62 M0 0 V62" stroke="#7B7073" stroke-width="19"/>${c(0,0,37,'#141213')}`,`rotate(${k===0?-52:0}deg)`)}
+  ${mv(k===0?240:k===1?372:408,80,c(0,0,29,ELSE))}${mv(k===0?88:240,k===0?112:80,c(0,0,29,YOU)+type(0,6,17,'you','#141213'),k===0?'scale(.9)':'')}`,
+ // 11: the moment itself, then how that feeling moves: embarrassment passes, guilt gets fixed, shame shrinks
+ face:(k,i)=>MOMENT[i](k>=0),
+ // 23: a thought stays in your bubble, or it goes into someone else's
+ wonder:k=>`${c(150,82,70,'none',`stroke="${YOU}" stroke-width="5"`)}${c(334,82,70,k===1?'#D62D20':'none',`stroke="${k===1?'#D62D20':ELSE}" stroke-width="5"`)}
+  ${mv(k===1?372:334,82,c(0,0,24,ELSE),k===1?'scale(.8)':'')}${mv(k===1?296:150,k===0?106:82,c(0,0,24,YOU))}${k===0?type(118,66,34,'?','#FFE14D')+type(152,54,46,'?','#8FD3FF')+type(188,70,30,'?','#FF8FC7'):''}`,
+ // 22: a rumour, then the verdict
+ stamp:k=>k<0?type(240,112,104,'psst'):`<rect x="-300" y="-300" width="1080" height="800" fill="${k?'#C4281C':'#00804F'}"/><g class="stmp">${type(240,k?116:117,k?104:108,k?'NOPE':'TRUE','#fff')}</g>`,
+ // 22b: a real yes gets you a chip
+ chips:k=>{const yes=k===0,no=k===1;
+  return`<rect x="-300" y="-300" width="1080" height="800" fill="${yes?'#00804F':no?'#C4281C':'none'}"/>${yes?type(38,58,34,'REAL YES','#fff','start'):no?type(38,58,34,'NOT A YES','#fff','start'):''}
+  ${[[-46,44],[-29,22],[-11,36],[7,14],[25,40],[42,26]].map(([x,y],i)=>yes&&i===1?'':mv(352+x,no?y+66:y,`<rect x="-7" width="14" height="${no?40:100}" rx="2" fill="#FFC400"/>`,`rotate(${i*3-8}deg)`)).join('')}<path d="M284 78 Q350 98 416 78 L402 164 H298Z" fill="${no?'#7E1710':'#D62D20'}"/>
+  ${yes?mv(190,72,'<rect x="-7" width="14" height="76" rx="2" fill="#FFC400"/>','rotate(24deg)'):''}${mv(yes?142:92,118,c(0,0,30,YOU,yes||no?'stroke="#141213" stroke-width="0"':''))}`},
+ // 20c: over it and on you go, or the road runs out and you turn round
+ bump:k=>k===1?`<path d="M-200 124 H232" stroke="${ELSE}" stroke-width="9"/><path d="M248 130 l34 12 M296 150 l22 12" stroke="${ELSE}" stroke-width="9"/>${mv(84,94,c(0,0,25,YOU))}${type(284,66,37,'TURN','#FFE14D','start')}${type(284,104,37,'BACK','#FFE14D','start')}`
+  :`<path d="M-200 124 H168 C206 124 206 ${k===0?72:124} 246 ${k===0?72:124} S286 124 324 124 H680" fill="none" stroke="${ELSE}" stroke-width="9" ${k<0?'stroke-dasharray="432 12 6 14 6 14 6 14 6 14 6 14 6 14 6 14 6 14 6 14 6 14 6 14 6 14 6 14"':''}/>${k<0?mv(84,94,c(0,0,25,YOU)):`<g class="roll">${mv(410,94,c(0,0,25,YOU))}</g>`}`,
+ // 23c: open it, or tell someone
+ box:k=>k===1?`${c(120,82,34,YOU)}${[0,1,2].map(i=>`<path class="shout" style="animation-delay:${i*.15}s" d="M${172+i*20} ${58-i*12} Q${190+i*26} 82 ${172+i*20} ${106+i*12}" fill="none" stroke="#FFE14D" stroke-width="8" stroke-linecap="round"/>`).join('')}${type(358,106,68,'TELL')}`
+  :`<rect x="186" y="78" width="108" height="78" fill="#8FD3FF"/><rect x="230" y="78" width="20" height="78" fill="${ELSE}"/>${k===0?mv(240,40,c(0,0,24,YOU))+[[120,52,'#FFE14D'],[152,20,'#FF8FC7'],[196,46,'#9EE6C9'],[300,34,'#FFE14D'],[330,20,'#8FD3FF'],[366,62,'#FF8FC7'],[104,104,'#9EE6C9'],[392,112,'#FFE14D']].map(([x,y,f])=>c(x,y,8,f)).join(''):''}
+  ${mv(k===0?336:240,k===0?128:68,`<rect x="-64" y="-14" width="128" height="28" fill="#8FD3FF"/><rect x="-10" y="-14" width="20" height="28" fill="${ELSE}"/>`,k===0?'rotate(62deg)':'rotate(0deg)')}${k<0?type(240,136,44,'?','#141213'):''}`};
 $$('.sort[data-items]').forEach(s=>{const opts=s.dataset.opts.split('|'),items=JSON.parse(s.dataset.items),st=STAGE[s.dataset.stage];let i=0,done=false;
- s.innerHTML=`<svg class="dst" viewBox="0 0 480 200" aria-hidden="true"></svg><div class="dcard"><p class="dq" tabindex="-1"></p><div class="op" role="group">${opts.map(o=>`<button type="button" aria-pressed="false">${o}</button>`).join('')}</div><p class="fb" aria-live="polite"></p><div class="dnav"><span></span><button type="button" class="dnx">Next one</button></div></div>`;
+ s.innerHTML=`<p class="dq" tabindex="-1"></p><svg class="dst" viewBox="0 0 480 ${s.dataset.stage==='face'?212:164}" aria-hidden="true"></svg><div class="dcard"><div class="op" role="group">${opts.map(o=>`<button type="button" aria-pressed="false">${o}</button>`).join('')}</div><p class="fb" aria-live="polite"></p><div class="dnav"><button type="button" class="dnx">Next one</button></div></div><span class="dct"></span>`;
+ const long=Math.max(...items.map(x=>x[0].length));s.classList.add(long<26?'t1':long<46?'t2':'t3');
  const q=e=>s.querySelector(e),btn=[...s.querySelectorAll('.op button')];
  const say=(c,t)=>{q('.fb').className='fb '+c;q('.fb').innerHTML=t};
- const show=()=>{const [t]=items[i];done=false;s.querySelectorAll('.mk').forEach(m=>m.remove());btn.forEach(b=>{b.classList.remove('out');b.removeAttribute('aria-label')});q('.dst').innerHTML=st(-1);q('.dq').textContent=t;say('','');btn.forEach(b=>b.setAttribute('aria-pressed','false'));q('.dnav span').textContent=`${i+1} of ${items.length}`;q('.dnx').textContent=i<items.length-1?'Next one':'Go again';q('.dnx').style.visibility='hidden'};
+ const show=()=>{const [t]=items[i];done=false;s.querySelectorAll('.mk').forEach(m=>m.remove());btn.forEach(b=>{b.classList.remove('out');b.removeAttribute('aria-label')});q('.dst').innerHTML=st(-1,i);q('.dq').textContent=t;say('','');btn.forEach(b=>b.setAttribute('aria-pressed','false'));q('.dct').textContent=`${i+1} of ${items.length}`;q('.dnx').textContent=i<items.length-1?'Next one':'Go again';q('.dnx').style.visibility='hidden'};
  const soft='soft' in s.dataset;
  btn.forEach((b,j)=>b.addEventListener('click',()=>{const [,a,n]=items[i],k=opts.indexOf(a),ok=j===k;if(done)return;
-  // data-soft: questions about feelings (pages 14 and 17) have no wrong answer, so no ticks or crosses
+  // data-soft: questions about feelings (pages 8 and 11) have no wrong answer, so no ticks or crosses
   if(!ok&&!soft){YB.mark(b,false);b.classList.add('out');say('no',YB.sign(false)+'<b>Try again.</b>');return}
-  done=true;btn.forEach(x=>x.setAttribute('aria-pressed',x===b));if(ok&&!soft)YB.mark(b,true);q('.dst').innerHTML=st(-1);
-  // draw the waiting picture first so the change is a move, not a swap
-  requestAnimationFrame(()=>{const old=q('.dst .tip'),was=old?getComputedStyle(old).transform:null;q('.dst').innerHTML=st(k);const now=q('.dst .tip');if(old&&now&&!calm)now.animate([{transform:was},{transform:now.style.transform||'none'}],{duration:450,easing:'cubic-bezier(.3,1.5,.5,1)'})});
+  done=true;btn.forEach(x=>x.setAttribute('aria-pressed',x===b));if(ok&&!soft)YB.mark(b,true);
+  const was=[...s.querySelectorAll('.dst .mv')].map(e=>getComputedStyle(e).transform);q('.dst').innerHTML=st(k,i);
+  if(!calm)s.querySelectorAll('.dst .mv').forEach((e,n)=>was[n]&&e.animate([{transform:was[n]},{transform:e.style.transform}],{duration:520,easing:'cubic-bezier(.3,1.35,.5,1)'}));
   ok&&!soft?say('yes',YB.sign(true)+`<span><b>Yes, you got it.</b> ${n||''}</span>`):say('so',`<span><b>${ok?'Often, yes.':'Maybe.'}</b> ${ok?'':`For lots of people ${a==='Could be both'?'it could be both':`it's ${a.toLowerCase()}`}. `}${n||''}</span>`);q('.dnx').style.visibility=''}));
  q('.dnx').addEventListener('click',()=>{i=(i+1)%items.length;show();q('.dq').focus({preventScroll:true})});show()});
 
