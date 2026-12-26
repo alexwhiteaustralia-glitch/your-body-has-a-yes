@@ -14,22 +14,7 @@ const bridge=planks=>`<path d="M0 112 H90 L78 200 H0Z M480 112 H390 L402 200 H48
  ${PX.map(x=>{const y=sag(x+21);return`<path d="M${x+21} ${y-2} V${68+27*(1-((x-219)/156)**2)}" stroke="#F4EDE1" stroke-width="2.5"/>`}).join('')}
  ${PX.map((x,i)=>{const y=sag(x+21);return`<g transform="translate(${x} ${y-7})"><rect class="plk${planks[i]?' '+planks[i]:''}" width="44" height="14" rx="3" fill="#F2C28B" stroke="${O}" stroke-width="3.5"/></g>`}).join('')}`;
 
-// the two friends on the bridge, about 12. Feet at 0,0, facing right; the second one is flipped. Same line and flat colour as Dan and Sam
-const KID=[{sk:'#D9A070',top:'#FF5A36',leg:'#2B2D8C',sh:'#F4EDE1',hr:'#6B2F1F'},{sk:'#7D4C33',top:'#FFE14D',leg:'#8FD3FF',sh:'#FF8FC7',hr:'#5E3422',g:1},{sk:'#C98A5E',top:'#6B2FE0',leg:'#4B4340',sh:'#F4EDE1',hr:'#C9C2BC'}];
-const ARMS={idle:[[-13,-75,-20,-60,-17,-45],[13,-75,20,-60,18,-45]],wave:[[-13,-75,-20,-60,-17,-45],[13,-75,28,-78,31,-100]],out:[[-13,-75,-28,-76,-38,-64],[13,-75,28,-74,38,-86]],hmm:[[-13,-75,-20,-60,-17,-45],[13,-75,25,-60,11,-83]],five:[[-13,-75,-21,-61,-18,-46],[13,-75,24,-80,33,-98]]};
-const kid=(n,pose)=>{const k=KID[n],P=(d,c,w,x='')=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" ${x}/>`;
- // a sleeve with a hand on the end
- const arm=([a,b,c,d,e,f],cl)=>{const m=`M${a} ${b} Q${c} ${d} ${e} ${f}`,h=`<circle cx="${e}" cy="${f}" r="5.200" fill="${k.sk}" stroke="${O}" stroke-width="2.600"/>`;return`<g class="${cl}" style="transform-origin:${c}px ${d}px">${h}${P(m,O,14.5)}${P(m,k.top,9.5)}<circle cx="${e}" cy="${f}" r="4" fill="${k.sk}" stroke="none"/></g>`};
- const leg=(x,c)=>`<g class="lg ${c}" style="transform-origin:${x}px -40px">${P(`M${x} -42 V-7`,O,16)}${P(`M${x} -42 V-8`,k.leg,11,'stroke-linecap="butt"')}<path d="M${x-7} -9 H${x+5} Q${x+12} -7 ${x+12} 0 H${x-7}Z" fill="${k.sh}" stroke="${O}" stroke-width="2.600"/></g>`;
- const [A,B]=ARMS[pose],sad=pose==='out',hm=pose==='hmm',joy=pose==='wave'||pose==='five';
- const hair=n?`<g fill="${k.hr}" stroke="none">${[[-16,-106,8],[-14,-117,9],[-4,-123,10],[8,-121,9],[15,-112,7]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}"/>`).join('')}</g>`:`<path d="M-19 -82 C-25 -112 -18 -124 0 -124 C17 -124 21 -114 19 -103 C10 -104 2 -108 -2 -113 C-5 -106 -10 -101 -13 -99 L-12 -82Z" fill="${k.hr}" stroke="${O}" stroke-width="2.600"/>`;
- const eye=x=>`<circle cx="${x}" cy="-101" r="2.300" fill="${O}" stroke="none"/>`;
- return`<g stroke-linecap="round" stroke-linejoin="round">${leg(-8,'l1')}${leg(8,'l2')}<g class="up">${arm(A,'a1')}
- <path d="M-15 -80 Q0 -86 15 -80 L17 -40 Q0 -36 -17 -40Z" fill="${k.top}" stroke="${O}" stroke-width="3"/>${n===2?'':n?`<path d="M-15.500 -62 H15.500" stroke="#2B2D8C" stroke-width="6" stroke-linecap="butt"/>`:`<path d="M-9 -52 H9 L11 -43 H-11Z" fill="none" stroke="${O}" stroke-width="2"/><path d="M-4 -80 v9 M4 -80 v9" stroke="#F4EDE1" stroke-width="2.200"/>`}
- <g class="hd" transform="rotate(${sad?-7:hm?5:0} 0 -84)"><path d="M-5 -88 V-79 Q0 -76 5 -79 V-88Z" fill="${k.sk}" stroke="${O}" stroke-width="2.600"/>${n?hair:''}<path d="M-16 -104 C-16 -121 17 -121 17 -104 C17 -91 10 -84 1 -84 C-9 -84 -16 -91 -16 -104Z" fill="${k.sk}" stroke="${O}" stroke-width="3"/>${n?`<path d="M-15 -108 Q-6 -117 2 -112 Q10 -117 16 -108 Q12 -120 0 -120 Q-12 -120 -15 -108Z" fill="${k.hr}" stroke="none"/>`:hair}
- ${eye(-1)}${eye(10)}${k.g?`<g fill="none" stroke="${n?'#F4EDE1':O}" stroke-width="2"><circle cx="-1.500" cy="-101" r="5.300"/><circle cx="10.500" cy="-101" r="5.300"/><path d="M-7 -102 L-15 -104"/></g>`:''}
- <path d="${sad?'M-5 -109 l7 -2.500 M14 -108 l-6 -3':hm?'M-5 -109 h6 M7 -112 l6 -1':'M-5 -109 q3 -3 6 -1 M7 -110 q3 -2 6 1'}" stroke="${n?'#17100E':O}" stroke-width="2.200" fill="none"/>
- ${joy?`<path d="M-2 -94 Q5 -92 12 -94 Q10 -86 5 -86 Q0 -86 -2 -94Z" fill="#7A1F2E" stroke="${O}" stroke-width="1.800"/><path d="M0 -93 Q5 -91.500 10 -93 L9.500 -91 Q5 -90 1 -91Z" fill="#fff" stroke="none"/>`:`<path d="${sad?'M1 -89 q4 -4 8 0':hm?'M1 -90 h8':'M0 -92 q5 4 9 0'}" fill="none" stroke="${n?'#17100E':O}" stroke-width="2.400"/>`}</g>${arm(B,'a2')}</g></g>`};
+const {KID,kid}=window.YBcast;
 
 const face=(x,y,mood,c=O)=>`<circle cx="${x-10}" cy="${y}" r="3.6" fill="${c}" stroke="none"/><circle cx="${x+10}" cy="${y}" r="3.6" fill="${c}" stroke="none"/><path d="M${x-9} ${y+(mood?16:11)} q9 ${mood?-8:9} 18 0" stroke="${c}"/>`;
 // a gum tree, roots and all. x is the middle of the trunk; the ground is at 0
@@ -73,7 +58,6 @@ if(window.YB){
 const {$,$$,FX,targets,cl,eio,vw,VH,D}=window.YB,calm=matchMedia('(prefers-reduced-motion:reduce)').matches,hide={x:0,y:0,s:0};
 const pt=(svg,x,y)=>{const m=svg.getScreenCTM();return{x:m.e+x*m.a,y:m.f+y*m.d,k:m.a}};
 $('#rings').innerHTML=rings;
-
 /* ---------- the scene: a crowd, a handful, then you ---------- */
 {const C=['#FFE14D','#FF8FC7','#9EE6C9','#8FD3FF','#C9B6FF','#FFB000'],rnd=n=>{const x=Math.sin(n*127.1)*43758.5453;return x-Math.floor(x)},N=90;
  const sv=$('#crowd');sv.innerHTML=Array.from({length:N},(_,i)=>`<circle r="${i<6?17:7+rnd(i+3)*7}" fill="${i<6?C[i]:'#6F6A68'}" opacity="0"/>`).join('');const cs=[...sv.children];

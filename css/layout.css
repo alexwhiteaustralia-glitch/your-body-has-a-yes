@@ -267,3 +267,13 @@
 .fb b{font-family:"Archivo Black",sans-serif;font-weight:400;font-size:18px}.goods .fb{flex-basis:100%}
 .game .fb{margin:0 0 14px!important}.mapwrap.hide svg.bmap{cursor:pointer}
 .plate:not(.thinking) .think .ta.fb{display:flex}
+
+/* page 22b: the letter chips look like the ones in the box */
+.fry{border:3px solid #141213!important;border-radius:3px 5px 0 0!important;background:linear-gradient(#C97F24 0 9px,transparent 9px),linear-gradient(90deg,#FFC23D 0 72%,#FFE9A6 72%)!important;box-shadow:none!important}
+.fry:nth-child(1){rotate:-5deg}.fry:nth-child(2){rotate:2deg}.fry:nth-child(3){rotate:-2deg;background:linear-gradient(90deg,#FFC23D 0 72%,#FFE9A6 72%)!important}.fry:nth-child(4){rotate:3deg}.fry:nth-child(5){rotate:6deg;background:linear-gradient(90deg,#FFC23D 0 72%,#FFE9A6 72%)!important}
+
+/* before porn: the clapperboard */
+#clap{position:absolute;right:7vw;top:50%;width:min(36vw,calc(58svh + 60px),460px);height:auto;translate:0 -50%;overflow:visible}
+#clap .cl{font:400 20px "Archivo Black",sans-serif;fill:#F4EDE1;letter-spacing:.02em}
+#clap .ck{font:400 40px "Gochi Hand","Comic Sans MS",cursive;fill:#fff}
+@media (max-width:759px){#clap{width:min(74vw,40svh)!important;right:50%!important;translate:50% 0!important}}
