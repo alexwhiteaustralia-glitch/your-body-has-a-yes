@@ -61,7 +61,7 @@ $$('.sort[data-items]').forEach(s=>{const opts=s.dataset.opts.split('|'),items=J
  $$('#big details').forEach(d=>d.addEventListener('toggle',()=>{if(d.open){word=d.querySelector('summary').textContent;set(1,word)}}));
  $$('#loud button').forEach((b,i)=>b.addEventListener('click',()=>set(LV[i],i===4?'Quieter':word==='Feeling'?'Loud':word)));}
 
-/* ---------- 9 a picture for every stage of the loop ---------- */
+/* ---------- 13 a picture for every stage of the loop ---------- */
 {const S='#C98A5E',H='#2A1B17',head=(r,o)=>`<circle r="${r}" fill="${S}"/>${o}`,eyes=(d,y=0)=>`<circle cx="${-d}" cy="${y}" r="2" fill="${O}"/><circle cx="${d}" cy="${y}" r="2" fill="${O}"/>`,smile=y=>`<path d="M-6 ${y} q6 6 12 0"/>`;
  const cap=(r,c=H)=>`<path d="M${-r} -1 A${r} ${r} 0 0 1 ${r} -1 Q${r*.4} ${-r*.55} 0 ${-r*.5} Q${-r*.6} ${-r*.5} ${-r} -1Z" fill="${c}"/>`;
  const YOU=[head(15,`<path d="M0 -15 q8 -9 1 -11"/>${eyes(5)}<circle cy="7" r="4" fill="#FF8FC7"/>`),head(18,cap(18)+eyes(6,3)+smile(8)),
@@ -77,19 +77,19 @@ $$('.sort[data-items]').forEach(s=>{const opts=s.dataset.opts.split('|'),items=J
  window.YBloop={You:YOU,Sunflower:SUN,Salmon:SAL,Puppy:DOG};
  document.querySelector('#crit button[aria-pressed=true]')?.click()}
 
-/* ---------- 10 a body that lights up with the switches ---------- */
+/* ---------- 14 a body that lights up with the switches ---------- */
 {const L=[[[200,30,60],[175,385,40],[225,385,40]],[[200,122,58]],[[200,34,46]],[[200,228,34]],[[163,112,30],[237,112,30],[200,226,28],[178,310,26],[222,310,26]],[[163,112,34],[237,112,34],[200,14,30]],[[200,24,52]],[[200,66,32]],[[190,120,50]],[[200,212,40]],[[200,232,34]],[[200,232,34]]];
  $('#lit10').innerHTML=`<defs><radialGradient id="glo"><stop offset="0" stop-color="#FFF6B8"/><stop offset=".45" stop-color="#FFE14D"/><stop offset="1" stop-color="#FFE14D" stop-opacity="0"/></radialGradient><mask id="m10">${shape('#fff',0)}</mask></defs>${shape(O,10)}${shape('#3A3436',0)}<g mask="url(#m10)">${L.map((g,i)=>`<g class="lamp" data-i="${i}">${g.map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="url(#glo)"/>`).join('')}</g>`).join('')}</g>`;
  $$('#board .sw').forEach((b,i)=>b.addEventListener('click',()=>$(`#lit10 [data-i="${i}"]`).classList.toggle('on',b.getAttribute('aria-pressed')==='true')))}
 
-/* ---------- 12 built-in air-con ---------- */
+/* ---------- 16 built-in air-con ---------- */
 {const A={cold:[-20,'#8FD3FF',26,'Pulled up close to keep warm. Everything shrinks a bit. Normal.'],mild:[4,'#FFE14D',56,'Just hanging about. One usually sits lower than the other.'],hot:[30,'#FF5A36',92,'Dropped down low to cool off.']},sv=$('#air12');
  sv.innerHTML=ink(`<path d="M0 34 H300" stroke="#E3A27F" stroke-width="30"/><path id="ac1" fill="#C27C58"/><circle id="ac2" r="21" fill="#F4E3C8"/><circle id="ac3" r="21" fill="#F4E3C8"/><rect x="262" y="58" width="18" height="96" rx="9" fill="#F4EDE1"/><rect id="ac4" x="265" width="12" rx="6" stroke="none"/><circle id="ac5" cx="271" cy="160" r="15"/>`);
  let y=4,raf=0;const draw=()=>{const d=72+y;$('#ac1').setAttribute('d',`M92 46 C88 ${d} 84 ${d+48} 126 ${d+42} Q150 ${d+34} 172 ${d+50} C214 ${d+54} 212 ${d} 208 46Z`);$('#ac2').setAttribute('cx',122);$('#ac2').setAttribute('cy',d+12);$('#ac3').setAttribute('cx',176);$('#ac3').setAttribute('cy',d+21)};
  const set=k=>{const [to,c,h,t]=A[k];$$('#airb button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));$('#ac4').setAttribute('y',152-h);$('#ac4').setAttribute('height',h);['#ac4','#ac5'].forEach(e=>$(e).setAttribute('fill',c));$('#airm').textContent=t;cancelAnimationFrame(raf);const go=()=>{y=calm||Math.abs(to-y)<.3?to:y+(to-y)*.09;draw();if(y!==to)raf=requestAnimationFrame(go)};go()};
  $$('#airb button').forEach(b=>b.addEventListener('click',()=>set(b.dataset.k)));draw();set('mild')}
 
-/* ---------- 16 four possums ---------- */
+/* ---------- 10 four possums ---------- */
 {const F='#A2968E',D='#6E645F',B='#EFE5D9',T='#4B4340';
  const limb=(d,w=12,c=D)=>`<path d="${d}" stroke-width="${w+6}"/><path d="${d}" stroke="${c}" stroke-width="${w}"/>`,tail=d=>limb(d,6,T);
  // eyes: [x of the pupil, y of the pupil], so each one is clearly looking somewhere
