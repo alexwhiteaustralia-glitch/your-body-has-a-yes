@@ -260,7 +260,7 @@ const TUG=[
 $('#tug').innerHTML=`<svg id="straps">${TUG.map(t=>`<path stroke="${t[3]}"/>`).join('')}</svg>`+TUG.map(([t,,,c,g])=>`<div class="tugger" style="color:${c}"><svg viewBox="0 0 120 110" fill="${c}">${g}</svg><b>${t}</b></div>`).join('')+'<b id="youlbl">you</b>';
 const pop=t=>1+3*(t-1)**3+2*(t-1)**2;
 const tugs=$$('#tug .tugger'),straps=$$('#straps path');
-FX.tug=(o,p)=>{const w=vw(),h=VH(),side=w>760,cx=side?w*.715:w*.5,low=h<=520,cy=low?h*.5-9:side?h*.47:h*.68,X=Math.min(side?w*.185:w*.3,290),Y=low?h/2-124:Math.min(h*(side?.25:.17),220),t=o.t;
+FX.tug=(o,p)=>{const w=vw(),h=VH(),side=w>760,cx=side?w*.715:w*.5,low=h<=520,cy=low?h*.5-17:side?h*.47:h*.68,X=Math.min(side?w*.185:w*.3,290),Y=low?h/2-129:Math.min(h*(side?.25:.17),220),t=o.t;
  const let0=cl((p-.52)/.1),pull=cl((p-.1)/.12)*(1-let0),z=Math.max(low?46:56,Math.min(h*.15,w*.1,124));
  let ox=0,oy=0;const F=TUG.map((_,i)=>Math.max(0,Math.sin(t*2.6-i*Math.PI/2))**2*pull);
  F.forEach((f,i)=>{ox+=TUG[i][1]*f*X*.3;oy+=TUG[i][2]*f*Y*.3});

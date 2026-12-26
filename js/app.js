@@ -287,7 +287,7 @@ const FX={
   return null},
  bubble(o,p){ // the dot inflates into a bubble, someone walks in, the bubble fills the room
   const h=VH(),w=vw(),A=$('#figA'),B=$('#figB'),bub=$('#bubA');
-  const fh=A.getBoundingClientRect().height||260,fw=fh*200/420,ax=w>760?w*.66:w*.45,ay=h*.68;
+  const fh=A.getBoundingClientRect().height||260,fw=fh*200/420,ax=w>760?w*(h<520?.61:.66):w*.45,ay=h*.68;
   A.style.transform=`translate(${ax-fw/2}px,${ay-fh/2}px)`;
   const R0=Math.min(w,h)*(w>760?.25:.21),g=cl((p-.06)/.22),walk=cl((p-.3)/.16),push=cl((p-.44)/.08),back=cl((p-.56)/.08),fill=cl((p-.7)/.3);
   const edge=ax+R0;let bx=w+fw-(w+fw-(edge+fw*.55))*eio(walk)-push*R0*.35+back*R0*.35;
@@ -364,7 +364,7 @@ $$('[data-scn]').forEach(s=>{const bs=[...s.querySelectorAll('.opts button')],re
  YB.mark(b,ok);res.className='res '+(ok?'yes':'no');res.innerHTML=YB.sign(ok)+`<span><b>${ok?'Yes, you got it.':'Try again.'}</b> ${b.dataset.r}</span>`}))});
 function drawJar(){$('#jarl').innerHTML=jar.map((q,i)=>`<p><span>${esc(q)}</span><button type="button" data-i="${i}">Answered</button></p>`).join('');
  $$('#jarl button').forEach(b=>b.addEventListener('click',()=>{jar.splice(+b.dataset.i,1);saveJar()}));
- const l=$('#jarlist24');if(l)l.innerHTML=jar.length?jar.map(q=>`<p>${esc(q)}</p>`).join(''):'<p>Nothing in the jar. Add one with the jar button at the bottom of the screen.</p>';tally()}
+ const l=$('#jarlist24');if(l&&l.closest('.jarbox'))l.closest('.jarbox').hidden=!jar.length;if(l)l.innerHTML=jar.length?jar.map(q=>`<p>${esc(q)}</p>`).join(''):'<p>Nothing in the jar. Add one with the jar button at the bottom of the screen.</p>';tally()}
 const saveJar=()=>{try{localStorage.setItem(JK,JSON.stringify(jar))}catch(e){}drawJar()};
 $('#jarbtn').addEventListener('click',()=>{const j=$('#jar');j.hidden=!j.hidden;$('#sos').hidden=true;if(!j.hidden)$('#jarin').focus()});
 $('#jarclose').addEventListener('click',()=>{$('#jar').hidden=true;$('#jarbtn').focus()});

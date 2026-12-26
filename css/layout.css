@@ -299,3 +299,9 @@
 .after ol{list-style:none;padding:0;margin:8px 0 14px;display:grid;gap:10px}
 .after li{display:grid;grid-template-columns:7em 1fr;gap:12px;align-items:baseline}
 .after li b{font-family:"Archivo Black",sans-serif;font-weight:400;color:#FFE14D}
+.jarbox[hidden]{display:none}
+@media (max-height:520px){.fmap .row .tool{padding:5px 8px;font-size:14px}.fmap .row{gap:4px!important}}
+[data-page="27"] .fx .jarbox{margin-top:30px}
+[data-page="27"] .fx .after{margin-top:32px}
+@media (max-height:520px){[data-crumb="For my daughter"] .kar{font-size:min(3.6vw,7.4svh)!important;margin:0 0 .28em!important}[data-crumb="For my daughter"] .wrap{transform:translateY(-4svh)}#shameword{top:57%!important}#shamelbl{bottom:21svh!important;font-size:19px!important}[data-fx=bubble] .wrap{padding-top:22px}}
+@media (min-height:521px){[data-fx=bubble] .wrap{padding-top:34px}}
