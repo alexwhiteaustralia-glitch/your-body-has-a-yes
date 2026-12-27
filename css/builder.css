@@ -34,6 +34,7 @@
  #monk svg{max-height:66vh}#pbed svg{max-height:58vh}.cbk svg{max-height:50vh}
  .mpan{padding:10px 14px 14px}.mpan p{font-size:16px;margin-bottom:10px}.mbt{gap:7px}
  .plate :is(.mbt,.cbk .rp) button{padding:6px 13px}
+ .plate .mbt button.lo{margin-left:0}
 }
 @media (prefers-reduced-motion:no-preference){
  #pbed .zz{animation:zz 2.6s infinite ease-in-out}#pbed .bz{animation:bz .16s infinite alternate linear;transform-box:fill-box;transform-origin:center}
