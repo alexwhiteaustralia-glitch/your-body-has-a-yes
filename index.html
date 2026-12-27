@@ -1130,6 +1130,16 @@ footer a{color:var(--sun)}
 .spin .btn{margin:0 0 14px}
 #wheel18 .rot{transform:rotate(0deg);transition:transform 1.6s cubic-bezier(.12,.75,.2,1)}
 #wheel18 text{font-family:"Archivo Black",sans-serif;font-size:15.500px;text-anchor:middle}
+.fill18{background:#063F59;border-radius:24px;padding:18px 20px;margin:0 0 20px}
+.fhead{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:space-between;margin:0 0 12px}.fill18 h3{font-size:24px;margin:0}
+.fpics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.fpics figure{margin:0;text-align:center}.fpics svg{display:block;width:100%;height:auto;max-height:min(46vh,300px);background:#FFF7F1;border-radius:16px}
+.fpics figcaption{font-size:16px;line-height:1.3;margin:8px 0 0}.fpics figcaption b{display:block;font:400 19px/1.2 "Archivo Black",sans-serif}.fpics figcaption span{display:block}
+.fill18 .skey{justify-content:center;margin:14px 0 10px;font-size:16px}
+.fill18 #fsay18{margin:0 0 8px;min-height:3.2em}.fill18 .fhead .btn{margin:0}.fill18 .small{margin:0}
+@media (max-width:600px){.fpics{grid-template-columns:repeat(2,minmax(0,1fr))}.fpics figure:last-child{grid-column:1/-1}.fpics figure:last-child svg{max-height:200px}.fill18 #fsay18{min-height:8em}}
+@media (max-width:900px) and (min-width:601px){.fill18 #fsay18{min-height:6.4em}}
+.fill18 .skey .dsh{width:26px;height:0;border:0;border-top:3px dashed #F4EDE1;border-radius:0}
 .pair18{display:grid;gap:16px 28px;margin:0 0 20px}.pair18>div{min-width:0}.pair18 .scn{margin-top:0}
 @media (min-width:760px){.pair18{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:start}}
 .vox{background:#063F59;border-radius:24px;padding:18px 20px;margin:0 0 16px}.vox h3{font-size:24px;margin:0 0 8px}.vox p{margin:0 0 10px}
@@ -1147,16 +1157,28 @@ footer a{color:var(--sun)}
  <div class="wrap">
   <p class="pg">Page 18, everyone read this too</p>
   <h2>Erections. No big deal.</h2>
-  <div class="think"><p class="tl">Think first. Both guess out loud.</p><p class="tq">Can a penis go hard for no reason at all?</p><p class="ta">Yes. It happens a lot during puberty, sometimes in the middle of maths. It doesn't mean you're thinking about sex, or that you want anything. That's true even if someone else's touch set it off. A body reacting isn't a yes.</p></div>
+  <div class="think"><p class="tl">Think first. Both guess out loud.</p><p class="tq">Who can get an erection?</p><p class="ta">Just about everyone. A penis does it where you can see. A clitoris does it too, mostly on the inside. It can happen for no reason, sometimes in the middle of maths. It doesn't mean you're thinking about sex, or that you want anything. That's true even if someone else's touch set it off. A body reacting isn't a yes.</p></div>
+  <p>An erection is when soft, spongy parts fill with blood, so they get bigger and firmer. It might happen when you like someone, when something feels nice, or when you're waiting for a bus.</p>
+  <div class="fill18">
+   <div class="fhead"><h3>Same sponge, two builds</h3><button class="btn" type="button" id="fill18" aria-pressed="false">Let the blood in</button></div>
+   <div class="fpics">
+    <figure><svg id="fc18" viewBox="0 0 240 250" role="img" aria-label="Diagram of a whole clitoris: tip, body, two legs and two bulbs. When blood flows in, every part gets thicker"></svg><figcaption><b>Clitoris</b><span>Nearly all of this is inside the body.</span></figcaption></figure>
+    <figure><svg id="fp18" viewBox="0 0 240 250" role="img" aria-label="Diagram of a whole penis: tip, shaft, two legs and one bulb. When blood flows in, it gets longer and thicker"></svg><figcaption><b>Penis</b><span>The legs and bulb are inside the body.</span></figcaption></figure>
+    <figure><svg id="fs18" viewBox="0 0 240 250" role="img" aria-label="A slice through the sponge. When blood flows in, its tiny rooms fill up and the drain pipes around the edge get squashed"></svg><figcaption><b>A slice, up close</b><span>Tiny rooms, with drains round the edge.</span></figcaption></figure>
+   </div>
+   <p class="skey"><span><i style="background:#FF5A36"></i>Tip</span><span><i style="background:#F28C9A"></i>Body and legs</span><span><i style="background:#FFC94D"></i>Bulb</span><span><i style="background:#8FD3FF"></i>Drains</span><span><i class="dsh"></i>Resting size</span></p>
+   <p id="fsay18" aria-live="polite"></p>
+   <p class="small">Drawn laid out flat so you can see every part. The two aren't drawn to the same scale.</p>
+  </div>
   <div class="pair18"><div>
-  <p>An erection is a penis filling with blood and going firm. It might happen when you like someone, when something feels nice, or when you're waiting for a bus.</p>
-  <p><strong>What to do about it? Nothing.</strong> It goes down by itself. Sit down, hold your bag in front, think about homework. People hardly ever notice.</p>
+  <p><strong>What might you notice?</strong> A penis gets longer, thicker and harder, and often lifts up. A clitoris swells and gets firmer, but not as hard. The area around it might feel warm, tingly or full. Or you might not notice a thing.</p>
+  <p><strong>What to do about it? Nothing.</strong> It goes down by itself. If it shows and that bugs you, sit down or hold your bag in front. People hardly ever notice.</p>
   </div>
    <div class="spin"><svg id="wheel18" viewBox="0 0 320 330" role="img" aria-label="A wheel of ten slices. Five say no reason. The others say dreamy sleep, full bladder, touch, a thought and puberty."></svg>
     <div><p>Why now? Spin for a reason.</p><button class="btn" type="button" id="spin18">Spin</button><p id="why18" aria-live="polite"></p></div></div>
   </div>
   <div class="p3">
-   <div><h3>Asleep</h3><p>Most people with a penis get a few erections every night while they sleep. So waking up with one is ordinary.</p></div>
+   <div><h3>Asleep</h3><p>Most people with a penis get a few erections every night. Blood rushes to the vulva and vagina during dreams too. So waking up mid-one is ordinary, whatever you've got.</p></div>
    <div><h3>Wet dreams</h3><p>Sometimes semen comes out while you're asleep. You didn't do anything, and you can't stop it. Change the sheets, carry on.</p></div>
    <div><h3>Testicles</h3><p>One is often bigger, or hangs lower. Sudden, bad pain in one is different. Tell a grown-up and go to emergency straight away, day or night. Doctors would much rather see you.</p></div>
   </div>

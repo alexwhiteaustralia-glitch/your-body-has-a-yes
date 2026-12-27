@@ -365,10 +365,37 @@ $('#shgo').addEventListener('click',()=>{const b=$('#shbub');b.style.transition=
 const wave=$('#crackv path'),W=Array.from({length:201},(_,i)=>{const x=i/200,e=x<.4?Math.sin(x*100)*22:x<.62?Math.sin(x*265)*(46+30*Math.sin(x*61)):Math.sin(x*48)*60;return[x*400,120+e*Math.min(1,x*8)]});
 FX.crack=(o,p)=>{const d=cl((p-.06)/.72),n=Math.max(1,Math.round(d*200));wave.setAttribute('d',d>0?'M'+W.slice(0,n+1).map(q=>q[0]+' '+q[1].toFixed(1)).join('L'):'');
  $('#crackfill').style.opacity=cl((p-.86)/.14);if(p>.86)return hide;return d>0?{...svgPt($('#crackv'),W[n][0],W[n][1]),s:13}:null};
+// the same spongy parts filling in two builds. k runs 0 (resting) to 1 (full); each shape is one path at rest and the same path full
+{const I='#141213',mix=(a,b,k)=>{const n=b.match(/-?[\d.]+/g);let i=0;return a.replace(/-?[\d.]+/g,v=>(+v+(n[i++]-v)*k).toFixed(1))},m=(a,b,k)=>a+(b-a)*k,T=['#FF5A36','#F28C9A','#FFC94D'];
+const flip=d=>{let i=0;return d.replace(/-?[\d.]+/g,v=>i++%2?v:240-v)};
+// sponge: little rooms, small and pale at rest, big and red when full
+const pat=(id,k)=>`<defs><pattern id="${id}" width="13" height="13" patternUnits="userSpaceOnUse"><circle cx="3.5" cy="3.5" r="${m(1.1,2.9,k)}" fill="#A3122C"/><circle cx="10" cy="10" r="${m(1.1,2.9,k)}" fill="#A3122C"/></pattern></defs>`;
+const part=(d,c,id)=>`<path d="${d}" fill="${c}"/><path d="${d}" fill="url(#${id})" stroke="${I}" stroke-width="3" stroke-linejoin="round"/>`;
+const leg=(d,w,id)=>`<path d="${d}" fill="none" stroke="${I}" stroke-width="${w+6}" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${T[1]}" stroke-width="${w}" stroke-linecap="round"/><path d="${d}" fill="none" stroke="url(#${id})" stroke-width="${w}" stroke-linecap="round"/>`;
+const ghost=d=>`<path d="${d}" fill="none" stroke="${I}" stroke-width="2.5" stroke-dasharray="3 6" stroke-linecap="round"/>`;
+const CB=['M112 116 C100 126 80 166 84 196 C87 212 97 210 98 197 C99 170 107 146 112 116Z','M113 114 C92 120 62 164 67 204 C72 230 100 226 102 203 C103 172 110 146 113 114Z'],CS=['M110 108 C105 88 107 68 120 64 C133 68 135 88 130 108Z','M105 110 C98 86 101 58 120 53 C139 58 142 86 135 110Z'];
+const PS=['M103 160 L103 112 L137 112 L137 160 C130 170 110 170 103 160Z','M94 160 L94 62 L146 62 L146 160 C136 173 104 173 94 160Z'],PU=['M114 114 L114 164 C100 182 103 212 120 214 C137 212 140 182 126 164 L126 114Z','M111 64 L111 164 C91 186 95 226 120 228 C145 226 149 186 129 164 L129 64Z'],PT=['M99 115 C97 92 108 78 120 76 C132 78 143 92 141 115 C129 122 111 122 99 115Z','M89 66 C87 34 103 12 120 10 C137 12 153 34 151 66 C134 77 106 77 89 66Z'];
+const R=[];for(let y=-4;y<=4;y++)for(let x=-4;x<=4;x++){const a=x+(y&1?.5:0),b=y*.87;if(Math.hypot(a,b)<3.7)R.push([a,b])}
+const draw=k=>{
+ const L='M115 74 C90 78 60 125 36 224',p='fcp';
+ $('#fc18').innerHTML=pat(p,k)+leg(L,m(13,21,k),p)+leg(flip(L),m(13,21,k),p)+CB.slice(0,1).map(d=>part(mix(d,CB[1],k),T[2],p)+part(mix(flip(d),flip(CB[1]),k),T[2],p)).join('')+part(mix(CS[0],CS[1],k),T[1],p)+`<ellipse cx="120" cy="${m(110,112,k)}" rx="${m(8.5,12,k)}" ry="${m(9.5,13,k)}" fill="${T[0]}"/><ellipse cx="120" cy="${m(110,112,k)}" rx="${m(8.5,12,k)}" ry="${m(9.5,13,k)}" fill="url(#${p})" stroke="${I}" stroke-width="3"/>`+(k>.5?ghost(CS[0])+ghost(CB[0])+ghost(flip(CB[0])):'');
+ const Q='M115 150 C90 154 72 178 54 232',q='fpp';
+ $('#fp18').innerHTML=pat(q,k)+leg(Q,m(13,20,k),q)+leg(flip(Q),m(13,20,k),q)+part(mix(PS[0],PS[1],k),T[1],q)+part(mix(PU[0],PU[1],k),T[2],q)+part(mix(PT[0],PT[1],k),T[0],q)+(k>.5?ghost(PT[0]):'');
+ // the slice: rooms fill, the sponge pushes out, and the drains between it and its wrapper go flat
+ const s=m(62,87,k),w=m(84,95,k),g=s/4.25;
+ $('#fs18').innerHTML=`<circle cx="120" cy="125" r="${w}" fill="#F7C6CE" stroke="${I}" stroke-width="7"/><circle cx="120" cy="125" r="${s}" fill="${T[1]}"/>`+R.map(([x,y])=>`<circle cx="${(120+x*g).toFixed(1)}" cy="${(125+y*g).toFixed(1)}" r="${(g*m(.2,.46,k)).toFixed(1)}" fill="${k>.3?'#C4152F':'#A3122C'}"/>`).join('')+
+ Array.from({length:8},(_,i)=>`<ellipse cx="0" cy="${-(s+w-3)/2}" rx="${m(12,14,k)}" ry="${m(7,1.6,k)}" fill="#8FD3FF" stroke="${I}" stroke-width="${m(2.5,1.5,k)}" transform="translate(120 125) rotate(${i*45+22})"/>`).join('')};
+const SAY=['<b>Resting.</b> A little blood flows in, and the same amount drains out. Tiny muscles keep the rooms small.','<b>Filling.</b> The tiny muscles relax and blood rushes into the rooms. The sponge swells and squashes its own drains, so blood stays in. In a penis the drains get squashed nearly shut, so it goes hard. A clitoris has a stretchier wrapper, so it swells without going as hard.'];
+const b=$('#fill18'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;let k=0,raf=0;
+const say=i=>{$('#fsay18').innerHTML=SAY[i]};
+b.addEventListener('click',()=>{const to=b.getAttribute('aria-pressed')==='true'?0:1,from=k,t0=performance.now(),ms=to?2400:1600;b.setAttribute('aria-pressed',!!to);b.textContent=to?'Let it drain':'Let the blood in';say(to);
+ cancelAnimationFrame(raf);if(calm){draw(k=to);return}
+ const f=t=>{const x=cl((t-t0)/ms);draw(k=from+(to-from)*eio(x));if(x<1)raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f)});
+draw(0);say(0)}
 // the wheel of reasons
 const O='#141213',NO=['No','reason'],SL=[NO,['Dreamy','sleep'],NO,['Full','bladder'],NO,['Touch'],NO,['A','thought'],NO,['Puberty']],CO=['#FFE14D','#FF5A36','#9EE6C9','#8FD3FF','#FFE14D','#FF8FC7','#9EE6C9','#FF5A36','#FFE14D','#8FD3FF'],SA=360/SL.length;
 const SAY=['No reason. Carry on.','Still no reason.','No reason. In maths. Of course.','Nope. Nothing. It just did.','No reason. Your body is testing the equipment.','No reason. Again.'];
-const WHY={1:['Dreamy sleep.','You get a few erections every night, often while you\'re dreaming. Testosterone climbs overnight too. You just woke up during one.'],3:['Full bladder.','It can press on a nerve that sets one off. Go and wee.'],5:['Something rubbed.','Undies, a doona, rolling over. Touch can do it without you deciding anything.'],7:['A thought.','A crush, a daydream, a scene in a movie. Your brain can start one too.'],9:['Puberty.','Your hormones are changing, and erections come with that.']};
+const WHY={1:['Dreamy sleep.','Blood comes and goes down there all night, mostly while you\'re dreaming. You just woke up during one.'],3:['Full bladder.','If you\'ve got a penis, a full bladder can press on a nerve that sets one off. Go and wee.'],5:['Something rubbed.','Undies, a doona, rolling over. Touch can do it without you deciding anything.'],7:['A thought.','A crush, a daydream, a scene in a movie. Your brain can start one too.'],9:['Puberty.','Your hormones are changing, and erections come with that.']};
 const at=(d,r)=>{const a=d*Math.PI/180;return(r*Math.cos(a)).toFixed(1)+' '+(r*Math.sin(a)).toFixed(1)};
 $('#wheel18').innerHTML='<g transform="translate(160 178)"><g class="rot">'+SL.map((t,i)=>`<path d="M0 0 L${at((i-.5)*SA-90,140)} A140 140 0 0 1 ${at((i+.5)*SA-90,140)}Z" fill="${CO[i]}" stroke="${O}" stroke-width="4" stroke-linejoin="round"/><g transform="rotate(${i*SA})">${t.map((x,j)=>`<text y="${(t[1]?-119:-110)+j*17}" fill="${O}">${x}</text>`).join('')}</g>`).join('')+`</g><circle r="20" fill="#F4EDE1" stroke="${O}" stroke-width="4"/></g><path d="M142 8 H178 L160 48Z" fill="#F4EDE1" stroke="${O}" stroke-width="4" stroke-linejoin="round"/>`;
 let turn=0,nth=0,said=0,wt;const PLAN=[0,1,4,3,8,2,5,6,7,9],still=matchMedia('(prefers-reduced-motion:reduce)').matches;
