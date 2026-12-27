@@ -1,0 +1,44 @@
+/* Page 13, parts two and three: the monkey, the comebacks, the snack packet and the phone bed */
+.monk,.cbk,.pack{border-radius:22px;overflow:hidden;background:#141213;color:#F4EDE1;margin:0 0 16px}
+.monk svg,.cbk svg{display:block;width:100%;height:auto}
+#monk svg{cursor:pointer;touch-action:manipulation}
+.mpan{padding:14px 20px 20px}.mpan p{margin:0 0 14px;font-size:18px;line-height:1.4}
+#monksay{min-height:4.2em}#pbsay{min-height:2.8em}
+.mpan p b{display:block;font:400 clamp(20px,1.6vw,24px)/1.2 "Archivo Black",sans-serif;margin:0 0 2px}
+.mbt{display:flex;flex-wrap:wrap;gap:10px}
+.plate :is(.mbt,.cbk .rp) button{margin:0;border:2px solid #F4EDE1;background:transparent;color:#F4EDE1;border-radius:999px;min-height:var(--M);padding:6px 18px;font-size:var(--Mf);font-weight:600;line-height:1.2}
+.plate :is(.mbt,.cbk .rp) button:is(.on,[aria-pressed=true]){background:#F4EDE1;color:#141213}
+.plate .mbt button.lo{margin-left:auto;background:#FFE14D;border-color:#FFE14D;color:#141213}
+#monk .night{opacity:0;transition:opacity .7s}#monk.dark .night{opacity:1}
+#monk .day{transition:opacity .7s}#monk.dark .day{opacity:0}
+[data-page="13c"] .h3b{margin-top:26px}
+.gpick{margin:0}
+
+.cbk{margin:14px 0}
+.cbk .bub{font:400 18px "Archivo Black",sans-serif;text-anchor:middle}
+.cbk .cpan{padding:14px 18px 18px}
+.cbk .rp{display:flex;flex-wrap:wrap;gap:10px}
+.plate .cbk .dnx{margin:14px 0 0;border:0;background:#FF5A36;color:#141213}
+
+.pack{padding:18px 20px 20px}
+.pack h3{margin:0 0 4px}.pack>p{margin:0 0 14px}
+.pack .bar{display:block;width:100%;height:auto;margin:0 0 -10px;position:relative;z-index:1}
+.pack .ing{background:#FFFDF6;color:#141213;border-radius:0 0 14px 14px;padding:24px 16px 16px}
+.pack .ing b{display:block;font:400 17px/1.2 "Archivo Black",sans-serif;margin:0 0 10px}
+.pack .ing div{display:flex;flex-wrap:wrap;gap:10px 9px}
+.plate .pack .ing button{position:relative;margin:0;border:2px solid #141213;border-radius:9px;background:transparent;color:#141213;min-height:44px;padding:5px 12px;font-size:17px;font-weight:600;line-height:1.2}
+.plate .pack .ing button.fac{background:#141213;color:#FFE14D}.plate .pack .ing button.kit{border-style:dashed}
+.pack .fb{min-height:76px!important}
+.pack .fb.so{display:flex;align-items:center;margin:14px 0 0!important;padding:10px 14px;border-radius:12px;background:rgba(255,255,255,.12);font-size:17px;line-height:1.35}
+@media (max-height:520px){
+ #monk svg{max-height:66vh}#pbed svg{max-height:58vh}.cbk svg{max-height:50vh}
+ .mpan{padding:10px 14px 14px}.mpan p{font-size:16px;margin-bottom:10px}.mbt{gap:7px}
+ .plate :is(.mbt,.cbk .rp) button{padding:6px 13px}
+}
+@media (prefers-reduced-motion:no-preference){
+ #pbed .zz{animation:zz 2.6s infinite ease-in-out}#pbed .bz{animation:bz .16s infinite alternate linear;transform-box:fill-box;transform-origin:center}
+ #pbed .tuck{animation:tuck .5s cubic-bezier(.3,1.4,.5,1) both}.cbk .in{animation:bubin .3s cubic-bezier(.3,1.4,.5,1) both;transform-box:fill-box;transform-origin:50% 100%}
+}
+@keyframes zz{0%{transform:translateY(6px);opacity:0}40%,70%{opacity:1}100%{transform:translateY(-12px);opacity:0}}
+@keyframes bz{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
+@keyframes tuck{from{transform:translateY(-26px)}}@keyframes bubin{from{transform:scale(.7);opacity:0}}
