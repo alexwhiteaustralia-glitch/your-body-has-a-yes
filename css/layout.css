@@ -201,9 +201,11 @@
 /* page 18: the wheel. Room for the longest reason is held open so nothing jumps */
 .spin #why18{font:400 var(--Lf)/1.4 Newsreader,serif;min-height:8.6em}
 .spin #why18 b{display:block;font:400 22px/1.2 "Archivo Black",sans-serif;margin:0 0 4px}
-#wheel18 text{font-size:14px}
+.spin{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}
+@media (min-width:760px){.pair18:has(.spin){grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}}
+@media (max-width:600px){.spin{grid-template-columns:1fr}}
 .plate :is(.spin,.fill18) .btn{background:#FFE14D;color:#141213;border-color:#FFE14D}
-@media (max-height:520px) and (min-width:600px){.pair18:has(.spin){grid-template-columns:minmax(0,1fr)}.spin svg{max-height:66vh}}
+@media (max-height:520px) and (min-width:600px){.pair18:has(.spin){grid-template-columns:minmax(0,1fr)}.spin svg{max-height:74vh}}
 
 /* the page is set to a dark colour scheme, so browsers type in white unless told otherwise: every light field says dark, out loud */
 #shrink textarea,.hb input,.addrow input,#jar textarea{color:#141213;caret-color:#141213;color-scheme:light}
