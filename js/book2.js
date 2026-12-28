@@ -368,23 +368,37 @@ FX.crack=(o,p)=>{const d=cl((p-.06)/.72),n=Math.max(1,Math.round(d*200));wave.se
 // the same spongy parts filling in two builds. k runs 0 (resting) to 1 (full); each shape is one path at rest and the same path full
 {const I='#141213',mix=(a,b,k)=>{const n=b.match(/-?[\d.]+/g);let i=0;return a.replace(/-?[\d.]+/g,v=>(+v+(n[i++]-v)*k).toFixed(1))},m=(a,b,k)=>a+(b-a)*k,T=['#FF5A36','#F28C9A','#FFC94D'];
 const flip=d=>{let i=0;return d.replace(/-?[\d.]+/g,v=>i++%2?v:240-v)};
-// sponge: little rooms, small and pale at rest, big and red when full
-const pat=(id,k)=>`<defs><pattern id="${id}" width="13" height="13" patternUnits="userSpaceOnUse"><circle cx="3.5" cy="3.5" r="${m(1.1,2.9,k)}" fill="#A3122C"/><circle cx="10" cy="10" r="${m(1.1,2.9,k)}" fill="#A3122C"/></pattern></defs>`;
-const part=(d,c,id)=>`<path d="${d}" fill="${c}"/><path d="${d}" fill="url(#${id})" stroke="${I}" stroke-width="3" stroke-linejoin="round"/>`;
-const leg=(d,w,id)=>`<path d="${d}" fill="none" stroke="${I}" stroke-width="${w+6}" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${T[1]}" stroke-width="${w}" stroke-linecap="round"/><path d="${d}" fill="none" stroke="url(#${id})" stroke-width="${w}" stroke-linecap="round"/>`;
-const ghost=d=>`<path d="${d}" fill="none" stroke="${I}" stroke-width="2.5" stroke-dasharray="3 6" stroke-linecap="round"/>`;
+// blood vessels: one main line down the middle of each part, with twigs. Fine and faint at rest, thick and deep red when full
+const hex=(a,b,k)=>'#'+[1,3,5].map(i=>Math.round(m(parseInt(a.substr(i,2),16),parseInt(b.substr(i,2),16),k)).toString(16).padStart(2,'0')).join('');
+const DEEP=['#F0452A','#E8637A','#F7AE3A'],tint=(i,k)=>hex(T[i],DEEP[i],k),VR=k=>hex('#C2475E','#A8142F',k);
+const line=(d,w,k,o=1)=>`<path d="${d}" fill="none" stroke="${VR(k)}" stroke-width="${w.toFixed(1)}" stroke-linecap="round" stroke-linejoin="round" opacity="${m(.55,1,k)*o}"/>`;
+// P: points down the middle. h: how far the twigs may reach at each point. n: how many twigs
+const vein=(P,h,n,k)=>{const at=t=>{const x=t*(P.length-1),i=Math.min(P.length-2,x|0),f=x-i;return[P[i][0]+(P[i+1][0]-P[i][0])*f,P[i][1]+(P[i+1][1]-P[i][1])*f]};
+ let tw='';for(let i=0;i<n;i++){const t=(i+.6)/(n+.4),[x,y]=at(t),[X,Y]=at(Math.min(1,t+.03)),[u,v]=at(Math.max(0,t-.03)),L=Math.hypot(X-u,Y-v)||1,dx=(X-u)/L,dy=(Y-v)/L,s=i%2?1:-1,r=h(t)*(i%3?1:.82),p=(a,b)=>(x+dx*a-dy*b*s).toFixed(1)+' '+(y+dy*a+dx*b*s).toFixed(1);
+  tw+=`M${p(0,0)} C${p(r*.9,0)} ${p(r*1.1,r*.9)} ${p(r*2.3,r*.95)}`+(r>7?`M${p(r*1.05,r*.5)} Q${p(r*1.5,r*.3)} ${p(r*2.1,r*.4)}`:'')}
+ return line('M'+P.map(q=>q[0].toFixed(1)+' '+q[1].toFixed(1)).join('L'),m(1.5,3,k),k)+line(tw,m(1,1.7,k),k)};
+const bez=(a,b,c,d)=>Array.from({length:25},(_,i)=>{const t=i/24,u=1-t;return[0,1].map(j=>u*u*u*a[j]+3*u*u*t*b[j]+3*u*t*t*c[j]+t*t*t*d[j])});
+const mir=P=>P.map(([x,y])=>[240-x,y]);
+const part=(d,c,w=3)=>`<path d="${d}" fill="${c}" stroke="${I}" stroke-width="${w}" stroke-linejoin="round"/>`;
+const leg=(d,w,c)=>`<path d="${d}" fill="none" stroke="${I}" stroke-width="${w+6}" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`;
+// the resting shape, same scale, standing beside the full one
+const ghost=(x,y,g,k)=>`<g opacity="${cl((k-.55)/.35).toFixed(2)}"><g transform="translate(${x} ${y})" stroke="${I}" stroke-width="3" stroke-linejoin="round">${g}</g><text x="${120+x}" y="54" text-anchor="middle" font-family="Archivo Black, sans-serif" font-size="17" fill="${I}">At rest</text></g>`;
 const CB=['M112 116 C100 126 80 166 84 196 C87 212 97 210 98 197 C99 170 107 146 112 116Z','M113 114 C92 120 62 164 67 204 C72 230 100 226 102 203 C103 172 110 146 113 114Z'],CS=['M110 108 C105 88 107 68 120 64 C133 68 135 88 130 108Z','M105 110 C98 86 101 58 120 53 C139 58 142 86 135 110Z'];
 const PS=['M103 160 L103 112 L137 112 L137 160 C130 170 110 170 103 160Z','M94 160 L94 62 L146 62 L146 160 C136 173 104 173 94 160Z'],PU=['M114 114 L114 164 C100 182 103 212 120 214 C137 212 140 182 126 164 L126 114Z','M111 64 L111 164 C91 186 95 226 120 228 C145 226 149 186 129 164 L129 64Z'],PT=['M99 115 C97 92 108 78 120 76 C132 78 143 92 141 115 C129 122 111 122 99 115Z','M89 66 C87 34 103 12 120 10 C137 12 153 34 151 66 C134 77 106 77 89 66Z'];
-const R=[];for(let y=-4;y<=4;y++)for(let x=-4;x<=4;x++){const a=x+(y&1?.5:0),b=y*.87;if(Math.hypot(a,b)<3.7)R.push([a,b])}
+const LC=bez([115,74],[90,78],[60,125],[36,224]).reverse(),LP=bez([115,150],[90,154],[72,178],[54,232]).reverse();
+// the slice: soft uneven rooms, squashed slits at rest and plump when full
+const R=[];for(let y=-3;y<=3;y++)for(let x=-4;x<=4;x++){const a=x+(y&1?.5:0),b=y*.87;if(Math.hypot(a,b)<3.1){const n=R.length;R.push([a+Math.sin(n*7.1)*.09,b+Math.cos(n*4.7)*.09,n])}}
+const room=(x,y,n,g,k)=>{const q=Array.from({length:6},(_,i)=>{const t=i*Math.PI/3+n,j=1+Math.sin(n*3.3+i*2.4)*.13,r=g*j,ex=Math.cos(t)*r*m(.4,.52,k),ey=Math.sin(t)*r*m(.13,.5,k),z=n*1.9*(1-k)+n*.6;return[x+ex*Math.cos(z)-ey*Math.sin(z),y+ex*Math.sin(z)+ey*Math.cos(z)]}),h=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2],f=p=>p.map(v=>v.toFixed(1)).join(' ');
+ return'M'+f(h(q[5],q[0]))+q.map((p,i)=>`Q${f(p)} ${f(h(p,q[(i+1)%6]))}`).join('')+'Z'};
 const draw=k=>{
- const L='M115 74 C90 78 60 125 36 224',p='fcp';
- $('#fc18').innerHTML=pat(p,k)+leg(L,m(13,21,k),p)+leg(flip(L),m(13,21,k),p)+CB.slice(0,1).map(d=>part(mix(d,CB[1],k),T[2],p)+part(mix(flip(d),flip(CB[1]),k),T[2],p)).join('')+part(mix(CS[0],CS[1],k),T[1],p)+`<ellipse cx="120" cy="${m(110,112,k)}" rx="${m(8.5,12,k)}" ry="${m(9.5,13,k)}" fill="${T[0]}"/><ellipse cx="120" cy="${m(110,112,k)}" rx="${m(8.5,12,k)}" ry="${m(9.5,13,k)}" fill="url(#${p})" stroke="${I}" stroke-width="3"/>`+(k>.5?ghost(CS[0])+ghost(CB[0])+ghost(flip(CB[0])):'');
- const Q='M115 150 C90 154 72 178 54 232',q='fpp';
- $('#fp18').innerHTML=pat(q,k)+leg(Q,m(13,20,k),q)+leg(flip(Q),m(13,20,k),q)+part(mix(PS[0],PS[1],k),T[1],q)+part(mix(PU[0],PU[1],k),T[2],q)+part(mix(PT[0],PT[1],k),T[0],q)+(k>.5?ghost(PT[0]):'');
- // the slice: rooms fill, the sponge pushes out, and the drains between it and its wrapper go flat
- const s=m(62,87,k),w=m(84,95,k),g=s/4.25;
- $('#fs18').innerHTML=`<circle cx="120" cy="125" r="${w}" fill="#F7C6CE" stroke="${I}" stroke-width="7"/><circle cx="120" cy="125" r="${s}" fill="${T[1]}"/>`+R.map(([x,y])=>`<circle cx="${(120+x*g).toFixed(1)}" cy="${(125+y*g).toFixed(1)}" r="${(g*m(.2,.46,k)).toFixed(1)}" fill="${k>.3?'#C4152F':'#A3122C'}"/>`).join('')+
- Array.from({length:8},(_,i)=>`<ellipse cx="0" cy="${-(s+w-3)/2}" rx="${m(12,14,k)}" ry="${m(7,1.6,k)}" fill="#8FD3FF" stroke="${I}" stroke-width="${m(2.5,1.5,k)}" transform="translate(120 125) rotate(${i*45+22})"/>`).join('')};
+ const L='M115 74 C90 78 60 125 36 224',w=m(13,21,k),b=[[110,124],[101,144],[93,168],[m(91,88,k),200]].reverse(),bh=t=>m(4,11,k)*(1-t*.65);
+ $('#fc18').innerHTML=leg(L,w,tint(1,k))+leg(flip(L),w,tint(1,k))+vein(LC,()=>w*.36,7,k)+vein(mir(LC),()=>w*.36,7,k)+part(mix(CB[0],CB[1],k),tint(2,k))+part(mix(flip(CB[0]),flip(CB[1]),k),tint(2,k))+vein(b,bh,4,k)+vein(mir(b),bh,4,k)+part(mix(CS[0],CS[1],k),tint(1,k))+vein([[120,102],[120,m(76,68,k)]],t=>m(5,8,k)*(1-t*.6),2,k)+`<ellipse cx="120" cy="${m(110,112,k)}" rx="${m(8.5,12,k)}" ry="${m(9.5,13,k)}" fill="${tint(0,k)}" stroke="${I}" stroke-width="3"/>`+ghost(104,0,`<path d="${CS[0]}" fill="${T[1]}"/><ellipse cx="120" cy="110" rx="8.5" ry="9.5" fill="${T[0]}"/>`,k);
+ const Q='M115 150 C90 154 72 178 54 232',v=m(13,20,k),x=m(108.5,102.5,k),top=m(118,72,k),sh=()=>m(2.6,5.4,k),side=[[x,162],[x,top]],ty=m(116,68,k),tt=m(84,22,k),tw=m(12,20,k);
+ $('#fp18').innerHTML=leg(Q,v,tint(1,k))+leg(flip(Q),v,tint(1,k))+vein(LP,()=>v*.36,5,k)+vein(mir(LP),()=>v*.36,5,k)+part(mix(PS[0],PS[1],k),tint(1,k))+vein(side,sh,m(3,5,k)|0,k)+vein(mir(side),sh,m(3,5,k)|0,k)+part(mix(PU[0],PU[1],k),tint(2,k))+vein([[120,m(206,218,k)],[120,top]],t=>t<.3?m(7,11,k):m(3,4.5,k),m(5,7,k)|0,k)+part(mix(PT[0],PT[1],k),tint(0,k))+
+  line(`M120 ${ty} V${tt+6}`+[-1,1].map(s=>`M120 ${ty-4} Q${120+s*tw*.8} ${ty-8} ${120+s*tw} ${m(98,42,k)}M120 ${m(104,52,k)} Q${120+s*tw*.5} ${m(100,46,k)} ${120+s*tw*.55} ${m(89,28,k)}`).join(''),m(1.2,2.6,k),k)+ghost(82,0,`<path d="M103 112 V160 H137 V112Z" fill="${T[1]}"/><path d="M114 112 V160 H126 V112Z" fill="${T[2]}"/><path d="${PT[0]}" fill="${T[0]}"/>`,k);
+ const s=m(62,87,k),o=m(84,95,k),g=s/3.55;
+ $('#fs18').innerHTML=`<circle cx="120" cy="125" r="${o}" fill="#F7C6CE" stroke="${I}" stroke-width="7"/><circle cx="120" cy="125" r="${s}" fill="${tint(1,k*.4)}"/><path d="${R.map(([x,y,n])=>room(120+x*g,125+y*g,n,g*m(1,1.04,k),k)).join('')}" fill="${hex('#A3344B','#BF1631',k)}"/>`+
+ Array.from({length:8},(_,i)=>`<ellipse cx="0" cy="${-(s+o-3)/2}" rx="${m(12,14,k)}" ry="${m(7,1.6,k)}" fill="#8FD3FF" stroke="${I}" stroke-width="${m(2.5,1.5,k)}" transform="translate(120 125) rotate(${i*45+22})"/>`).join('')};
 const SAY=['<b>Resting.</b> A little blood flows in, and the same amount drains out. Tiny muscles keep the rooms small.','<b>Filling.</b> The tiny muscles relax and blood rushes into the rooms. The sponge swells and squashes its own drains, so blood stays in. In a penis the drains get squashed nearly shut, so it goes hard. A clitoris has a stretchier wrapper, so it swells without going as hard.'];
 const b=$('#fill18'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;let k=0,raf=0;
 const say=i=>{$('#fsay18').innerHTML=SAY[i]};
