@@ -239,7 +239,7 @@
 #doorsvg text{font-family:"Archivo Black",sans-serif;text-anchor:middle}#dknock text{font-size:28px;fill:#D62D20}
 #dleaf{transform-origin:146px 152px;transition:transform .6s cubic-bezier(.4,0,.2,1)}#doorsvg.open #dleaf{transform:skewY(7deg) scaleX(.2)}
 #dhang{transform-origin:302px 140px}
-.dpan{padding:16px 20px 20px;min-height:226px}
+.dpan{padding:16px 20px 20px;min-height:266px}
 .dpan p{margin:0}.dpan .dwho{font-size:16px;font-style:italic}
 .dpan .dsay{font:400 clamp(20px,1.6vw,24px)/1.25 "Archivo Black",sans-serif;margin:2px 0 14px}
 .dsay b{display:block;font:400 19px/1.45 Newsreader,serif;margin-top:8px}
@@ -250,7 +250,10 @@
 @media (prefers-reduced-motion:reduce){#dknock.pop{opacity:1}}
 @keyframes swg{0%{transform:rotate(24deg)}25%{transform:rotate(-15deg)}50%{transform:rotate(8deg)}75%{transform:rotate(-4deg)}100%{transform:none}}
 @keyframes thd{50%{transform:translate(-3px,1px)}}@keyframes kpop{0%{opacity:0}12%,70%{opacity:1}100%{opacity:0}}
-@media (max-height:520px){.dgame svg{max-height:62vh}.dpan{min-height:200px;padding:12px 16px 16px}}
+@media (max-height:520px){.dgame svg{max-height:62vh}.dpan{min-height:236px;padding:12px 16px 16px}}
+
+#doorsvg:not(.tap){cursor:default}.dpan .fb:is(.yes,.no){margin:0 0 14px!important}.dpan .fb:empty{display:none}
+@media (prefers-reduced-motion:no-preference){#dgu{transition:transform .9s linear}}
 
 /* page 20: house of cards and the road trip */
 .duo svg{max-height:none}.duo p{min-height:2.9em}
