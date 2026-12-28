@@ -179,7 +179,7 @@
 @media (max-height:520px){.tpick{gap:8px}.tpick button{font-size:17px;padding:8px 14px;min-height:44px}}
 @media (min-width:700px){#holes .opts{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .plate:not(.thinking) .think .cupa{display:flex;align-items:center;gap:20px;margin-top:14px}
-.cups{flex:none;width:132px;height:auto;background:#FFF7F1;border-radius:14px;padding:10px 12px}
+.cups{flex:none;width:150px;height:auto;background:#FFF7F1;border-radius:14px;padding:10px 12px}
 /* page 16: play is the main button, the four parts sit beside it */
 .phs{align-items:center;gap:10px}
 .phs .playc{display:inline-flex;align-items:center;gap:12px;background:#FF5A36;color:#141213;margin:0 14px 0 0}.cyc .playc svg{width:18px;height:18px}
