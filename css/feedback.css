@@ -5,7 +5,6 @@
 #fbform.sent iframe{height:230px}
 body.onfb #fnext{display:none}
 .fbalt{margin-top:28px}.fbalt h3{font-size:22px;margin:0 0 10px}.fbalt .btn{margin:0 0 8px}.fbalt p{margin:0 0 4px}
-.fbnext{margin-top:30px}.plate .wrap>.pause.fbnext{display:block}.pause.fbnext .next:not(.go){display:inline-block;margin-top:6px}
 .fbcon{width:min(1180px,100%);margin:34px auto 0}.fbcon p{margin:0 0 10px}.fbcon .btn{margin:0}
 @media (min-width:760px){.plate[data-page=feedback] .wrap:has(>.fx){grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);column-gap:48px}}
 @media (min-width:760px) and (max-width:959px){.plate[data-page=feedback] .wrap:has(>.fx){column-gap:28px}#fbform{padding:4px 16px 12px}}

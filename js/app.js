@@ -54,6 +54,8 @@ const store={get(){try{return JSON.parse(localStorage.getItem(KEY))||null}catch(
 
 function unlock(n,scroll){
  for(let i=0;i<=n&&i<chunks.length;i++)chunks[i].classList.remove('locked');
+ // the feedback page opens with Where to get help, so you just keep scrolling into it
+ if(chunks[n]?.dataset.page==='help')chunks[n+1]?.classList.remove('locked');
  reached=Math.max(reached,n);
  $('#bar').style.width=(reached/(chunks.length-1)*100)+'%';
  store.set({reached});
@@ -76,7 +78,7 @@ $$('.wipeall').forEach(b=>{let t;b.addEventListener('click',()=>{
 try{if(sessionStorage.getItem('ybhay-cleared')){sessionStorage.removeItem('ybhay-cleared');const m=$('#modesay');m.textContent='All cleared. Nothing is saved on this device now.';m.classList.add('on');setTimeout(()=>m.classList.remove('on'),6000)}}catch(e){}
 const saved=store.get();
 if(saved&&saved.reached>0){$('#back').hidden=false;$('#resume').focus()}
-$('#resume').addEventListener('click',()=>{$('#back').hidden=true;unlock(saved.reached,false);const t=chunks[Math.min(saved.at??saved.reached,saved.reached)];requestAnimationFrame(()=>t.scrollIntoView())});
+$('#resume').addEventListener('click',()=>{$('#back').hidden=true;unlock(saved.reached,false);const a=chunks[saved.at],t=a&&live(a)?a:chunks[saved.reached];requestAnimationFrame(()=>t.scrollIntoView())});
 $('#restart').addEventListener('click',()=>{$('#back').hidden=true;store.set({reached:0})});
 
 // iPhones start a text selection from the nearest words when you hold a finger still, even on a button.

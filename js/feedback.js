@@ -1,5 +1,5 @@
 // The feedback page, last of all. The form is a Tally form in its own frame, so it can't see anything the book saves.
-// It loads only once a grown-up opens this page. Nobody's email address is in this file: see api/hello.js.
+// It loads only when someone scrolls close to this page. Nobody's email address is in this file: see api/hello.js.
 (()=>{
 const box=document.getElementById('fbform'),sec=box.closest('.chunk'),ID='fbframe',ORIGIN='https://tally.so';
 const SRC=ORIGIN+'/embed/Dq52pN?alignLeft=1&hideTitle=1&transparentBackground=1';
