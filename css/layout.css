@@ -337,4 +337,4 @@
 .vn{font:400 16px "Archivo Black",sans-serif;fill:#141213}.vs{font:15px Newsreader,Georgia,serif;fill:#3A3436}
 
 /* the last open page keeps room under it, so the Ready button never sits on an answer */
-@media (max-width:640px){.plate:has(+.locked){padding-bottom:176px}}
+@media (max-width:640px){.plate:not(.locked):not(:has(~.chunk:not(.locked))){padding-bottom:176px!important}}
