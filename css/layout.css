@@ -234,6 +234,7 @@
 @keyframes stp{from{transform:rotate(-20deg)}to{transform:rotate(20deg)}}
 
 /* page 19: things you added can be taken off again. Clear everything turns red while it waits for the second tap */
+.addrow:has(+.goodnote){margin-bottom:8px}.plate .goodnote{margin:0 0 18px}
 .goods .own{display:inline-flex;max-width:100%;border:2px solid #141213;border-radius:999px;overflow:hidden}.goods .own:has([aria-pressed=true]){background:#141213}
 .goods .own button{border:0;min-height:calc(var(--M) - 4px);font-size:var(--Mf);font-weight:600;line-height:1.2;overflow-wrap:anywhere;text-align:left}
 .goods .own>button:first-child{padding:6px 8px 6px 16px}.goods .own .rmg{flex:none;width:44px;padding:0;justify-content:center;color:#141213;background:none}.goods .own:has([aria-pressed=true]) .rmg{color:#FFB000}
