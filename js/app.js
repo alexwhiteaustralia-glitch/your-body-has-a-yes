@@ -238,7 +238,7 @@ let saving=false;
 let watching=false,carry=false,rested=null,hold=0,lastIn=0,ran=0;const wb=$('#watch'),say=$('#modesay');let sayT;
 function setWatch(on,tell){watching=on&&!reduce;carry=false;rested=null;$('#mwatch').setAttribute('aria-pressed',watching);$('#mscroll').setAttribute('aria-pressed',!watching);
  if(tell){say.textContent=watching?'Scenes play. Pages wait for you.':'You\'re in charge. Scroll down to keep going.';say.classList.add('on');clearTimeout(sayT);sayT=setTimeout(()=>say.classList.remove('on'),4200)}}
-const busy=()=>['#idx','#jar','#sos','#back'].some(q=>!$(q).hidden);
+const busy=()=>['#idx','#jar','#sos','#back'].some(q=>!$(q).hidden)||$('#terms').open;
 function watchStep(dt,now){
  const c=chunks[cur];if(!c||now<hold||now-lastIn<700||busy())return;
  const r=c.getBoundingClientRect(),go=d=>{ran=now;scrollBy(0,d)},h=VH();

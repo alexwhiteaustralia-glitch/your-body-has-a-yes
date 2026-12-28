@@ -1,0 +1,25 @@
+/* Terms, opened from the bottom bar. Quieter than Help, which stays last. Colours are fixed, so the page behind never tints it */
+#turn #termsbtn{opacity:.8}#turn #helpbtn{font-weight:700}
+#terms{width:100%;height:100%;max-width:none;max-height:none;margin:0;border:0;padding:0;background:#F4EDE1;color:#141213;overflow:auto;overscroll-behavior:contain;color-scheme:light}
+#terms::backdrop{background:#F4EDE1}
+body:has(#terms[open]){overflow:hidden}
+#terms .tbar{position:sticky;top:0;height:0;z-index:1;display:flex;justify-content:flex-end}
+#termsx{margin:14px max(14px,env(safe-area-inset-right)) 0 0;height:44px;flex:none;border:0;border-radius:999px;background:#141213;color:#F4EDE1;padding:0 20px;font-weight:600}
+#terms .twrap{width:min(1180px,100%);margin:0 auto;padding:76px max(16px,env(safe-area-inset-right)) 56px max(16px,env(safe-area-inset-left))}
+#terms h2{font-size:clamp(34px,7vw,56px);margin:0 0 12px;outline:0}
+#terms h3{font-size:24px;margin:0 0 8px}
+#terms a{color:inherit}
+#terms ul{margin:0;padding-left:1.1em}#terms li{margin:0 0 .5em}
+#terms .tlead{max-width:62ch;font-size:19px;margin-bottom:24px}
+.tcols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.tcols section{border-radius:22px;padding:22px}.tcols section>:last-child{margin-bottom:0}
+.tnever{background:#FF9E6B}.talways{background:#9EE6C9}.twho{background:#FFE14D}
+#terms .twho .btn{margin:4px 0 8px}
+.ttext{columns:2;column-gap:48px;margin-top:36px}
+.ttext section{margin:0 0 30px}.ttext h3{break-after:avoid}.ttext p,.ttext li{break-inside:avoid}
+#termspriv{scroll-margin-top:72px}
+#fbterms{border:0;background:none;padding:6px 0;min-height:44px;text-decoration:underline;text-underline-offset:3px;font-size:16px}
+@media (max-width:959px){.tcols{grid-template-columns:repeat(2,minmax(0,1fr))}.twho{grid-column:1/-1}}
+@media (max-width:639px){.tcols{grid-template-columns:1fr}.ttext{columns:1}}
+/* upright phones: "Jar" for short, so Terms and Help fit on one line */
+.jsm{display:none}@media (max-width:480px){.jlg{display:none}.jsm{display:inline}}

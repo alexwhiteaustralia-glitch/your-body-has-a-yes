@@ -16,13 +16,13 @@ addEventListener('message',e=>{
 });
 // the floating button would sit on top of the form
 new IntersectionObserver(e=>document.body.classList.toggle('onfb',e[e.length-1].isIntersecting),{rootMargin:'-45% 0px'}).observe(sec);
-const b=document.getElementById('fbmail'),say=document.getElementById('fbsay');
-b.addEventListener('click',async()=>{
+// the same button sits in Terms
+[['fbmail','fbsay'],['termsmail','termssay']].forEach(([id,out])=>{const say=document.getElementById(out);document.getElementById(id).addEventListener('click',async()=>{
  say.textContent='Opening your email app.';
  try{const r=await fetch('/api/hello',{method:'POST',headers:{'x-ybhay':'tap'}});if(!r.ok)throw 0;
   location.href='mailto:'+(await r.json()).to+'?subject='+encodeURIComponent('Your Body Has a Yes: feedback');
   setTimeout(()=>{say.textContent='Nothing opened? The form gets to Alex too.'},2500);
  }catch(x){say.textContent="That didn't work. The form gets to Alex too."}
-});
+})});
 document.getElementById('fbgo').addEventListener('click',()=>{const n=YB.chunks.indexOf(sec);document.getElementById('idx').hidden=true;document.getElementById('open').setAttribute('aria-expanded',false);YB.unlock(n,false);requestAnimationFrame(()=>sec.scrollIntoView())});
 })();

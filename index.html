@@ -1839,6 +1839,7 @@ body.ending:not(.ended) #fnext,body.ending #watch,body.ending #stop,body.ending 
   <p>This book is still being shaped, and you can help. Skip anything you like. If you leave your name and email blank, Alex won't know who you are.</p>
   <p>Please leave out kids' names, and anything private a kid told you.</p>
   <p class="small">The form runs on a service called Tally. It stores your answers and emails them to Alex, who made this book.</p>
+  <button type="button" id="fbterms">What happens to your answers</button>
   <div class="fbalt"><h3>Rather just write?</h3><button class="btn" type="button" id="fbmail">Email Alex</button><p class="small">Alex will see the address you write from.</p><p id="fbsay" class="small" role="status"></p></div>
   <div class="fx"><div id="fbform"></div></div>
  </div>
@@ -1879,7 +1880,72 @@ body.ending:not(.ended) #fnext,body.ending #watch,body.ending #stop,body.ending 
 <div id="idx" hidden role="dialog" aria-modal="true" aria-labelledby="idxh"><button id="close" type="button">Close</button><h2 id="idxh">All 27 pages.</h2><p>Seven sittings, a few pages each. Don't do it all in one go. Jump to any page.</p><div class="cards" id="cards"></div><div class="fbcon"><p>Read enough to have an opinion? Grown-ups can tell Alex.</p><button class="btn" type="button" id="fbgo">Give feedback</button></div><div class="wipebox" style="width:min(1180px,100%);margin:34px auto 0"><p class="small">Names, jar questions and your place are saved on this device only. So is what feels good, for 24 hours.</p><button class="wipeall" type="button">Clear everything</button></div></div>
 <div id="bar" aria-hidden="true"></div>
 <div id="rotate" role="dialog" aria-labelledby="roth"><div><div class="ph" aria-hidden="true"></div><h2 id="roth">Turn your phone sideways.</h2><p>This book is made for a bigger screen. It works best on a laptop or tablet, or a phone held sideways.</p><button type="button" id="rotok">Carry on upright anyway</button></div></div>
-<button id="fnext" type="button" hidden></button><div id="hudbg" aria-hidden="true"></div><div id="hud"><span id="mark">your body has a yes<b>.</b></span><button type="button" id="crumb" title="Open contents">Start</button></div><div id="watch" role="group" aria-label="How to move through the book"><button type="button" id="mscroll" aria-pressed="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v11M3.500 8.500 8 13l4.500-4.500"/></svg>Scroll</button><button type="button" id="mwatch" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="tri" d="M4.500 2.800v10.400L13 8z"/></svg>Watch</button></div><p id="modesay" role="status"></p><div id="turn" role="status"><b id="who">Together</b><button type="button" id="stop">Pause here</button><button type="button" id="jarbtn">Question jar<span id="jarn"></span></button><button type="button" id="helpbtn">Help</button></div>
+<button id="fnext" type="button" hidden></button><div id="hudbg" aria-hidden="true"></div><div id="hud"><span id="mark">your body has a yes<b>.</b></span><button type="button" id="crumb" title="Open contents">Start</button></div><div id="watch" role="group" aria-label="How to move through the book"><button type="button" id="mscroll" aria-pressed="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v11M3.500 8.500 8 13l4.500-4.500"/></svg>Scroll</button><button type="button" id="mwatch" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="tri" d="M4.500 2.800v10.400L13 8z"/></svg>Watch</button></div><p id="modesay" role="status"></p><div id="turn" role="status"><b id="who">Together</b><button type="button" id="stop">Pause here</button><button type="button" id="jarbtn"><span class="jlg">Question jar</span><span class="jsm">Jar</span><span id="jarn"></span></button><button type="button" id="termsbtn">Terms</button><button type="button" id="helpbtn">Help</button></div>
+<dialog id="terms" aria-labelledby="termsh">
+ <div class="tbar"><button type="button" id="termsx">Close</button></div>
+ <div class="twrap">
+  <h2 id="termsh" tabindex="-1">Terms, in plain words.</h2>
+  <p class="tlead">For the grown-up. This covers what you're agreeing to, what happens to your information and how the book was made. If you use the book, you're agreeing to these terms. Last changed 29 December 2026.</p>
+  <div class="tcols">
+   <section class="tnever"><h3>Never</h3><p>What I will never do.</p><ul>
+    <li>Sell your information, or put ads in the book.</li>
+    <li>Track you or your kid through the book. No accounts, no visitor statistics, no ad trackers.</li>
+    <li>Collect what you type in the book. Names, questions and lists stay on your device. The feedback form is separate, and it's for grown-ups.</li>
+    <li>Use AI image generators to picture kids or bodies.</li>
+    <li>Give instructions for sex or self-touch. The book names things plainly. It doesn't teach technique.</li></ul></section>
+   <section class="talways"><h3>Always</h3><p>What I will always do.</p><ul>
+    <li>Keep Help one tap away on every page after the cover.</li>
+    <li>Let anyone pass on any question, no reason needed.</li>
+    <li>Be open about how AI was used, and what experts have and haven't checked.</li>
+    <li>Read the feedback you send.</li>
+    <li>Fix a fact when I find out it's wrong.</li></ul></section>
+   <section class="twho"><h3>Who is accountable</h3><p>Me, Alex White. I made this book and I decide what goes in it. AI helped, but it doesn't answer for any of it. I do. If something's wrong, or you want to know how a page came about, ask me.</p>
+    <button type="button" class="btn" id="termsmail">Email Alex</button><p id="termssay" class="small" role="status"></p></section>
+  </div>
+  <div class="ttext">
+   <section><h3>Your part</h3>
+    <p>This is a free resource for parents, guardians and other grown-ups caring for a kid. It talks openly about bodies, puberty, pleasure, sex and porn, with drawings of body parts.</p>
+    <p><strong>Read it yourself first</strong>, so nothing in it surprises you. The book says 10 to 13 and up, but that's a guide. Kids differ, and you know yours.</p>
+    <p>As with any book or website, choosing it is up to you. You're responsible for deciding whether it suits your child's age and stage, which pages to use, and being there while they use it.</p></section>
+   <section><h3>What it is, and isn't</h3>
+    <p>It's general education. It isn't medical, psychological or legal advice, and it can't replace someone who knows your child. For a health worry, see a GP. In danger, call <a href="tel:000">000</a>. The Help button lists people to talk to.</p>
+    <p>Laws and helplines in the book are Australian. If you live elsewhere, check your own.</p>
+    <p>Other websites I link to run themselves. I don't control what's on them.</p></section>
+   <section><h3>If something goes wrong</h3>
+    <p>I've taken care with this book, but it's free, it's still being shaped, and it comes as it is. I can't promise that it's complete, free of mistakes, always online or right for every child.</p>
+    <p>As far as the law allows, I'm not liable for loss or harm that comes from using the book or relying on it.</p>
+    <p>Some rights can't be signed away, including rights under the Australian Consumer Law. Nothing here takes those from you.</p></section>
+   <section><h3>Sharing it</h3>
+    <p>Use it with the kids you care for, and share the link with other grown-ups. Please ask me before you copy, change, republish or sell any of it.</p></section>
+   <section id="termspriv"><h3>Privacy</h3>
+    <p><strong>What stays on your device.</strong> The names of your trusted people, your jar questions, your place, and which talks you've had or passed on. What feels good is saved too, and forgotten after 24 hours. None of it is sent to me. Anyone using the same device and browser could see it, so there's a Clear everything button in Contents.</p>
+    <p><strong>When you visit.</strong> A company called Vercel hosts the site, and the lettering comes from Google Fonts. Like any website, both receive your internet address and basic details about your browser. That can show roughly where you are, such as your city. Both may handle it outside Australia.</p>
+    <p><strong>If you send the feedback form.</strong> It asks for your thoughts and, if you like, your first name, email, country, age range and gender, and the age ranges and genders of kids in your life. You can skip any of it. Please leave out kids' names and anything private.</p>
+    <p>The form runs on Tally, which loads when you scroll to the feedback page and stores answers in Europe. A copy goes to my Gmail. I use the answers to improve the book, and to reply if you left an email. I use an AI assistant, Claude, to help me sort through them.</p>
+    <p><strong>If you email me,</strong> I'll see your address and whatever you write.</p>
+    <p><strong>Your say.</strong> Email me to see, fix or delete what you've sent. If you stayed anonymous, tell me roughly when you sent it and what it said, so I can find it. For more on privacy rights in Australia, see <a href="https://www.oaic.gov.au">oaic.gov.au</a>.</p></section>
+   <section><h3>How AI was used</h3>
+    <p>I worked with Claude, an AI made by Anthropic. It helped write the words, wrote the code, and drew the pictures and diagrams in code. It also helped look up facts and check them against sources.</p>
+    <p>The idea and the direction are mine, and some of the lines are too. Nothing goes live until I say so.</p></section>
+   <section><h3>How it gets revised</h3>
+    <p>I go through the book in rounds, change what isn't working, and use feedback from other grown-ups. That's still going, and AI can get things wrong, so tell me if you spot something.</p>
+    <p><strong>No health professional has signed off the book yet.</strong> A review by a sexologist and a gynaecologist is planned.</p></section>
+   <section><h3>Some of the sources</h3>
+    <p>These were used to check facts. They haven't reviewed or endorsed the book.</p>
+    <ul>
+     <li><a href="https://raisingchildren.net.au">Raising Children Network</a>: puberty timing, screens</li>
+     <li><a href="https://www.jeanhailes.org.au">Jean Hailes</a>: periods</li>
+     <li><a href="https://www.labialibrary.org.au">Labia Library</a>, Women's Health Victoria: how vulvas vary</li>
+     <li><a href="https://www.betterhealth.vic.gov.au">Better Health Channel</a> and <a href="https://shinesa.org.au">SHINE SA</a>: how penises vary</li>
+     <li><a href="https://www.healthychildren.org">HealthyChildren.org</a>, American Academy of Pediatrics: growth</li>
+     <li><a href="https://aifs.gov.au/resources/resource-sheets/age-consent-laws-australia">Australian Institute of Family Studies</a>: age of consent laws</li>
+     <li><a href="https://www.esafety.gov.au">eSafety Commissioner</a>: porn and online safety</li>
+    </ul></section>
+   <section><h3>If these terms change</h3>
+    <p>I'll update this page and the date at the top.</p></section>
+  </div>
+ </div>
+</dialog>
 <div id="sos" hidden role="dialog" aria-labelledby="sosh"><h2 id="sosh" tabindex="-1" style="outline:0">Need someone else?</h2><p>If anyone has hurt you, scared you, or touched you in a way that's not okay, it isn't your fault, even if they're family. You can tell a different grown-up, like a teacher, or talk to someone now.</p><p id="sosfive" hidden></p><p><strong>Kids Helpline <a href="tel:1800551800">1800 55 1800</a></strong><br>Free, day or night, about anything. Webchat at <a href="https://kidshelpline.com.au">kidshelpline.com.au</a></p><p><strong><a href="tel:000">000</a></strong> if you're in danger right now.</p><div class="sosg"><p class="small">For grown-ups</p><p><strong>If your kid tells you someone hurt or scared them</strong></p><p>Kids can worry they won't be believed, or that they'll be blamed, and they may not say so. So say it for them: "I'm glad you told me. I believe you. It's not your fault."</p></div><button class="btn" type="button" id="sosx" style="margin:0">Close</button></div>
 <div id="jar" hidden role="dialog" aria-labelledby="jarh"><h2 id="jarh">Question jar</h2><p>Questions to come back to. Saved on this device only.</p><textarea id="jarin" autocomplete="off" placeholder="A question for later" aria-label="A question for later"></textarea><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="go" type="button" id="jaradd" style="margin:0">Put it in the jar</button><button class="btn" type="button" id="jarclose" style="margin:0;color:inherit">Close</button></div><div id="jarl"></div></div>
 <div id="back" hidden><div><h2>Welcome back.</h2><p id="backmsg">Pick up where you left off?</p><button class="go" type="button" id="resume">Carry on</button><br><button class="btn" type="button" id="restart" style="color:var(--bone)">Start from the beginning</button><div class="wipebox" style="margin-top:26px"><p class="small">Names, jar questions and your place are saved on this device only. So is what feels good, for 24 hours.</p><button class="wipeall" type="button">Clear everything</button></div></div></div>
@@ -1888,6 +1954,7 @@ body.ending:not(.ended) #fnext,body.ending #watch,body.ending #stop,body.ending 
 <link rel="stylesheet" href="css/layout.css">
 <link rel="stylesheet" href="css/builder.css">
 <link rel="stylesheet" href="css/feedback.css">
+<link rel="stylesheet" href="css/terms.css">
 <script src="js/app.js"></script>
 <script src="js/book2.js"></script>
 <script src="js/cast.js"></script>
@@ -1895,6 +1962,7 @@ body.ending:not(.ended) #fnext,body.ending #watch,body.ending #stop,body.ending 
 <script src="js/people.js"></script>
 <script src="js/builder.js"></script>
 <script src="js/feedback.js"></script>
+<script src="js/terms.js"></script>
 
 </body>
 </html>
