@@ -225,20 +225,26 @@ function frame(now){
  if(top){const R=document.documentElement.style;const L=irisUp?irisUp.dataset:look(top);R.setProperty('--hb',L.bg);R.setProperty('--hf',L.fg)}
  if(mid){cur=chunks.indexOf(mid);if(!saving){$('#who').textContent=mid.dataset.who}$('#crumb').textContent=mid.dataset.crumb}
  fbUpdate(mid);
- if(watching)watchStep(dt);
+ if(watching)watchStep(dt,now);
+ else{const sc=mid&&cur>0&&scenes.find(o=>o.sec===mid);wb.classList.toggle('nudge',!!sc&&sc.t>=sc.dur)} // scene over: the Scroll arrow bobs
  requestAnimationFrame(frame)}
 let saving=false;
 
-// watch mode: scrolls for you, stops at every Ready button
-let watching=false,watchWanted=false;const wb=$('#watch');
-function setWatch(on,keep){watching=on&&!reduce;if(on)watchWanted=true;else if(!keep)watchWanted=false;wb.textContent=watching?'Stop':'Watch';wb.setAttribute('aria-pressed',watching)}
-function watchStep(dt){
- const lastLive=chunks.filter(live).at(-1),r=lastLive.getBoundingClientRect();
- if(r.bottom<=VH()+4){setWatch(false,true);fb.classList.remove('pulse');void fb.offsetWidth;fb.classList.add('pulse');fb.focus({preventScroll:true});return}
- const sc=scenes.find(o=>o.sec===chunks[cur]);if(sc&&sc.t<sc.dur){const r=sc.sec.getBoundingClientRect();if(Math.abs(r.top)<4)return;scrollBy(0,Math.sign(r.top)*Math.min(Math.abs(r.top),VH()*.6*dt/1000));return}
- const inPlate=chunks[cur]?.classList.contains('plate');
- const th=chunks[cur];if(th&&th.classList.contains('thinking')){const tr=th.querySelector('.think').getBoundingClientRect();if(tr.top<VH()*.45){setWatch(false,true);[fb,th.querySelector('.tgo')].forEach(e=>{e.classList.remove('pulse');void e.offsetWidth;e.classList.add('pulse')});return}}
- scrollBy(0,VH()*(inPlate?.36:.3)*dt/1000)}
+// Scroll or Watch. Scroll: you move the book. Watch: the scenes between pages play and carry you to the next page, then wait there while you read
+let watching=false,carry=false,rested=null,hold=0,lastIn=0,ran=0;const wb=$('#watch'),say=$('#modesay');let sayT;
+function setWatch(on,tell){watching=on&&!reduce;carry=false;rested=null;$('#mwatch').setAttribute('aria-pressed',watching);$('#mscroll').setAttribute('aria-pressed',!watching);
+ if(tell){say.textContent=watching?'Scenes play. Pages wait for you.':'You\'re in charge. Scroll down to keep going.';say.classList.add('on');clearTimeout(sayT);sayT=setTimeout(()=>say.classList.remove('on'),4200)}}
+const busy=()=>['#idx','#jar','#sos','#back'].some(q=>!$(q).hidden);
+function watchStep(dt,now){
+ const c=chunks[cur];if(!c||now<hold||now-lastIn<700||busy())return;
+ const r=c.getBoundingClientRect(),go=d=>{ran=now;scrollBy(0,d)},h=VH();
+ if(!c.classList.contains('scene')){ // a page: arrive at its top, then leave the reading to you
+  if(carry&&r.top>1)go(Math.min(r.top,h*.36*dt/1000+.5));else{carry=false;rested=c}
+  return}
+ if(rested&&chunks[cur+1]===rested){setWatch(false);return} // you went back up on purpose
+ const sc=scenes.find(o=>o.sec===c);
+ if(sc.t<sc.dur){if(Math.abs(r.top)>=4)go(Math.sign(r.top)*Math.min(Math.abs(r.top),h*.6*dt/1000));else ran=now;return}
+ if(chunks[cur+1]&&live(chunks[cur+1])){carry=true;go(h*.36*dt/1000+.5)}}
 const fb=$('#fnext');let fbKey='',fbGo=null;
 // Next takes you to Try this and Talk about it before it takes you off the page
 const seenStop=new WeakSet();
@@ -247,7 +253,7 @@ function nextStop(c){
  c.querySelectorAll('[data-stop]').forEach(x=>L.push([x,x.dataset.stop]));
  if(y&&t&&/^Try this/.test(y.textContent))L.push([y,'Try this']);
  if(t)L.push([t,'Talk about it']);
- const end=scrollY+VH()>=document.documentElement.scrollHeight-4;
+ const end=scrollY+VH()>=document.documentElement.scrollHeight-4||c.getBoundingClientRect().bottom<=VH()+4;
  for(const[el,label]of L){if(seenStop.has(el))continue;const r=el.getBoundingClientRect();if(r.top<120||r.top<VH()*.62&&(el===y||r.bottom<VH()-40)||end)seenStop.add(el);else return{el,label}}
  return null}
 function fbUpdate(mid){
@@ -264,13 +270,14 @@ function fbUpdate(mid){
  fb.hidden=!!tucked;fb.textContent=label;fb.dataset.dir=think||dis?'':stop?'down':mode==='top'?'':'on';if(!fb.dataset.dir)delete fb.dataset.dir;fb.disabled=dis;fb.dataset.mode=mode;
  fb.style.setProperty('--fb',L.fg);fb.style.setProperty('--ff',L.bg);
  if(changed){fb.classList.remove('swap');void fb.offsetWidth;fb.classList.add('swap')}
- fbGo=think?()=>{mid.classList.remove('thinking');fbKey=''}:stop?()=>scrollBy({top:stop.el.getBoundingClientRect().top-92,behavior:reduce?'auto':'smooth'}):mode==='gate'?()=>g.click():mode==='go'?()=>{const t=chunks.slice(i+1).find(c=>live(c)&&c.classList.contains('plate'))||nx;t.scrollIntoView({behavior:reduce?'auto':'smooth'})}:()=>scrollTo({top:0,behavior:reduce?'auto':'smooth'})}
+ fbGo=think?()=>{mid.classList.remove('thinking');fbKey=''}:stop?()=>{seenStop.add(stop.el);scrollBy({top:Math.min(stop.el.getBoundingClientRect().top-92,mid.getBoundingClientRect().bottom-VH()),behavior:reduce?'auto':'smooth'})}:mode==='gate'?()=>g.click():mode==='go'?()=>{const t=watching&&nx.classList.contains('scene')&&mid.classList.contains('plate')?nx:chunks.slice(i+1).find(c=>live(c)&&c.classList.contains('plate'))||nx;t.scrollIntoView({behavior:reduce?'auto':'smooth'})}:()=>scrollTo({top:0,behavior:reduce?'auto':'smooth'})}
 fb.addEventListener('click',()=>{fb.classList.remove('pulse');fbGo&&fbGo()});
-wb.addEventListener('click',()=>setWatch(!watching));
+$('#mwatch').addEventListener('click',()=>setWatch(true,true));$('#mscroll').addEventListener('click',()=>setWatch(false,true));
 $('#crumb').addEventListener('click',()=>$('#open').click());
-const resumeWatch=()=>{if(watchWanted&&!watching)setTimeout(()=>{if(watchWanted)setWatch(true)},1100)};
-document.addEventListener('click',e=>{if(e.target.closest('.next,#fnext'))resumeWatch()});
-['wheel','touchstart','keydown'].forEach(t=>addEventListener(t,e=>{if(watching&&!(t==='keydown'&&(e.target===wb||e.target===fb)))setWatch(false)},{passive:true}));
+document.addEventListener('click',e=>{if(e.target.closest('.next,#fnext')){hold=performance.now()+1100;rested=null}});
+// scrolling while a scene is playing hands the book back to you. Leftover wheel spin from the page before doesn't count
+['wheel','touchmove','keydown'].forEach(t=>addEventListener(t,e=>{if(!watching||t==='keydown'&&(!/^(Arrow(Up|Down)|Page|Home|End| )/.test(e.key)||e.target.closest('button,input,textarea')))return;
+ const n=performance.now(),fresh=n-lastIn>250;lastIn=n;if(fresh&&n-ran<120)setWatch(false,true)},{passive:true}));
 $('#stop').addEventListener('click',()=>{saving=true;setTimeout(()=>saving=false,2500)});
 requestAnimationFrame(frame);
 
