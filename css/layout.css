@@ -335,3 +335,6 @@
 .varynote{margin:14px 0 18px}.varynote p{margin:0 0 .6em}.varynote[hidden]{display:none}
 @media (max-width:959px){.mapwrap[data-v=body]{padding-top:50px}.vn{font-size:20px!important}.vs{font-size:17.5px!important}}
 .vn{font:400 16px "Archivo Black",sans-serif;fill:#141213}.vs{font:15px Newsreader,Georgia,serif;fill:#3A3436}
+
+/* the last open page keeps room under it, so the Ready button never sits on an answer */
+@media (max-width:640px){.plate:has(+.locked){padding-bottom:176px}}
