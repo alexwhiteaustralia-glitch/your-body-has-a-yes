@@ -12,7 +12,6 @@
 #monk .night{opacity:0;transition:opacity .7s}#monk.dark .night{opacity:1}
 #monk .day{transition:opacity .7s}#monk.dark .day{opacity:0}
 [data-page="13c"] .h3b{margin-top:26px}
-.gpick{margin:0}
 
 .cbk{margin:14px 0}
 .cbk .bub{font:400 18px "Archivo Black",sans-serif;text-anchor:middle}
