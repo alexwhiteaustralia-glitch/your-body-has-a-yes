@@ -328,3 +328,10 @@
 @media (max-height:520px){[data-crumb="For my daughter"] .kar{font-size:min(3.6vw,7.4svh)!important;margin:0 0 .28em!important}[data-crumb="For my daughter"] .wrap{transform:translateY(-4svh)}#shameword{top:57%!important}#shamelbl{bottom:21svh!important;font-size:19px!important}[data-fx=bubble] .wrap{padding-top:22px}}
 @media (min-height:521px){[data-fx=bubble] .wrap{padding-top:34px}}
 @media (max-height:520px) and (min-width:760px){#draw{height:74svh!important;translate:0 5svh}}
+
+/* body maps: start on the whole body, tap the ring to go closer. Captions and note for the six examples */
+.dive{cursor:pointer}.mapwrap.hide .dive{pointer-events:none}.mapwrap.hide .ring{opacity:0}
+@media (prefers-reduced-motion:no-preference){.ring{transform-box:fill-box;transform-origin:center;animation:ringp 1.6s ease-in-out 6 alternate}@keyframes ringp{to{transform:scale(1.12)}}}
+.varynote{margin:14px 0 18px}.varynote p{margin:0 0 .6em}.varynote[hidden]{display:none}
+@media (max-width:959px){.mapwrap[data-v=body]{padding-top:50px}.vn{font-size:20px!important}.vs{font-size:17.5px!important}}
+.vn{font:400 16px "Archivo Black",sans-serif;fill:#141213}.vs{font:15px Newsreader,Georgia,serif;fill:#3A3436}

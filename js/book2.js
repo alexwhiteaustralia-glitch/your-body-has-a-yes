@@ -106,8 +106,10 @@ const both=a=>a.concat(a.map(([x,y,w,h])=>[640-x,y,w,h])),BACK={Shoulders:[[411,
   in:{'Vas deferens':both([[216,232,20,120],[247,118,30,22]]),Epididymis:both([[232,398,18,46]]),Testicle:[[257,400,27,40],[384,390,27,40]],Bladder:[[320,146,54,50]],Prostate:[[320,222,36,24]],Urethra:[[320,310,14,125]]}}};
 ['f','m'].forEach(k=>{
  const wrap=$('#map'+k),svgs=[...wrap.querySelectorAll('svg')];
- const V=['body','out','in','vary'],show=i=>svgs.forEach((s,j)=>s.style.display=j===i?'block':'none');show(1);
- $$(`.tabs[data-map=${k}] button`).forEach(b=>b.addEventListener('click',()=>{$$(`.tabs[data-map=${k}] button`).forEach(x=>x.setAttribute('aria-pressed',x===b));const cv=b.dataset.v==='clit';if(k==='f'){$('#clitpane').hidden=!cv;wrap.style.display=cv?'none':'';if(cv){$('.game[data-game=f]').style.display='none';window.YB.clitOpen();return}}show(V.indexOf(b.dataset.v));const nl=b.dataset.v==='vary';$(`.game[data-game=${k}]`).style.display=nl?'none':'';wrap.querySelector('.lblsw').hidden=nl;pick()}));
+ const V=['body','out','in','vary'],show=i=>svgs.forEach((s,j)=>s.style.display=j===i?'block':'none');show(0);wrap.dataset.v='body';
+ // the ring on the whole body dives in to the closer view
+ wrap.querySelector('.dive').addEventListener('click',()=>{if(!wrap.classList.contains('hide'))$(`.tabs[data-map=${k}] [data-v=out]`).click()});
+ $$(`.tabs[data-map=${k}] button`).forEach(b=>b.addEventListener('click',()=>{$$(`.tabs[data-map=${k}] button`).forEach(x=>x.setAttribute('aria-pressed',x===b));const cv=b.dataset.v==='clit';if(k==='f'){const vy=b.dataset.v==='vary';$('#varynote').hidden=!vy;$('#smallf').hidden=vy;$('#clitpane').hidden=!cv;wrap.style.display=cv?'none':'';if(cv){$('.game[data-game=f]').style.display='none';window.YB.clitOpen();return}}show(V.indexOf(b.dataset.v));const nl=b.dataset.v==='vary';wrap.dataset.v=b.dataset.v;$(`.game[data-game=${k}]`).style.display=nl?'none':'';wrap.querySelector('.lblsw').hidden=nl;pick()}));
 // one state: labels off means the game is on. The switch on the drawing and the button under it both flip it
  const g=$(`.game[data-game=${k}]`),sw=wrap.querySelector('.lblsw'),word=g.querySelector('.gword'),bh=g.querySelector('[data-act=hide]'),bs=g.querySelector('[data-act=show]'),bn=g.querySelector('[data-act=next]'),ask=word.textContent;
  const gb=g.querySelector('.fb');let cur=null,got=false;
