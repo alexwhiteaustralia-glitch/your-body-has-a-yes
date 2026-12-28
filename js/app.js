@@ -69,9 +69,11 @@ chunks.forEach((c,i)=>c.querySelectorAll('.next').forEach(b=>b.addEventListener(
 $('#stop').addEventListener('click',()=>{store.set({reached,at:cur});$('#who').textContent='Saved. Come back any time.'});
 // clear everything saved on this device: two taps, no pop-up
 $$('.wipeall').forEach(b=>{let t;b.addEventListener('click',()=>{
- if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Tap again to clear it all';t=setTimeout(()=>{delete b.dataset.sure;b.textContent='Clear everything'},5000);return}
+ const p=b.parentNode.querySelector('p');
+ if(!b.dataset.sure){const was=p.textContent;b.dataset.sure=1;b.textContent='Tap again to clear it all';p.textContent='Nothing is cleared yet. One more tap clears everything you added, ticked or saved.';p.setAttribute('role','status');t=setTimeout(()=>{delete b.dataset.sure;b.textContent='Clear everything';p.textContent=was},6000);return}
  clearTimeout(t);[localStorage,sessionStorage].forEach(s=>{try{Object.keys(s).filter(k=>k.startsWith('ybhay')).forEach(k=>s.removeItem(k))}catch(e){}});
- try{history.scrollRestoration='manual'}catch(e){}location.reload()})});
+ try{sessionStorage.setItem('ybhay-cleared','1');history.scrollRestoration='manual'}catch(e){}location.reload()})});
+try{if(sessionStorage.getItem('ybhay-cleared')){sessionStorage.removeItem('ybhay-cleared');const m=$('#modesay');m.textContent='All cleared. Nothing is saved on this device now.';m.classList.add('on');setTimeout(()=>m.classList.remove('on'),6000)}}catch(e){}
 const saved=store.get();
 if(saved&&saved.reached>0){$('#back').hidden=false;$('#resume').focus()}
 $('#resume').addEventListener('click',()=>{$('#back').hidden=true;unlock(saved.reached,false);const t=chunks[Math.min(saved.at??saved.reached,saved.reached)];requestAnimationFrame(()=>t.scrollIntoView())});

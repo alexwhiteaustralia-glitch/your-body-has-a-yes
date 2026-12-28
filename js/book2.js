@@ -446,10 +446,18 @@ FX.sunrise=(o,p)=>{const h=VH(),w=vw(),R=eio(cl((p-.5)/.5))*Math.hypot(w,h*1.2)*
  $('#sunfill').style.clipPath=`circle(${R}px at 50% ${h*1.2}px)`;
  if(p<.5)return null;return R>h*1.1?hide:{x:w/2,y:Math.max(80,h*1.2-R-12),s:16}};
 const GOODS=['Sun on skin','A belly laugh','Dancing','A hug you wanted','Cold water on a hot day','Hot showers','A soft blanket','Music up loud','Fresh sheets','A big stretch','Floating in the sea','Being tickled, when you want it'];
-const KEYG='ybhay-goods';let mine=[];try{mine=JSON.parse(localStorage.getItem(KEYG))||[]}catch(e){}
-function goods(){$('#goods').innerHTML=[...GOODS,...mine].map(g=>`<button type="button" aria-pressed="false">${g.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c])}</button>`).join('');$$('#goods button').forEach(b=>b.addEventListener('click',()=>b.setAttribute('aria-pressed','true')))}
-goods();
-const addGood=()=>{const v=$('#goodadd').value.trim();if(!v)return;mine.push(v);try{localStorage.setItem(KEYG,JSON.stringify(mine))}catch(e){}$('#goodadd').value='';goods()};
+// what you add and what you've ticked are both kept on this device. Clear everything takes them with it
+const KEYG='ybhay-goods',KEYT='ybhay-goodticks',load=k=>{try{const v=JSON.parse(localStorage.getItem(k));return Array.isArray(v)?v:null}catch(e){return null}},keep=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let mine=load(KEYG)||[];const ticked=new Set(load(KEYT)||mine);
+const goodChip=(g,own)=>{const b=document.createElement('button');b.type='button';b.textContent=g;b.setAttribute('aria-pressed',ticked.has(g));
+ b.addEventListener('click',()=>{const on=!ticked.has(g);on?ticked.add(g):ticked.delete(g);b.setAttribute('aria-pressed',on);keep(KEYT,[...ticked])});if(!own)return b;
+ const w=document.createElement('span'),x=document.createElement('button');w.className='own';x.type='button';x.className='rmg';x.setAttribute('aria-label','Remove '+g);x.innerHTML='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg>';
+ x.addEventListener('click',()=>{mine=mine.filter(m=>m!==g);ticked.delete(g);keep(KEYG,mine);keep(KEYT,[...ticked]);w.remove();$('#goodadd').focus({preventScroll:true})});w.append(b,x);return w};
+$('#goods').replaceChildren(...GOODS.map(g=>goodChip(g)),...mine.map(g=>goodChip(g,true)));
+// it feels good, so it arrives ticked. Add something that's already there and that one gets ticked instead
+const addGood=()=>{const v=$('#goodadd').value.trim();if(!v)return;$('#goodadd').value='';const old=[...GOODS,...mine].find(g=>g.toLowerCase()===v.toLowerCase());
+ if(old){if(!ticked.has(old))[...$$('#goods button')].find(b=>b.textContent===old).click();return}
+ mine.push(v);ticked.add(v);keep(KEYG,mine);keep(KEYT,[...ticked]);$('#goods').append(goodChip(v,true))};
 $('#goodbtn').addEventListener('click',addGood);$('#goodadd').addEventListener('keydown',e=>{if(e.key==='Enter')addGood()});
 // the door. The kid picks the sign, the grown-up reads it and does what it says. Only "Knock first" gets a knock, and then the kid answers.
 // SIGN: name, words on the sign, its colour, text colour, what the grown-up says as they leave it alone
