@@ -1829,6 +1829,19 @@ body.ending:not(.ended) #fnext,body.ending #watch,body.ending #stop,body.ending 
   </div>
   <div class="wipebox" style="margin-top:18px"><p class="small">Names, jar questions and your place are saved on this device only. So is what feels good, for 24 hours.</p><button class="wipeall" type="button">Clear everything</button></div>
   <p style="margin-top:16px" class="small">For grown-ups: <a style="color:#FFE14D" href="https://sexedrescue.com">sexedrescue.com</a> · <a style="color:#FFE14D" href="https://www.esafety.gov.au/parents">esafety.gov.au/parents</a></p>
+  <div class="pause fbnext"><p>Grown-ups: got two minutes? Alex would love to know what you thought.</p><button class="next" type="button">Give feedback</button></div>
+ </div>
+</section>
+<!-- ============ FEEDBACK ============ -->
+<section class="chunk locked plate" data-page="feedback" data-bg="#9EE6C9" data-fg="#141213" data-who="Grown-up" data-crumb="Feedback" style="--pb:#9EE6C9;--pf:#141213">
+ <div class="wrap">
+  <p class="pg">For the grown-up</p>
+  <h2>How did it go?</h2>
+  <p>This book is still being shaped, and you can help. Skip anything you like. If you leave your name and email blank, Alex won't know who you are.</p>
+  <p>Please leave out kids' names, and anything private a kid told you.</p>
+  <p class="small">The form runs on a service called Tally. It stores your answers and emails them to Alex, who made this book.</p>
+  <div class="fbalt"><h3>Rather just write?</h3><button class="btn" type="button" id="fbmail">Email Alex</button><p class="small">Alex will see the address you write from.</p><p id="fbsay" class="small" role="status"></p></div>
+  <div class="fx"><div id="fbform"></div></div>
  </div>
 </section>
 <div class="scene" style="padding-bottom:1px"><footer class="wrap">
@@ -1868,7 +1881,7 @@ body.ending:not(.ended) #fnext,body.ending #watch,body.ending #stop,body.ending 
 .card em{font-size:14px;opacity:.7}
 </style>
 <button id="open" type="button" aria-controls="idx" aria-expanded="false">Contents</button>
-<div id="idx" hidden role="dialog" aria-modal="true" aria-labelledby="idxh"><button id="close" type="button">Close</button><h2 id="idxh">All 27 pages.</h2><p>Seven sittings, a few pages each. Don't do it all in one go. Jump to any page.</p><div class="cards" id="cards"></div><div class="wipebox" style="width:min(1180px,100%);margin:34px auto 0"><p class="small">Names, jar questions and your place are saved on this device only. So is what feels good, for 24 hours.</p><button class="wipeall" type="button">Clear everything</button></div></div>
+<div id="idx" hidden role="dialog" aria-modal="true" aria-labelledby="idxh"><button id="close" type="button">Close</button><h2 id="idxh">All 27 pages.</h2><p>Seven sittings, a few pages each. Don't do it all in one go. Jump to any page.</p><div class="cards" id="cards"></div><div class="fbcon"><p>Read enough to have an opinion? Grown-ups can tell Alex.</p><button class="btn" type="button" id="fbgo">Give feedback</button></div><div class="wipebox" style="width:min(1180px,100%);margin:34px auto 0"><p class="small">Names, jar questions and your place are saved on this device only. So is what feels good, for 24 hours.</p><button class="wipeall" type="button">Clear everything</button></div></div>
 <div id="bar" aria-hidden="true"></div>
 <div id="rotate" role="dialog" aria-labelledby="roth"><div><div class="ph" aria-hidden="true"></div><h2 id="roth">Turn your phone sideways.</h2><p>This book is made for a bigger screen. It works best on a laptop or tablet, or a phone held sideways.</p><button type="button" id="rotok">Carry on upright anyway</button></div></div>
 <button id="fnext" type="button" hidden></button><div id="hudbg" aria-hidden="true"></div><div id="hud"><span id="mark">your body has a yes<b>.</b></span><button type="button" id="crumb" title="Open contents">Start</button></div><div id="watch" role="group" aria-label="How to move through the book"><button type="button" id="mscroll" aria-pressed="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v11M3.500 8.500 8 13l4.500-4.500"/></svg>Scroll</button><button type="button" id="mwatch" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="tri" d="M4.500 2.800v10.400L13 8z"/></svg>Watch</button></div><p id="modesay" role="status"></p><div id="turn" role="status"><b id="who">Together</b><button type="button" id="stop">Pause here</button><button type="button" id="jarbtn">Question jar<span id="jarn"></span></button><button type="button" id="helpbtn">Help</button></div>
@@ -1879,12 +1892,14 @@ body.ending:not(.ended) #fnext,body.ending #watch,body.ending #stop,body.ending 
 <div id="iris" aria-hidden="true"></div>
 <link rel="stylesheet" href="css/layout.css">
 <link rel="stylesheet" href="css/builder.css">
+<link rel="stylesheet" href="css/feedback.css">
 <script src="js/app.js"></script>
 <script src="js/book2.js"></script>
 <script src="js/cast.js"></script>
 <script src="js/games.js"></script>
 <script src="js/people.js"></script>
 <script src="js/builder.js"></script>
+<script src="js/feedback.js"></script>
 
 </body>
 </html>
