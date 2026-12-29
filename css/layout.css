@@ -349,10 +349,10 @@
 .fnm{cursor:pointer}.fnm text{font-family:Newsreader,Georgia,serif;font-weight:600;fill:#141213}.fnm circle{fill:#141213}
 .fnm .fno{font:400 18px "Archivo Black",sans-serif;fill:#FFF7E6}.fnm.now circle{stroke:#D62D20;stroke-width:5}
 
-/* page 3: the seventh body is the punchline. It gets a wide spot at the end, words beside it, and a little dance */
-.figs .fig{align-content:start}
-.figs .fig:last-child{grid-column:1/-1;grid-template-columns:minmax(0,1fr) minmax(0,2fr);grid-template-rows:1fr auto auto 1fr;justify-items:start;text-align:left;column-gap:10px}
-.figs .fig:last-child svg{grid-row:1/-1}.figs .fig:last-child b{grid-area:2/2;font-size:20px}.figs .fig:last-child small{grid-area:3/2;text-align:left;font-size:16px;max-width:26ch;min-height:5.2em;padding-right:6px}
-@media (max-width:520px){.figs .fig:last-child{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (min-width:1180px) and (min-height:521px){.figs{grid-template-columns:repeat(4,minmax(0,1fr))}.figs .fig:last-child{grid-column:span 2;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);column-gap:0}.figs .fig:last-child b{font-size:17px}.figs .fig:last-child small{font-size:15px}.fig b{white-space:nowrap}}
-@media (prefers-reduced-motion:no-preference){.fig:last-child[aria-expanded=true] svg{animation:peed .22s 8 alternate ease-in-out;transform-origin:50% 95%}@keyframes peed{from{transform:rotate(-4deg) translateX(-3px)}to{transform:rotate(4deg) translateX(3px)}}}
+/* page 3: eight bodies. Four across on a laptop, three then two on a small screen, two across on an upright phone */
+.figs .fig{align-content:start}.figs .fig b{line-height:1.15}.figs small{max-width:22ch;text-wrap:balance}
+@media (min-width:521px){.figs{grid-template-columns:repeat(6,minmax(0,1fr))}.figs .fig{grid-column:span 2}.figs .fig:nth-child(n+7){grid-column:span 3}.figs .fig:nth-child(n+7) svg{width:66.6%}}
+@media (min-width:1180px) and (min-height:521px){.figs{grid-template-columns:repeat(4,minmax(0,1fr))}.figs .fig:nth-child(n){grid-column:auto}.figs .fig:nth-child(n) svg{width:100%}}
+.blk{opacity:0}.fig[aria-expanded=true] .blk{opacity:1}
+@media (prefers-reduced-motion:no-preference){.fig[aria-expanded=true] .blk{animation:blkin .3s cubic-bezier(.3,1.5,.5,1) both}@keyframes blkin{from{opacity:0;transform:translateY(-26px)}}
+ .figs .fig:last-child[aria-expanded=true] svg{animation:peed .22s 8 alternate ease-in-out;transform-origin:50% 95%}@keyframes peed{from{transform:rotate(-4deg) translateX(-3px)}to{transform:rotate(4deg) translateX(3px)}}}
