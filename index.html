@@ -361,6 +361,7 @@ button,summary,input[type=range],#touch,.plate svg,.stick,#mst,.wipe,#end,#hud,#
   <div class="fx"><div id="vol5" aria-hidden="true"></div><div class="big" id="big"></div>
 </div>
   <div class="loud">
+   <p class="jumpl">Wondering why they get so loud at your age? <a class="jump" href="#page-13m">Page 13, mood bursts</a></p>
    <h3 style="font-size:24px">When one gets loud</h3>
    <p>Pick a feeling that's around right now, even a small one. Each step turns it down a notch. Still loud at the end? That's okay. Go round again.</p>
    <ol id="loud"></ol>
@@ -830,9 +831,45 @@ body.frozen *{animation-play-state:paused!important;transition:none!important}
 </section>
 
 <!-- page 13, part two -->
-<section class="chunk locked plate thinking" data-page="13b" data-enter="cut" data-bg="#FFC83D" data-fg="#141213" data-who="Kid reads" data-crumb="Page 13, under construction" style="--pb:#FFC83D;--pf:#141213">
+<section class="chunk locked plate thinking" data-page="13m" data-enter="cut" data-bg="#FFC83D" data-fg="#141213" data-who="Kid reads" data-crumb="Page 13, mood bursts" style="--pb:#FFC83D;--pf:#141213">
  <div class="wrap">
   <p class="pg">Page 13, part two</p>
+  <h2>Mood bursts.</h2>
+  <div class="think"><p class="tl">Think first. Both guess out loud.</p><p class="tq">You were fine a minute ago. Now you're crying, and you don't know why. What could be going on?</p><p class="ta">Could be hormones, a growing brain, a bad sleep, stress, or something that happened today. Could be a mix. Sometimes nobody can tell, not even you. Big moods are a normal part of growing up, for every body.</p></div>
+  <p>Like a cloudburst, but it's you. Fine one minute, bucketing down the next.</p>
+  <p>Sometimes you get really sad, and that's okay. It doesn't mean the world's going to end, or that something's wrong with you.</p>
+  <p>It goes the other way too. You see a really cute puppy, or something you love in a shop, and you're overjoyed. Even if you can't take it home.</p>
+  <p>You don't feel the hormones. You feel the feelings. You'd have those anyway. Hormones can turn them right up.</p>
+  <p class="jumpl">Every feeling has a job, and there are ways to turn a loud one down. <a class="jump" href="#page-5">Page 5, big feelings</a></p>
+  <p class="rule">Turned up doesn't mean made up. If something upset you, it still counts.</p>
+  <p><strong>Bursts pass.</strong> If you've been sad, flat or cranky for more than two weeks, or a mood stops you doing your normal stuff, or it scares you, tell someone from your five. You don't have to wait two weeks, either. The Help button works any time.</p>
+  <div class="fx">
+   <h3>The weather machine</h3>
+   <p>Pick a moment. The feeling's already there. Now wind up the hormones, let go, and see what the weather does.</p>
+   <div class="monk" id="mood">
+    <div class="mchips" role="group" aria-label="Pick a moment"><button type="button" aria-pressed="true">No wave back</button><button type="button" aria-pressed="false">A puppy</button><button type="button" aria-pressed="false">Missing pizza</button><button type="button" aria-pressed="false">Rollerblades</button></div>
+    <svg class="sky" viewBox="0 0 480 270" role="img" aria-label="A kid outside. The weather around them grows as the dial winds up, then clears as it runs down."></svg>
+    <div class="mctl"><svg id="mdial" viewBox="-90 -90 180 180" tabindex="0" role="slider" aria-label="Hormones" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="a little"></svg>
+     <div><p id="moodsay" aria-live="polite"></p><button type="button" class="go" id="mup">Wind it up</button></div></div>
+   </div>
+   <p>This machine has one dial. You've got more: sleep, stress, a growing brain, the day you've had.</p>
+  </div>
+  <div class="pause">
+   <h3>Try this: the two-song tape</h3>
+   <p>Music can help a big feeling move. Side one is a song that matches your weather. Side two is a song for where you'd like it to go. Make one each, then play them to each other.</p>
+   <div class="songtape" id="songtape"></div>
+   <p>Is a sad song helping you cry it out, or just making you sadder? If it's making you sadder, flip the tape.</p>
+   <p class="small">Your songs aren't saved or sent anywhere. Close the book and they're gone.</p>
+   <div class="talk" data-easy="What's your weather been like today? Report it like a TV weather presenter." data-deeper="Grown-up, what were your moods like at this age? Did anyone tell you why?" data-brave="Has there been a time a mood made you wonder if something was wrong with you? What would have helped?" data-first="Grown-up goes first."></div>
+   <button class="next" type="button">Ready for part three</button>
+  </div>
+ </div>
+</section>
+
+<!-- page 13, part three -->
+<section class="chunk locked plate thinking" data-page="13b" data-enter="cut" data-bg="#FFC83D" data-fg="#141213" data-who="Kid reads" data-crumb="Page 13, under construction" style="--pb:#FFC83D;--pf:#141213">
+ <div class="wrap">
+  <p class="pg">Page 13, part three</p>
   <h2>Your body is under construction.</h2>
   <div class="think"><p class="tl">Think first. Both guess out loud.</p><p class="tq">When a body has a growth spurt, which bits usually go first?</p><p class="ta">Hands and feet. Then arms and legs, then the middle catches up. So if you're suddenly all feet and tripping over them, that's the build going to plan.</p></div>
   <p>Growing takes a lot of energy, so bodies save some up. Some get a rounder belly. Some shoot up first. Some go wide, then long, then wide again. Any gender, any order.</p>
@@ -855,15 +892,15 @@ body.frozen *{animation-play-state:paused!important;transition:none!important}
    <div class="cbk" id="cbk"></div>
    <p>Still going on about it? That's on them, not you. Tell someone from your five.</p>
    <div class="talk" data-easy="What's something good your body did this week?" data-deeper="Grown-up, what did people say about bodies when you were a kid? What do you both wish they'd said?" data-brave="Has anyone said something about your body that stuck? What would you rather have heard?" data-first="Grown-up first."></div>
-   <button class="next" type="button">Ready for part three</button>
+   <button class="next" type="button">Ready for part four</button>
   </div>
  </div>
 </section>
 
-<!-- page 13, part three -->
+<!-- page 13, part four -->
 <section class="chunk locked plate thinking" data-page="13c" data-enter="cut" data-bg="#FFC83D" data-fg="#141213" data-who="Grown-up reads" data-crumb="Page 13, look after the builder" style="--pb:#FFC83D;--pf:#141213">
  <div class="wrap">
-  <p class="pg">Page 13, part three</p>
+  <p class="pg">Page 13, part four</p>
   <h2>Look after the builder.</h2>
   <div class="think"><p class="tl">Think first. Both guess out loud.</p><p class="tq">How much of what kids eat is made in a factory, from things you'd never find in a kitchen?</p><p class="ta">About half. A 2025 study of Victorian kids aged 8 to 12 found 47% of their energy came from ultra-processed food.</p></div>
   <h3>Feed it real food</h3>
@@ -1934,7 +1971,9 @@ body.ending:not(.ended) #fnext,body.ending #watch,body.ending #stop,body.ending 
    <section><h3>Some of the sources</h3>
     <p>These were used to check facts. They haven't reviewed or endorsed the book.</p>
     <ul>
-     <li><a href="https://raisingchildren.net.au">Raising Children Network</a>: puberty timing, screens</li>
+     <li><a href="https://raisingchildren.net.au">Raising Children Network</a>: puberty timing, moods, screens</li>
+     <li><a href="https://kidshelpline.com.au/teens/issues/mood-swings">Kids Helpline</a>: mood swings</li>
+     <li><a href="https://au.reachout.com/articles/how-to-use-music-for-mental-health">ReachOut</a>: music and moods</li>
      <li><a href="https://www.jeanhailes.org.au">Jean Hailes</a>: periods</li>
      <li><a href="https://www.labialibrary.org.au">Labia Library</a>, Women's Health Victoria: how vulvas vary</li>
      <li><a href="https://www.betterhealth.vic.gov.au">Better Health Channel</a> and <a href="https://shinesa.org.au">SHINE SA</a>: how penises vary</li>
@@ -1954,6 +1993,7 @@ body.ending:not(.ended) #fnext,body.ending #watch,body.ending #stop,body.ending 
 <div id="iris" aria-hidden="true"></div>
 <link rel="stylesheet" href="css/layout.css">
 <link rel="stylesheet" href="css/builder.css">
+<link rel="stylesheet" href="css/moods.css">
 <link rel="stylesheet" href="css/feedback.css">
 <link rel="stylesheet" href="css/terms.css">
 <script src="js/app.js"></script>
@@ -1962,6 +2002,7 @@ body.ending:not(.ended) #fnext,body.ending #watch,body.ending #stop,body.ending 
 <script src="js/games.js"></script>
 <script src="js/people.js"></script>
 <script src="js/builder.js"></script>
+<script src="js/moods.js"></script>
 <script src="js/feedback.js"></script>
 <script src="js/terms.js"></script>
 
