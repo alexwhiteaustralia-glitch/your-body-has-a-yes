@@ -26,17 +26,19 @@ const M=[
   ['Mood burst! Hold on to your hat.','There goes a sock. There goes the bin. It was REALLY good pizza.'],
   ['And it passes.','It was still your pizza. You can say so, without the whirlwind.']]},
  {k:'sun',sky:['#A9D3EA','#FFD98A'],say:[
-  ['You spot a skateboard in a shop.','Ooh. The sun\'s come out. That\'s the feeling.'],
-  ['You really, really like it.','It has FLAMES on it.'],
-  ['Mood burst! The sun needs sunnies.','Overjoyed. You haven\'t bought it. You might never buy it. Doesn\'t matter.'],
-  ['And it passes.','No skateboard. Great afternoon anyway.']]}];
+  ['You spot a new pair of rollerblades.','Ooh. The sun\'s come out. That\'s the feeling.'],
+  ['You really, really like them.','They have FLAMES on them.'],
+  ['Mood burst! The sun needs sunnies.','Overjoyed. You haven\'t bought them. You might never buy them. Doesn\'t matter.'],
+  ['And it passes.','No rollerblades. Great afternoon anyway.']]}];
 
 /* ---------- the pictures ---------- */
 const pup=(x='')=>`<g ${L}><path d="M-17 -10 q-15 -3 -13 -17" fill="none" stroke-width="9"/><path d="M-17 -10 q-15 -3 -13 -17" fill="none" stroke="#D9A066" stroke-width="4"/><path d="M-19 0 C-24 -22 -6 -32 8 -28 L15 0Z" fill="#D9A066"/><path d="M-15 0 h13 M4 0 h14" stroke-width="9"/><path d="M-15 0 h12 M4 0 h13" stroke="#F4EDE1" stroke-width="4"/>
  <g transform="translate(10 -36)"><path d="M-13 -13 C-29 -18 -29 6 -20 9Z M13 -13 C29 -18 29 6 20 9Z" fill="#7A4526"/><path d="M-17 -4 C-17 -24 17 -24 17 -4 C17 12 10 18 0 18 C-10 18 -17 12 -17 -4Z" fill="#D9A066"/><ellipse cy="8" rx="10" ry="8" fill="#F4EDE1" stroke="none"/><path d="M-4 3 h8 l-4 5z" fill="${O}" stroke-width="1.5"/><path d="M-4 11 q4 3 8 0" fill="none" stroke-width="2"/><path d="M0 13 v4" stroke="#FF8FC7" stroke-width="5"/><circle cx="-7" cy="-5" r="2.6" fill="${O}" stroke="none"/><circle cx="7" cy="-5" r="2.6" fill="${O}" stroke="none"/></g>${x}</g>`;
 const duck=`<g ${L}><path d="M-19 -4 q-3 -9 -9 -11 q0 24 24 24 q20 0 20 -17 q-9 -1 -14 -3 q-10 7 -21 7Z" fill="#FFE14D"/><circle cx="9" cy="-15" r="11" fill="#FFE14D"/><path d="M19 -16 q10 0 10 4 q-5 4 -11 1Z" fill="#FF8A00"/><circle cx="11" cy="-18" r="2" fill="${O}" stroke="none"/><path d="M-3 -21 q12 -15 25 -1Z" fill="#D62D20"/><path d="M-7 -21 h31"/></g>`;
 const cloudP='M-46 14 C-66 14 -66 -12 -46 -13 C-46 -34 -18 -40 -8 -26 C4 -42 32 -36 32 -18 C54 -22 62 12 42 14Z';
-const board=`<g ${L}><path d="M-31 -8 Q-38 -10 -40 -17 M31 -8 Q38 -10 40 -17" fill="none" stroke-width="10"/><path d="M-31 -8 H31" stroke-width="11"/><path d="M-40 -17 Q-38 -10 -31 -8 H31 Q38 -10 40 -17" fill="none" stroke="#6B2FE0" stroke-width="5"/><path d="M-20 -6 q4 -9 8 0 q5 -12 10 0 q4 -8 8 0Z" fill="#FF8A00" stroke="none"/><circle cx="-20" cy="4" r="6" fill="#FFE14D"/><circle cx="20" cy="4" r="6" fill="#FFE14D"/></g>`;
+// inline skates: four wheels in one row under each boot, two boots so it reads as a pair
+const skate=`<g ${L}><path d="M-17 -8 H18 L15 2 H-14Z" fill="#CFC4B2"/>${[-17,-6,5,16].map(x=>`<circle cx="${x}" cy="4" r="5" fill="#FFE14D" stroke-width="2.6"/>`).join('')}<path d="M-18 -8 V-41 Q-9 -45 1 -41 L3 -27 Q20 -25 21 -8Z" fill="#6B2FE0"/><path d="M-16 -9.500 Q-15 -19 -10 -22 Q-9 -17 -6 -15 Q-4 -22 1 -24 Q1 -17 5 -15 Q8 -18 11 -19 Q11 -13 16 -9.500Z" fill="#FF8A00" stroke="none"/><path d="M-18 -33 H2" stroke-width="7"/><path d="M-17 -33 H1" stroke="#F4EDE1" stroke-width="2.5"/></g>`;
+const blades=at(-26,0,1,skate)+at(26,0,1,skate);
 const slice=`<g ${L}><path d="M-11 -9 Q0 -15 11 -9 L0 15Z" fill="#FFC23D"/><path d="M-12 -9 Q0 -16 12 -9" fill="none" stroke-width="7"/><path d="M-12 -9 Q0 -16 12 -9" fill="none" stroke="#B8601F" stroke-width="3"/><circle cx="-2" cy="-3" r="3" fill="#D62D20" stroke-width="1.5"/><circle cx="2" cy="5" r="2.4" fill="#D62D20" stroke-width="1.5"/></g>`;
 const FLY=[`<g ${L}><path d="M-15 -20 H15 L11 22 H-11Z" fill="#3FA35B"/><path d="M-19 -26 H19 V-19 H-19Z" fill="#D62D20"/><path d="M-5 -8 v20 M5 -8 v20" fill="none" stroke-width="2"/></g>`,
  `<g ${L}><path d="M-8 -16 H6 V2 Q18 4 18 12 H-2 Q-9 11 -8 2Z" fill="#FF8FC7"/><path d="M-8 -9 H6" stroke="#fff" stroke-width="4"/></g>`,
@@ -84,9 +86,9 @@ const SET={
    fr.querySelectorAll('.tw path').forEach((p,i)=>{const h=i/8,w=(9+h*56)*A,y=GY+2-h*196*A,x=cx+Math.sin(T*3+h*4)*9*A,a=T*7+i;p.style.display=A>.03?'':'none';p.setAttribute('d',`M${(x-w).toFixed(1)} ${y.toFixed(1)} a${w.toFixed(1)} ${(w*.26).toFixed(1)} 0 1 0 ${(w*2).toFixed(1)} 0 a${w.toFixed(1)} ${(w*.26).toFixed(1)} 0 0 0 ${(-w*1.5).toFixed(1)} ${(-w*.2).toFixed(1)}`);p.setAttribute('stroke-width',(3+h*4*A).toFixed(1));p.setAttribute('stroke-dasharray',`${(w*2.6).toFixed(0)} ${(w*.7+1).toFixed(0)}`);p.setAttribute('stroke-dashoffset',(-a*w*.6).toFixed(0));p.setAttribute('stroke-opacity',.9)});
    fr.querySelectorAll('.fy').forEach((g,i)=>{const on=cl((v-.48-i*.09)/.14);g.style.display=on?'':'none';const a=T*(3+i*.35)+i*1.7,h=.3+i*.21;g.setAttribute('transform',`translate(${(cx+Math.cos(a)*(30+h*34)*on).toFixed(1)} ${(GY-h*196*on+Math.sin(a)*11).toFixed(1)}) rotate(${(a*50%360).toFixed(0)}) scale(${(.95*on).toFixed(2)})`)});
    [...fr.querySelector('.gu').children].forEach((p,i)=>{const f=(T*lerp(.28,.8,v)+i*.37)%1;p.style.opacity=over?0:Math.sin(f*Math.PI)*lerp(.75,1,v);p.setAttribute('transform',`translate(${lerp(-40,360,f).toFixed(0)} ${[72,118,42][i]}) scale(${lerp(.7,1.25,v).toFixed(2)})`)})}},
- sun:{back:()=>`<g ${L}><path d="M306 ${GY+4} V96 H470 V${GY+4}Z" fill="#FF8FC7"/><path d="M324 142 H452 V${GY-20} H324Z" fill="#DDF3FF"/><path d="M298 96 H478 L468 130 H308Z" fill="#fff"/>${[0,2,4].map(i=>`<path d="M${298+i*36} 96 h36 l-2 34 h-32Z" fill="#D62D20" stroke="none"/>`).join('')}<path d="M298 96 H478 L468 130 H308Z" fill="none"/><path d="M316 ${GY-20} H460" stroke-width="7"/></g><g class="gl" stroke="#FFC400" stroke-width="4" stroke-linecap="round">${[-60,-30,0,30,60].map(r=>`<path d="M0 -40 V-52" transform="rotate(${r})"/>`).join('')}</g><g class="bd">${board}</g>`,
+ sun:{back:()=>`<g ${L}><path d="M306 ${GY+4} V96 H470 V${GY+4}Z" fill="#FF8FC7"/><path d="M324 142 H452 V${GY-20} H324Z" fill="#DDF3FF"/><path d="M298 96 H478 L468 130 H308Z" fill="#fff"/>${[0,2,4].map(i=>`<path d="M${298+i*36} 96 h36 l-2 34 h-32Z" fill="#D62D20" stroke="none"/>`).join('')}<path d="M298 96 H478 L468 130 H308Z" fill="none"/><path d="M316 ${GY-20} H460" stroke-width="7"/></g><g class="bd">${blades}</g>`,
   front:()=>FLOWERS.map((x,i)=>`<g class="fl">${flower(['#FF5A36','#FF8FC7','#6B2FE0','#fff'][i%4])}</g>`).join(''),
-  go(v){bk.querySelector('.bd').setAttribute('transform',`translate(388 ${GY-36-Math.abs(Math.sin(T*4))*7*v}) rotate(${Math.sin(T*4)*6*v}) scale(1.15)`);const gl=bk.querySelector('.gl');gl.style.opacity=cl(v*2.4);gl.setAttribute('transform',`translate(388 ${GY-30}) scale(${1+Math.sin(T*4)*.07})`);
+  go(v){bk.querySelector('.bd').setAttribute('transform',`translate(388 ${GY-36-Math.abs(Math.sin(T*4))*4*v}) rotate(${Math.sin(T*4)*4*v}) scale(1.15)`);
    fr.querySelectorAll('.fl').forEach((g,i)=>{const s=cl((v-.32-i*.07)/.13);g.setAttribute('transform',`translate(${FLOWERS[i]} ${GY+8+i%3*7}) scale(${(s*1.15).toFixed(2)}) rotate(${Math.sin(T*2.4+i)*7*v})`)})}}};
 
 function build(){bk.innerHTML=SET[M[m].k].back();fr.innerHTML=SET[M[m].k].front();stage=-1}
