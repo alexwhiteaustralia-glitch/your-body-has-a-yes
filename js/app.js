@@ -122,7 +122,7 @@ words();
 const B=[['Angry',"Says something isn't okay. Often a no that got ignored.",'Hot face, tight fists, fast breath.','Say no out loud. Stomp, push a wall, run it off.'],['Sad','Shows you something mattered.','Heavy chest, lump in your throat, tears.',"Cry. It's built in for a reason. Then a hug or a blanket."],['Worried','An alarm checking what\'s ahead.','Tight chest, fluttery belly, busy head.','Breathe out longer than you breathe in. Plan one small step.'],['Left out','Tells you that you need your people.','An ache in the chest, like a bruise.','It passes. Their no is about them, not your worth. Find someone who gets you. If it keeps happening, tell a grown-up.']];
 $('#big').innerHTML=B.map(b=>`<details><summary>${b[0]}</summary><dl><dt>Its job</dt><dd>${b[1]}</dd><dt>Feels like</dt><dd>${b[2]}</dd><dt>Use it</dt><dd>${b[3]}</dd></dl></details>`).join('');
 $$('#big details').forEach(d=>d.addEventListener('toggle',()=>{if(d.open)$$('#big details').forEach(x=>x!==d&&(x.open=false))}));
-const S=[['Name it','Which family is it? Say the word out loud.'],['Find it','Where is it in your body? Point to it.'],['Breathe it','In through your nose. Then out, slower than you breathed in.'],['Move it','Shake your hands, stretch up high, or walk to the door and back.'],['Tell it','Tell someone you trust. That might be the person next to you, or someone else.']];
+const S=[['Name it','Which family is it? Say the word out loud.'],['Find it','Where is it in your body? Point to it.'],['Breathe it','In through your nose. Then out, slower than you breathed in.'],['Move it','Shake your hands, stretch up high, walk to the door and back, or put a song on.'],['Tell it','Tell someone you trust. That might be the person next to you, or someone else.']];
 $('#loud').innerHTML=S.map((s,i)=>`<li><button type="button"><span>${i+1}</span>${s[0]}</button></li>`).join('');
 let bt=[];
 function step(i){
@@ -361,9 +361,11 @@ const shut=()=>{idx.hidden=true;op.setAttribute('aria-expanded',false);op.focus(
 $('#close').addEventListener('click',shut);addEventListener('keydown',e=>{if(e.key==='Escape'&&!idx.hidden)shut()});
 $$('.card[data-pg]').forEach(c=>c.addEventListener('click',()=>{const n=chunks.indexOf($(`.chunk[data-page="${c.dataset.pg}"]`));if(n<0)return;idx.hidden=true;unlock(Math.max(reached,n),false);requestAnimationFrame(()=>chunks[n].scrollIntoView())}));
 
-// a link can open the book at a page: #page-13m
-{const h=/^#page-(\w+)$/.exec(location.hash),n=h?chunks.findIndex(c=>c.dataset.page===h[1]):-1;
- if(n>0){$('#back').hidden=true;unlock(Math.max(n,saved?.reached||0),false);history.scrollRestoration='manual';const go=()=>chunks[n].scrollIntoView();requestAnimationFrame(go);addEventListener('load',()=>requestAnimationFrame(go))}}
+// a link can open the book at a page, from outside or from another page: #page-13m
+{const jump=()=>{const h=/^#page-(\w+)$/.exec(location.hash),n=h?chunks.findIndex(c=>c.dataset.page===h[1]):-1;if(n<1)return;
+ $('#back').hidden=true;setWatch(false);unlock(Math.max(n,reached,saved?.reached||0),false);history.replaceState(null,'',location.pathname+location.search);
+ const go=()=>chunks[n].scrollIntoView({behavior:'instant'});requestAnimationFrame(go);if(document.readyState!=='complete'){history.scrollRestoration='manual';addEventListener('load',()=>requestAnimationFrame(go))}};
+ jump();addEventListener('hashchange',jump)}
 
 // ---------- conversation pieces: think first, talk cards, sorters, scenarios, question jar
 $$('.think').forEach(t=>{const b=document.createElement('button');b.type='button';b.className='tgo';b.textContent="We've both guessed. Show me";b.addEventListener('click',()=>{t.closest('.plate').classList.remove('thinking');fbKey=''});t.append(b);

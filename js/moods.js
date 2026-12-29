@@ -138,3 +138,28 @@ if(calm)still();else{let last=0,seen=false,run=false;const loop=n=>{if(!seen){ru
 // the book's dot has gone inside: it's on the dial's pointer
 targets.push(c=>c.dataset.page==='13m'?{x:D.x,y:D.y,s:0}:undefined);
 }
+
+/* ---------- the two-song tape ----------
+   Songs live in this variable and nowhere else: not saved on the device, not sent. No links out to any music site.
+   Every suggestion had its words read for a ten-year-old first. Do the same before adding one. */
+{
+const {$}=window.YB,O='#141213',box=$('#songtape'),SIDE=['Side one: my weather now','Side two: where to next'],WHO=['Grown-up','Kid'];
+const PICK=[['Shake it out',['Dance Monkey, Tones and I','Geronimo, Sheppard']],['Sing it loud',['You\'re the Voice, John Farnham','Golden, HUNTR/X']],['Slow it down',['Don\'t Dream It\'s Over, Crowded House','Rainbow, Kacey Musgraves']]];
+const songs=[['',''],['','']];let w=0,s=0;
+const reel=x=>`<g transform="translate(${x} 152)"><circle r="19" fill="#F4EDE1" stroke="${O}" stroke-width="3"/><g class="reel">${[0,60,120,180,240,300].map(r=>`<path d="M0 -18 V-10" stroke="${O}" stroke-width="5" transform="rotate(${r})"/>`).join('')}</g></g>`;
+const sun='<g stroke="#141213" stroke-width="2.500" stroke-linecap="round"><path d="M0 -15 V-19 M0 15 V19 M-15 0 H-19 M15 0 H19 M-11 -11 l-3 -3 M11 -11 l3 -3 M-11 11 l-3 3 M11 11 l3 3"/><circle r="10" fill="#FFE14D"/></g>',rain='<g stroke="#141213" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round"><path d="M-13 5 C-21 5 -20 -6 -12 -6 C-11 -15 2 -16 4 -8 C14 -11 19 5 10 5Z" fill="#8FD3FF"/><path d="M-8 11 l-2 6 M0 11 l-2 6 M8 11 l-2 6"/></g>';
+box.innerHTML=`<div class="tw2" role="group" aria-label="Whose tape">${WHO.map((n,i)=>`<button type="button" aria-pressed="${!i}">${n}'s tape</button>`).join('')}</div>
+<div class="mtape"><svg viewBox="0 0 340 236" aria-hidden="true"><rect x="3" y="3" width="334" height="230" rx="16" fill="#FF5A36" stroke="${O}" stroke-width="4" class="shell"/><rect x="22" y="18" width="296" height="170" rx="10" fill="#F4EDE1" stroke="${O}" stroke-width="3"/><path class="band" d="M23.500 116 H316.500 V178 Q316.500 186.500 308 186.500 H32 Q23.500 186.500 23.500 178Z" fill="#6B2FE0"/><rect x="82" y="126" width="176" height="52" rx="26" fill="${O}"/>${reel(112)}${reel(228)}<path d="M143 136 H197 V168 H143Z" fill="#5B3A2A"/><path d="M70 233 L82 200 H258 L270 233Z" fill="#D9431F" stroke="${O}" stroke-width="3" stroke-linejoin="round"/><g fill="${O}"><circle cx="106" cy="218" r="5"/><circle cx="234" cy="218" r="5"/><circle cx="16" cy="218" r="3.500"/><circle cx="324" cy="218" r="3.500"/></g><g class="wic" transform="translate(292 38)"></g></svg><label><span></span><textarea rows="2" maxlength="60" autocomplete="off" spellcheck="false" placeholder="Song and artist"></textarea></label></div>
+<button type="button" class="go" id="tflip"></button>
+<p class="tst">Stuck? Tap one to put it on this side.</p><div class="tpk">${PICK.map(([h,l])=>`<div><b>${h}</b>${l.map(t=>`<button type="button" data-t="${t.replace(', ',',\n')}">${t}</button>`).join('')}</div>`).join('')}</div>`;
+const cass=box.querySelector('.mtape'),inp=box.querySelector('textarea'),lab=box.querySelector('label span'),tabs=[...box.querySelectorAll('.tw2 button')],flip=$('#tflip'),pk=[...box.querySelectorAll('.tpk button')];
+const COL=[['#FF5A36','#6B2FE0'],['#00B3B3','#FF4FA3']];
+const show=()=>{lab.textContent=SIDE[s];inp.value=songs[w][s];inp.setAttribute('aria-label',`${WHO[w]}'s tape, side ${s?'two':'one'}, song and artist`);flip.textContent=s?'Flip to side one':'Flip to side two';
+ box.querySelector('.wic').innerHTML=s?sun:rain;box.querySelector('.shell').setAttribute('fill',COL[w][0]);box.querySelector('.band').setAttribute('fill',COL[w][1]);
+ tabs.forEach((b,i)=>b.setAttribute('aria-pressed',i===w));pk.forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===songs[w][s]))};
+const turn=f=>{if(matchMedia('(prefers-reduced-motion:reduce)').matches){f();show();return}cass.classList.add('turn');setTimeout(()=>{f();show();cass.classList.remove('turn')},180)};
+inp.addEventListener('input',()=>{songs[w][s]=inp.value;pk.forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===inp.value))});
+flip.addEventListener('click',()=>turn(()=>{s=1-s}));tabs.forEach((b,i)=>b.addEventListener('click',()=>{if(i!==w)turn(()=>{w=i;s=0})}));
+pk.forEach(b=>b.addEventListener('click',()=>{songs[w][s]=songs[w][s]===b.dataset.t?'':b.dataset.t;show();cass.classList.remove('rolling');void cass.offsetWidth;cass.classList.add('rolling')}));
+show();
+}
