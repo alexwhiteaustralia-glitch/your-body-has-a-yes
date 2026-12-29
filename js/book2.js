@@ -708,7 +708,7 @@ FX.relight=(o,p)=>{const l=cl((p-.22)/.6)*DONE.length;
  if(l>0&&p<.88){const r=rl[Math.min(DONE.length-1,Math.floor(l))].getBoundingClientRect();return{x:r.left+r.width/2,y:r.top-13,s:13}}
  return p>=.88?hide:null};
 // each line lights up in the colour of the page it came from
-const VOWS=[['My body has a yes.','#FF5A36','#141213'],['All of it is mine.','#1F3BFF','#F4EDE1'],['My feelings are information. I choose what to do.','#9EE6C9','#141213'],['My boundary bubble is my choice.','#0F5C4D','#F4EDE1'],['Pleasure is mine, and private.','#FF9E6B','#141213'],['My no counts. Every time.','#6B2FE0','#F4EDE1'],['My body is worth celebrating. All of it.','#E8175D','#fff']];
+const VOWS=[['I have a strong yes and a strong no, and I have a say.','#FF5A36','#141213'],['My whole body belongs to me.','#1F3BFF','#F4EDE1'],['My feelings tell me things. I choose what to do.','#9EE6C9','#141213'],['I decide who\'s welcome in my bubble.','#0F5C4D','#F4EDE1'],['Pleasure is normal, and mine is private.','#FF9E6B','#141213'],['My no counts. Every time.','#6B2FE0','#F4EDE1'],['My body is worth celebrating. All of it.','#E8175D','#fff']];
 $('#vows').innerHTML=VOWS.map(([v,c,f])=>`<li><button type="button" aria-pressed="false" style="--on:${c};--of:${f}"><i aria-hidden="true"></i><span>${v}</span></button></li>`).join('');
 $$('#vows button').forEach(b=>b.addEventListener('click',()=>{b.setAttribute('aria-pressed','true');if($$('#vows button').every(x=>x.getAttribute('aria-pressed')==='true')){$('#vows').classList.add('all');$('#vowsay').textContent='All lit up. Look at you.'}else $('#vowsay').textContent='Lit. Any you leave off can wait.'}));
 $$('#say24 button').forEach(b=>b.addEventListener('click',()=>b.setAttribute('aria-pressed','true')));
