@@ -8,7 +8,7 @@ const DIRECT=TALLY+'/embed/OQL7Z8?alignLeft=1&hideTitle=1&transparentBackground=
 const HOME=location.hostname==='your-body-has-a-yes.vercel.app'?'https://your-body-has-a-yes-git-main-alexwhiteaustralia-4893s-projects.vercel.app':location.origin;
 let f,ok;
 function load(){if(f)return;f=document.createElement('iframe');f.id=ID;f.title='Feedback form';f.src=HOME+'/form.html';box.append(f);
- setTimeout(()=>{if(!ok){f.style.height='';f.src=DIRECT}},8000)}
+ setTimeout(()=>{if(!ok){f.style.height='';f.src=DIRECT}},10000)}
 new MutationObserver(()=>{if(!sec.classList.contains('locked'))watch()}).observe(sec,{attributes:true,attributeFilter:['class']});
 let seen;function watch(){if(seen)return;seen=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)){seen.disconnect();load()}},{rootMargin:'300px'});seen.observe(box)}
 if(!sec.classList.contains('locked'))watch();
@@ -16,8 +16,7 @@ function sent(){box.classList.add('sent');sec.scrollIntoView()}
 addEventListener('message',e=>{
  if(!f||e.source!==f.contentWindow)return;
  if(e.origin===HOME&&e.data&&e.data.ybhay==='form'){const d=e.data;
-  if(d.ready)ok=true;
-  if(d.height>0)f.style.height=Math.min(4000,Math.max(200,d.height))+'px';
+  if(d.height>0){ok=true;f.style.height=Math.min(4000,Math.max(200,d.height))+'px'}
   if(d.sent)sent();
  }else if(e.origin===TALLY&&typeof e.data==='string'){
   try{if(JSON.parse(e.data).event==='Tally.FormSubmitted')sent()}catch(x){}

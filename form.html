@@ -10,15 +10,16 @@
 <style>html,body{margin:0;background:#F4EDE1;overflow:hidden}iframe{display:block;width:100%;border:0}</style>
 </head>
 <body>
-<iframe id="t" title="Feedback form" height="1100" data-tally-src="https://tally.so/embed/OQL7Z8?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1"></iframe>
+<iframe id="t" title="Feedback form" height="1100" src="https://tally.so/embed/OQL7Z8?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1"></iframe>
 <script>
 const t=document.getElementById('t'),tell=m=>parent!==window&&parent.postMessage({ybhay:'form',...m},'*');
-new ResizeObserver(()=>tell({height:Math.ceil(t.getBoundingClientRect().height)})).observe(t);
+// Tally's script sets the frame's height in its style, first when the form is ready and again whenever it changes
+new MutationObserver(()=>{const h=parseFloat(t.style.height);if(h>0)tell({height:Math.ceil(h)})}).observe(t,{attributes:true,attributeFilter:['style']});
 addEventListener('message',e=>{
  if(e.source!==t.contentWindow||e.origin!=='https://tally.so'||typeof e.data!=='string')return;
  try{if(JSON.parse(e.data).event==='Tally.FormSubmitted')tell({sent:true})}catch(x){}
 });
 </script>
-<script src="https://tally.so/widgets/embed.js" onload="Tally.loadEmbeds();tell({ready:true})"></script>
+<script src="https://tally.so/widgets/embed.js" onload="Tally.loadEmbeds()"></script>
 </body>
 </html>
