@@ -85,11 +85,12 @@ button{font:inherit;color:inherit;cursor:pointer}
 <style>
 #intro h1{font-size:clamp(64px,19vw,168px);text-transform:lowercase;line-height:.86;letter-spacing:-.05em}
 #intro h1>span{display:block}
-#intro .stop{display:inline-block;width:.2em}
+#intro .stop{display:inline-block;width:.3em;position:relative}
+@media (prefers-reduced-motion:reduce){#intro .stop::after{content:"";position:absolute;left:.1em;bottom:0;width:.22em;height:.22em;border-radius:50%;background:var(--coral)}}
 #intro .tail{opacity:0;transform:translateY(16px);transition:opacity .6s,transform .6s}
 #intro .tail.on{opacity:1;transform:none}
 .sub{font-size:21px;max-width:30ch;margin-top:32px}
-.by{opacity:.62;font-style:italic;margin-top:10px}
+.by{opacity:.62;font-style:italic;margin-top:10px;max-width:38ch}.by span{white-space:nowrap}
 #intro h1{text-transform:uppercase!important}
 #intro h1>span:nth-child(1){color:#FFE14D}#intro h1>span:nth-child(2){color:#FF8FC7}#intro h1>span:nth-child(3){color:#fff}#intro h1>span:nth-child(4){color:#4DFFB0}
 .rite{color:#FFE14D;font-weight:600;font-size:18px;margin:0 0 14px}
@@ -111,7 +112,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   <div class="tail">
    <p class="sub">A feelings-first, plain language walkthrough about bodies, puberty, pleasure, sex, porn and sensing your no.</p>
    <p class="how">A kid and a grown-up read it out loud, side by side. Every page has something to try and something to talk about. No lecturing, no shaming, no rushing.</p>
-   <p class="by">For ages 10 to 13+ and their caring guardians. By Alex White.</p>
+   <p class="by">For ages 10 to 13+ and their caring guardians. <span>By Alex White.</span></p>
    <button class="go next" type="button">We're sitting together. Start.</button>
   </div>
  </div><p class="hint">tap Watch and the scenes between pages play for you</p></div>

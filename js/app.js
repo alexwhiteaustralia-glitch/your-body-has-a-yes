@@ -168,7 +168,8 @@ function sceneFrame(o){
  if(o.fx&&FX[o.fx]){const t=FX[o.fx](o,p);if(t&&(t.own||!(N&&k<N)))return t} // own: the dot belongs to the picture, not the words
  // dot: hop along the words like a bouncing ball
  if(k<0){const f=o.words[0]?.getBoundingClientRect();return f?{x:o.tail?vw()/2:f.left+8,y:o.tail?h/2-cl(-k)*0:f.top-14,s:16}:null}
- if(k>=N){if(o.stop){const s=o.stop.getBoundingClientRect();const fs=parseFloat(getComputedStyle(o.stop).fontSize);return{x:s.left+s.width*.5,y:s.bottom-fs*.2,s:fs*.19}}
+ if(k>=N){if(o.stop){const s=o.stop.getBoundingClientRect(),fs=parseFloat(getComputedStyle(o.stop).fontSize),i=idle();return{x:s.left+fs*(.21+i.x),y:s.bottom-fs*(.11+i.y),s:fs*.22,hop:Math.abs(r.top)<2?i.hop:undefined}}
+  idleT=0;
   if(o.win&&p>.5)return{x:vw()/2,y:h*.18,s:o.win.style.opacity>0?10:16};
   const s=fullStop(o.words[N-1]);if(s)return s;const l=o.words[N-1].getBoundingClientRect();return{x:l.right+12,y:l.bottom-l.height*.32,s:12}}
  // one hop per word: it lands on a word just as that word appears
@@ -181,6 +182,17 @@ const pen=document.createElement('canvas').getContext('2d');
 function fullStop(w){const n=w.firstChild,k=w.textContent.length;if(!/\.$/.test(w.textContent)||n.nodeType!==3)return null;
  const g=document.createRange();g.setStart(n,k-1);g.setEnd(n,k);const r=g.getBoundingClientRect(),cs=getComputedStyle(w),fs=parseFloat(cs.fontSize);
  pen.font=`${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;return{x:r.left+r.width/2,y:r.bottom-pen.measureText('.').fontBoundingBoxDescent-fs*.06,s:Math.max(11,fs*.21)}}
+// the cover's full stop can't sit still: a drift, a hop or a double hop at uneven moments, always back to the same spot.
+// Offsets are in ems from that spot: right and up only, so it never lands on the S
+let idleT=0,mv=null;const rnd=(a,b)=>a+Math.random()*(b-a);
+function idle(){const now=performance.now();if(!idleT||now-idleT>500){mv=null;idle.next=now+900}idleT=now;
+ if(!mv){if(now<idle.next)return{x:0,y:0};const r=Math.random();
+  mv=r<.5?{k:'drift',d:rnd(1500,2400),x:rnd(.08,.3),y:rnd(.04,.26),w:rnd(-.05,.05)}:r<.8?{k:'hop',d:rnd(460,600),y:rnd(.16,.36)}:{k:'two',d:900,y:rnd(.2,.34)};mv.t=now}
+ const q=(now-mv.t)/mv.d;if(q>=1){mv=null;idle.next=now+rnd(500,2300);return{x:0,y:0}}
+ if(mv.k==='drift'){const e=q<.4?eio(q/.4):q<.55?1:1-eio((q-.55)/.45);return{x:Math.max(0,mv.x*e+mv.w*Math.sin(q*Math.PI*2)*e),y:mv.y*e,hop:0}}
+ const two=mv.k==='two',f=two?(q<.62?q/.62:(q-.62)/.38):q,top=two&&q>=.62?mv.y*.38:mv.y;return{x:0,y:4*f*(1-f)*top,hop:Math.max(0,1-Math.min(f,1-f)*8)*.8}}
+// tap it and it hops
+$('#intro').addEventListener('click',e=>{if(idleT&&performance.now()-idleT<200&&Math.hypot(e.clientX-D.x,e.clientY-D.y)<Math.max(30,D.s))mv={k:'two',d:900,y:.4,t:performance.now()}});
 const targets=[];
 function plateTarget(c){
  const t78=plateTarget78(c);if(t78!==undefined)return t78;
