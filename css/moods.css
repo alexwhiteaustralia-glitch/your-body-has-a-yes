@@ -1,0 +1,25 @@
+/* Page 13, part two: the weather machine */
+#mood .sky{cursor:default}
+.mchips{display:flex;flex-wrap:wrap;gap:8px;padding:14px 16px 12px}
+.plate .mchips button{margin:0;border:2px solid #F4EDE1;background:transparent;color:#F4EDE1;border-radius:999px;min-height:var(--S);padding:5px 14px;font-size:var(--Sf);font-weight:600;line-height:1.2}
+.plate .mchips button[aria-pressed=true]{background:#F4EDE1;color:#141213}
+.mctl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 20px;align-items:center;padding:14px 20px 18px}
+#mdial{width:clamp(132px,13vw,176px)!important;height:auto;touch-action:none;cursor:grab;border-radius:50%;overflow:visible!important}
+#mdial:active{cursor:grabbing}
+#moodsay{margin:0 0 12px;font-size:18px;line-height:1.4;min-height:7.2em}
+#moodsay b{display:block;font:400 clamp(20px,1.6vw,24px)/1.2 "Archivo Black",sans-serif;margin:0 0 4px}
+#mup{margin:0;background:#FFE14D;color:#141213;border-color:#FFE14D}
+@media (prefers-reduced-motion:no-preference){#mood:not(.used) .knob circle:last-child{animation:kb 1s infinite alternate ease-in-out}@keyframes kb{to{r:9px}}}
+@media (max-height:520px){
+ #mood .sky{max-height:56vh}.mchips{padding:10px 12px;gap:6px}.plate .mchips button{padding:4px 11px}
+ .mctl{padding:10px 14px 14px;gap:6px 14px}#mdial{width:124px!important}#moodsay{font-size:16px;margin-bottom:8px}
+}
+@media (max-width:600px){.mctl{gap:6px 14px;padding:12px 14px 16px}#mdial{width:118px!important}#moodsay{font-size:16.5px;min-height:8.6em}}
+/* a phone held sideways: picture and dial side by side, so you can see the weather while you wind */
+@media (max-height:520px) and (min-width:600px){
+ .plate[data-page="13m"] .wrap:has(>.fx)>*{grid-column:1/-1;grid-row:auto}
+ #mood{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);grid-template-rows:auto 1fr}
+ #mood .sky{grid-column:1;grid-row:1/3;align-self:start;max-height:none}
+ .mchips{grid-column:2;grid-row:1}.mctl{grid-column:2;grid-row:2;padding-top:4px}
+ #mdial{width:112px!important}#moodsay{min-height:7em;font-size:15.5px;line-height:1.3}#moodsay b{font-size:17px}
+}
