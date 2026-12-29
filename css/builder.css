@@ -4,6 +4,7 @@
 #monk svg{cursor:pointer;touch-action:manipulation}
 .mpan{padding:14px 20px 20px}.mpan p{margin:0 0 14px;font-size:18px;line-height:1.4}
 #monksay{min-height:4.2em}#pbsay{min-height:2.8em}
+@media (max-width:500px),(max-height:520px) and (min-width:760px){#pbsay{min-height:6.1em}}
 .mpan p b{display:block;font:400 clamp(20px,1.6vw,24px)/1.2 "Archivo Black",sans-serif;margin:0 0 2px}
 .mbt{display:flex;flex-wrap:wrap;gap:10px}
 .plate :is(.mbt,.cbk .rp) button{margin:0;border:2px solid #F4EDE1;background:transparent;color:#F4EDE1;border-radius:999px;min-height:var(--M);padding:6px 18px;font-size:var(--Mf);font-weight:600;line-height:1.2}
@@ -34,6 +35,13 @@
  .mpan{padding:10px 14px 14px}.mpan p{font-size:16px;margin-bottom:10px}.mbt{gap:7px}
  .plate :is(.mbt,.cbk .rp) button{padding:6px 13px}
  .plate .mbt button.lo{margin-left:0}
+}
+/* sideways phones: picture and replies side by side, so you can see the kid answer */
+@media (max-height:520px) and (min-width:600px){
+ .plate .wrap>.pause:has(>.cbk){grid-column:1/-1!important}
+ .cbk{display:grid;grid-template-columns:minmax(0,1fr) max(54%,346px);background:#9EE6C9}
+ .cbk svg{max-height:none;align-self:end}
+ .cbk .cpan{padding:10px 12px;background:#141213}.cbk .rp{gap:6px}.plate .cbk .dnx{margin-top:8px}
 }
 @media (prefers-reduced-motion:no-preference){
  #pbed .zz{animation:zz 2.6s infinite ease-in-out}#pbed .bz{animation:bz .16s infinite alternate linear;transform-box:fill-box;transform-origin:center}
