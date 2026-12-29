@@ -356,3 +356,7 @@
 .blk{opacity:0}.fig[aria-expanded=true] .blk{opacity:1}
 @media (prefers-reduced-motion:no-preference){.fig[aria-expanded=true] .blk{animation:blkin .3s cubic-bezier(.3,1.5,.5,1) both}@keyframes blkin{from{opacity:0;transform:translateY(-26px)}}
  .figs .fig:last-child[aria-expanded=true] svg{animation:peed .22s 8 alternate ease-in-out;transform-origin:50% 95%}@keyframes peed{from{transform:rotate(-4deg) translateX(-3px)}to{transform:rotate(4deg) translateX(3px)}}}
+
+/* page 9: could be either, so the wheel rocks between them */
+@media (prefers-reduced-motion:no-preference){.rock{animation:rock 1.1s 6 alternate ease-in-out}@keyframes rock{from{transform:rotate(-16deg)}to{transform:rotate(16deg)}}}
+@media (max-width:959px){[data-stage=wheel] .fb.so{grid-column:1/-1}[data-stage=wheel] .fb.so+.dnav{grid-column:1/-1;justify-self:end}}

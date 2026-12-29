@@ -97,9 +97,9 @@ const STAGE={
  lean:(k,i)=>{const x=[266,62,166][k]??166,both=k===2;
   return`${c(362,76,34,ELSE)}${both?[86,266].map(g=>c(g,76,33,'none',`stroke="${YOU}" stroke-width="3" stroke-dasharray="3 8" stroke-linecap="round"`)).join(''):''}
   ${mv(x,76,`<g class="${both?'wavr':''}">${FEEL[i]()}</g>`,k===0?'scale(1.12,.94)':k===1?'scale(.86,1.06)':'')}${type(362,146,19,'them')}${mv(x,0,`<g class="${both?'wavr':''}">${type(0,146,19,'you',YOU)}</g>`)}`},
- // 9: whoever sits in the middle has the wheel
- wheel:k=>`${mv(240,80,`${c(0,0,66,'none',`stroke="#7B7073" stroke-width="19"`)}<path d="M-62 0 H62 M0 0 V62" stroke="#7B7073" stroke-width="19"/>${c(0,0,37,'#141213')}`,`rotate(${k===0?-52:0}deg)`)}
-  ${mv(k===0?240:k===1?372:408,80,c(0,0,29,ELSE))}${mv(k===0?88:240,k===0?112:80,c(0,0,29,YOU)+type(0,6,17,'you','#141213'),k===0?'scale(.9)':'')}`,
+ // 9: whoever sits in the middle has the wheel. 2 = could be either: both have a hand on it and it rocks
+ wheel:k=>`${mv(240,80,`<g class="${k===2?'rock':''}">${c(0,0,66,'none',`stroke="#7B7073" stroke-width="19"`)}<path d="M-62 0 H62 M0 0 V62" stroke="#7B7073" stroke-width="19"/>${c(0,0,37,'#141213')}</g>`,`rotate(${k===0?-52:0}deg)`)}
+  ${mv(k===0?240:k===1?372:k===2?306:408,80,c(0,0,29,ELSE))}${mv(k===0?88:k===2?174:240,k===0?112:80,c(0,0,29,YOU)+type(0,6,17,'you','#141213'),k===0?'scale(.9)':'')}`,
  // 11: the moment itself, then how that feeling moves: embarrassment passes, guilt gets fixed, shame shrinks
  face:(k,i)=>`<rect x="-300" y="-20" width="1080" height="260" fill="${['#4B3F72','#FFB38A','#5B5480','#3F6B8A','#5F8F73','#4B3F72'][i]}"/>`+MOMENT[i](k>=0),
  // 23: six moments, each one its own picture
@@ -127,12 +127,14 @@ $$('.sort[data-items]').forEach(s=>{const opts=s.dataset.opts.split('|'),items=J
  const show=()=>{const [t]=items[i];done=false;s.querySelectorAll('.mk').forEach(m=>m.remove());btn.forEach(b=>{b.classList.remove('out');b.removeAttribute('aria-label')});q('.dst').innerHTML=st(-1,i);q('.dq').textContent=t;say('','');btn.forEach(b=>b.setAttribute('aria-pressed','false'));q('.dct').textContent=`${i+1} of ${items.length}`;q('.dnx').textContent=i<items.length-1?'Next one':'Go again';q('.dnx').style.visibility='hidden'};
  const soft='soft' in s.dataset;
  btn.forEach((b,j)=>b.addEventListener('click',()=>{const [,a,n]=items[i],k=opts.indexOf(a),ok=j===k;if(done)return;
+  // an answer of "Both": either button is right, so no tick or cross
+  const both=a==='Both';
   // data-soft: questions about feelings (pages 8 and 11) have no wrong answer, so no ticks or crosses
-  if(!ok&&!soft){YB.mark(b,false);b.classList.add('out');say('no',YB.sign(false)+'<b>Try again.</b>');return}
+  if(!ok&&!soft&&!both){YB.mark(b,false);b.classList.add('out');say('no',YB.sign(false)+'<b>Try again.</b>');return}
   done=true;btn.forEach(x=>x.setAttribute('aria-pressed',x===b));if(ok&&!soft)YB.mark(b,true);
-  const was=[...s.querySelectorAll('.dst .mv')].map(e=>getComputedStyle(e).transform);q('.dst').innerHTML=st(k,i);
+  const was=[...s.querySelectorAll('.dst .mv')].map(e=>getComputedStyle(e).transform);q('.dst').innerHTML=st(both?2:k,i);
   if(!calm)s.querySelectorAll('.dst .mv').forEach((e,n)=>was[n]&&e.animate([{transform:was[n]},{transform:e.style.transform}],{duration:520,easing:'cubic-bezier(.3,1.35,.5,1)'}));
-  ok&&!soft?say('yes',YB.sign(true)+`<span><b>Yes, you got it.</b> ${n||''}</span>`):say('so',`<span><b>${ok?'Often, yes.':'Maybe.'}</b> ${ok?'':`For lots of people ${a==='Could be both'?'it could be both':`it's ${a.toLowerCase()}`}. `}${n||''}</span>`);q('.dnx').style.visibility=''}));
+  both?say('so',`<span><b>Could be both.</b> ${n}</span>`):ok&&!soft?say('yes',YB.sign(true)+`<span><b>Yes, you got it.</b> ${n||''}</span>`):say('so',`<span><b>${ok?'Often, yes.':'Maybe.'}</b> ${ok?'':`For lots of people ${a==='Could be both'?'it could be both':`it's ${a.toLowerCase()}`}. `}${n||''}</span>`);q('.dnx').style.visibility=''}));
  q('.dnx').addEventListener('click',()=>{i=(i+1)%items.length;show();q('.dq').focus({preventScroll:true})});show()});
 
 /* ---------- 5 volume: loud at first, quieter with each step ---------- */
