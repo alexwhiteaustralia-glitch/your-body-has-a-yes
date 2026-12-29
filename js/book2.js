@@ -421,25 +421,46 @@ let turn=0,nth=0,said=0,wt;const PLAN=[0,1,4,3,8,2,5,6,7,9],still=matchMedia('(p
 $('#why18').textContent='Ten slices. Have a guess before you spin.';
 $('#spin18').addEventListener('click',()=>{const i=PLAN[nth++%PLAN.length];clearTimeout(wt);turn+=720+((360-i*SA-turn%360)+360)%360;$('#wheel18 .rot').style.transform=`rotate(${turn}deg)`;$('#why18').textContent='...';
  wt=setTimeout(()=>{const w=$('#why18');if(WHY[i])w.innerHTML=`<b>${WHY[i][0]}</b> ${WHY[i][1]}`;else w.innerHTML=`<b>${SAY[said++%SAY.length]}</b>`;$('#spin18').textContent='Spin again'},still?0:1600)});
-// a throat with a window in it: two cords stretch across, they buzz, and the wave follows
-const V=[{l:44,w:5,f:15,a:26,m:'Short, thin cords. A higher sound.'},{l:62,w:9,f:0,a:44,m:'Growing cords. You\'re still learning to drive them, so the sound jumps about.'},{l:84,w:15,f:6,a:44,m:'Longer, thicker cords. A lower sound.'}];
+// a throat with a window in it: two cords stretch across, they buzz, and a bird does the noise. Nobody's voice has a shoebill stage, so the words say it's the bird version
+const V=[{l:44,w:5,f:17,a:22,m:'Short, thin cords. A higher sound. Bird version: a chick.'},{l:62,w:9,f:0,a:0,m:'Growing cords. You\'re still learning to drive them, so the sound jumps about. Bird version: a shoebill, clacking its beak.'},{l:84,w:15,f:3,a:48,m:'Longer, thicker cords. A lower sound. Bird version: a magpie.'}];
+// when each bird makes a noise: [start, length] in seconds. The chick and the magpie also have pitches, in hertz, low enough on the magpie to hear the drop
+const CHEEP=[0,.2,.52,.7,.88,1.25,1.43].map(t=>[t,.11]),
+ CLACK=(()=>{const o=[];let t=0;for(let i=0;i<23;i++){o.push([t,.034]);t+=i<4?.13-i*.018:i<17?.056:.056+(i-16)*.016}return o})(),
+ WARBLE=[[0,.3,[520,700,640]],[.32,.2,[820,780]],[.54,.34,[620,470,520]],[.92,.16,[740,880]],[1.1,.2,[700,560]],[1.32,.62,[500,590,440]]],
+ NOTES=[CHEEP,CLACK,WARBLE],LEN=NOTES.map(n=>n.at(-1)[0]+n.at(-1)[1]+.15);
+const st=`stroke="${O}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"`,legs=(x,y,h,c)=>`<path d="M${x-8} ${y} v${h} h9 M${x+8} ${y} v${h} h9" fill="none" stroke="${O}" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M${x-8} ${y} v${h} h9 M${x+8} ${y} v${h} h9" fill="none" stroke="${c}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`;
+// k: beak open, 0 to 1. Feet on the same line, all facing the wave
+const BIRD=[
+ k=>`${legs(338,158,26,'#FF9A3C')}<g ${st}><path d="M366 116 l17 ${-3-k*7} l-15 11Z" fill="#FF9A3C"/><path d="M364 124 l16 ${k*9} l-18 5Z" fill="#FF9A3C"/><path d="M302 138 l-14 -7 l5 15Z" fill="#FFE14D"/><path d="M334 92 C358 90 372 106 370 124 C376 146 360 164 336 164 C310 164 296 146 300 128 C304 108 314 94 334 92Z" fill="#FFE14D"/><path d="M312 128 q14 -6 24 4 q-6 16 -20 12Z" fill="#FFC21A"/><path d="M328 92 q-4 -10 -10 -10 M334 91 q0 -9 5 -12" fill="none"/></g><circle cx="352" cy="112" r="4" fill="${O}"/>`,
+ k=>`${legs(328,146,40,'#8A8F94')}<g ${st}><path d="M340 84 C352 96 354 116 346 138 C338 156 314 156 300 146 L282 158 C284 130 296 112 310 98 L318 76Z" fill="#8FA3B5"/><path d="M308 112 C326 112 334 126 326 144 C312 146 300 140 296 134Z" fill="#6F8496"/><path d="M302 50 l-16 -8 l6 14 l-10 2 l16 8Z" fill="#8FA3B5"/><g transform="rotate(${k*13} 340 72)"><path d="M338 74 L398 78 Q396 92 376 94 Q350 96 336 86Z" fill="#E0B27A"/></g><path d="M300 58 C302 38 334 32 346 48 L352 78 C340 92 306 90 300 58Z" fill="#8FA3B5"/><g transform="rotate(${-k*6} 340 72)"><path d="M344 48 C366 46 392 54 402 72 Q406 84 400 92 Q396 82 388 80 L342 78Z" fill="#F2CC94"/><path d="M366 62 q8 0 14 4" fill="none" stroke-width="2.5"/></g></g><circle cx="334" cy="58" r="7" fill="#FFE14D" stroke="${O}" stroke-width="3"/><circle cx="335" cy="58" r="2.6" fill="${O}"/><path d="M325 49 l16 4" stroke="${O}" stroke-width="4" stroke-linecap="round"/>`,
+ k=>`${legs(328,150,34,'#5B5F66')}<g ${st}><path d="M300 134 L266 162 L276 170 L314 152Z" fill="#2A2B33" stroke="#F4EDE1"/><path d="M344 66 C360 80 362 112 354 132 C344 156 312 160 298 144 C290 120 304 96 316 74Z" fill="#2A2B33" stroke="#F4EDE1"/><path d="M316 76 C304 92 296 106 296 122 L330 116 C340 100 334 86 326 72Z" fill="#fff" stroke="none"/><path d="M302 124 q20 -14 36 -4 q-4 22 -26 26Z" fill="#2A2B33" stroke="none"/><g transform="rotate(${-k*15} 352 66)"><path d="M350 56 L396 66 L350 69Z" fill="#C9D3DC"/></g><g transform="rotate(${k*11} 352 70)"><path d="M350 68 L390 69 L350 78Z" fill="#C9D3DC"/></g><path d="M316 70 C312 46 340 38 352 52 C360 64 354 82 340 84 C328 86 318 82 316 70Z" fill="#2A2B33" stroke="#F4EDE1"/></g><circle cx="340" cy="60" r="4.5" fill="#C8622D" stroke="#F4EDE1" stroke-width="1.5"/><circle cx="340" cy="60" r="2" fill="${O}"/>`];
+const ZIG=[0,30,-12,52,-46,16,-26,58,-8,34,-56,44,-18,10,-50,26,0];
 const vx=$('#vox18');let vi=0,on=0;
-function vdraw(t){const v=V[vi],x0=130,n=v.l/2+22;
+function vdraw(t){const v=V[vi],x0=130,n=v.l/2+22,sec=t/1000,hit=on&&(still||NOTES[vi].some(([a,d])=>sec>=a&&sec<a+d));
  const cord=(y,s)=>{const b=on?Math.sin(t/26)*9*s:0,d=`M${x0-v.l/2} ${y} Q${x0} ${y+b} ${x0+v.l/2} ${y}`;return`<path d="${d}" fill="none" stroke="#FF8FC7" stroke-width="${v.w}" stroke-linecap="round"/>`};
- let d='';for(let i=0;i<=240;i++){const x=i/240,q=on?t/90:0,y=vi===1?(Math.sin(x*3.2*Math.PI)>.2?Math.sin(x*130-q)*52:Math.sin(x*42-q)*28):Math.sin(x*v.f*2*Math.PI-q)*v.a;d+=(i?'L':'M')+(300+x*310).toFixed(1)+' '+(100+y).toFixed(1)}
- vx.innerHTML=`<g stroke="${O}" stroke-width="5" stroke-linejoin="round"><path d="M${x0-n} 60 V150 Q${x0-n} 176 20 188 V214 H240 V188 Q${x0+n} 176 ${x0+n} 150 V60Z" fill="#C98A5B"/><path d="M62 -8 V34 Q66 82 130 86 Q194 82 198 34 V-8Z" fill="#C98A5B"/><ellipse cx="130" cy="${on?46:44}" rx="${on?22:18}" ry="${on?17:6}" fill="#7A1024"/><rect x="${x0-v.l/2-13}" y="104" width="${v.l+26}" height="56" rx="14" fill="#2B0714"/></g>${cord(122,-1)+cord(142,1)}<path d="${d}" fill="none" stroke="#FFE14D" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>`}
-const vb=$$('#voxs button');function vset(i){vi=i;vb.forEach((b,j)=>b.setAttribute('aria-pressed',i===j));$('#voxm').textContent=V[i].m;vdraw(0)}
+ let d='';if(vi===1){const j=on?Math.floor(t/70):0;ZIG.forEach((z,i)=>{const e=i===0||i===16;d+=(i?'L':'M')+(424+i*12)+' '+(100+(e?0:ZIG[1+(i-1+j)%15]))})}
+ else for(let i=0;i<=240;i++){const x=i/240,q=on?t/90:0;d+=(i?'L':'M')+(424+x*192).toFixed(1)+' '+(100+Math.sin(x*v.f*2*Math.PI-q)*v.a).toFixed(1)}
+ vx.innerHTML=`<g stroke="${O}" stroke-width="5" stroke-linejoin="round"><path d="M${x0-n} 60 V150 Q${x0-n} 176 20 188 V214 H240 V188 Q${x0+n} 176 ${x0+n} 150 V60Z" fill="#C98A5B"/><path d="M62 -8 V34 Q66 82 130 86 Q194 82 198 34 V-8Z" fill="#C98A5B"/><ellipse cx="130" cy="${on?46:44}" rx="${on?22:18}" ry="${on?17:6}" fill="#7A1024"/><rect x="${x0-v.l/2-13}" y="104" width="${v.l+26}" height="56" rx="14" fill="#2B0714"/></g>${cord(122,-1)+cord(142,1)}<g class="bird" transform="translate(0 ${hit&&!still?-4:0})">${BIRD[vi](hit?1:0)}</g><path d="${d}" fill="none" stroke="#FFE14D" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>`}
+const vb=$$('#voxs button');
+// the noises are made on the spot, only when asked for, one at a time
+let ac=null,cur=null,vr=0;
+function hush(){cancelAnimationFrame(vr);on=0;if(cur){const g=cur.gain,t=ac.currentTime;g.cancelScheduledValues(t);g.setTargetAtTime(0,t,.015);cur=null}}
+function vset(i){hush();vi=i;vb.forEach((b,j)=>b.setAttribute('aria-pressed',i===j));$('#voxm').textContent=V[i].m;vdraw(0)}
 vb.forEach((b,i)=>b.addEventListener('click',()=>vset(i)));vset(0);
-// a short hum made on the spot, only when asked for
-let ac=null;const T=1.3;
-function hum(){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;ac=ac||new AC();ac.resume();
- const n=ac.currentTime+.03,o=ac.createOscillator(),g=ac.createGain(),out=ac.createGain(),f=o.frequency;o.type='sawtooth';
- if(vi===1)[[0,150],[.32,330],[.54,140],[.84,360],[1,135]].forEach(([t,z])=>f.setValueAtTime(z,n+t));else{f.setValueAtTime(vi?112:265,n);f.linearRampToValueAtTime(vi?104:250,n+T)}
- // two bands make it sound like "ah" and not a buzzer
- [[750,7],[1200,8]].forEach(([z,q])=>{const b=ac.createBiquadFilter();b.type='bandpass';b.frequency.value=z;b.Q.value=q;o.connect(b);b.connect(g)});
- const v=out.gain;v.setValueAtTime(0,n);v.linearRampToValueAtTime(.5,n+.07);v.setValueAtTime(.5,n+T-.2);v.linearRampToValueAtTime(0,n+T);g.connect(out);out.connect(ac.destination);o.start(n);o.stop(n+T)}
-$('#hear18').addEventListener('click',()=>{if(on)return;on=1;try{hum()}catch(e){}
- const s0=performance.now();const go=()=>{const t=performance.now()-s0;if(t>T*1000){on=0;vdraw(0);return}if(!still)vdraw(t);requestAnimationFrame(go)};go()});
+function sing(){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;ac=ac||new AC();ac.resume();
+ const n=ac.currentTime+.03,out=cur=ac.createGain();out.connect(ac.destination);
+ const tone=(type,fs,t,d,vol,to)=>{const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(fs[0],t);fs.slice(1).forEach((z,i)=>o.frequency.exponentialRampToValueAtTime(z,t+d*(i+1)/(fs.length-1)));
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+Math.min(.03,d*.25));g.gain.setValueAtTime(vol,t+d*.65);g.gain.linearRampToValueAtTime(0,t+d);o.connect(g);g.connect(to);o.start(t);o.stop(t+d+.02);return o};
+ if(vi===0)CHEEP.forEach(([t,d],i)=>{const z=i%3===2?1.12:1;tone('sine',[2900*z,4100*z,3100*z],n+t,d,.13,out)});
+ else if(vi===1){const N=Math.floor(ac.sampleRate*.05),buf=ac.createBuffer(1,N,ac.sampleRate),c=buf.getChannelData(0);for(let i=0;i<N;i++)c[i]=(Math.random()*2-1)*Math.exp(-i/(ac.sampleRate*.007));
+  // a hollow beak: one sharp knock ringing in two low boxes
+  CLACK.forEach(([t],i)=>{const src=ac.createBufferSource();src.buffer=buf;[[620,9,5.2],[1250,7,3.4],[2300,3,1]].forEach(([f,q,v])=>{const b=ac.createBiquadFilter(),g=ac.createGain();b.type='bandpass';b.frequency.value=f*(1+(i%3-1)*.05);b.Q.value=q;g.gain.value=v*(i%2?.8:1);src.connect(b);b.connect(g);g.connect(out)});src.start(n+t)})}
+ else{const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=2600;lp.connect(out);
+  // a magpie sings two notes at once, so a second, quieter voice slides about under the first
+  WARBLE.forEach(([t,d,fs],i)=>{const o=tone('triangle',fs,n+t,d,.136,lp);tone('sine',fs.map(z=>z*2),n+t,d,.03,lp);tone('sine',[...fs].reverse().map(z=>z*.75),n+t+.02,d,.06,lp);
+   const l=ac.createOscillator(),a=ac.createGain();l.frequency.value=i%2?24:13;a.gain.value=i%2?26:14;l.connect(a);a.connect(o.frequency);l.start(n+t);l.stop(n+t+d)})}}
+$('#hear18').addEventListener('click',()=>{hush();on=1;try{sing()}catch(e){}
+ const s0=performance.now();const go=()=>{const t=performance.now()-s0;if(t>LEN[vi]*1000){on=0;cur=null;vdraw(0);return}if(!still||t<30)vdraw(t);vr=requestAnimationFrame(go)};go()});
 }
 
 /* ---------- before 23: the dot finishes the question mark ---------- */
