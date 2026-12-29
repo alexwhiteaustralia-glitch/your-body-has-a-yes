@@ -494,9 +494,9 @@ const addGood=()=>{const v=$('#goodadd').value.trim();if(!v)return;$('#goodadd')
  if(old){if(!ticked.has(old))[...$$('#goods button')].find(b=>b.textContent===old).click();return}
  mine.push(v);ticked.add(v);keep(KEYG,mine);keep(KEYT,[...ticked]);$('#goods').append(goodChip(v,true))};
 $('#goodbtn').addEventListener('click',addGood);$('#goodadd').addEventListener('keydown',e=>{if(e.key==='Enter')addGood()});
-// the door. The kid picks the sign, the grown-up reads it and does what it says. Only "Knock first" gets a knock, and then the kid answers.
+// the door. The kid picks the sign, the grown-up reads it and does what it says. Only "Knock and wait" gets a knock. Knocking is asking, so nobody opens the door until the kid answers, and no answer is not a yes.
 // SIGN: name, words on the sign, its colour, text colour, what the grown-up says as they leave it alone
-{const O='#141213',SIGN=[['Do not disturb',['DO NOT','DISTURB'],'#D62D20','#fff','“I’ll catch you later.”'],['Knock first',['KNOCK','FIRST'],'#FFE14D',O],['Thinking',['THINKING','...'],'#8FD3FF',O,'“Think away. I’m around.”'],['None of your business (love you)',['NONE OF','YOUR','BUSINESS','(love you)'],'#FF8FC7',O,'“Fair enough. Love you too.”']];
+{const O='#141213',SIGN=[['Do not disturb',['DO NOT','DISTURB'],'#D62D20','#fff','“I’ll catch you later.”'],['Knock and wait',['KNOCK AND','WAIT'],'#FFE14D',O],['Thinking',['THINKING','...'],'#8FD3FF',O,'“Think away. I’m around.”'],['None of your business (love you)',['NONE OF','YOUR','BUSINESS','(love you)'],'#FF8FC7',O,'“Fair enough. Love you too.”']];
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const dv=$('#doorsvg'),bt=$('#dbt'),KX=302,KY=150;
 dv.innerHTML=`<rect width="480" height="300" fill="#FFE7B0"/><path d="M0 272 H480 V300 H0Z" fill="#B8601F"/><path d="M0 272 H480" stroke="${O}" stroke-width="4"/>
@@ -508,7 +508,7 @@ dv.innerHTML=`<rect width="480" height="300" fill="#FFE7B0"/><path d="M0 272 H48
  <g id="dgu"></g><g id="dknock" opacity="0"><text x="66" y="46" transform="rotate(-9 66 46)">knock</text><text x="78" y="88" transform="rotate(5 78 88)">knock</text></g>`;
 const run=(e,c)=>{e.classList.remove(c);void e.getBoundingClientRect();e.classList.add(c)};
 function hang(n){const [,l,f,c]=SIGN[n],tall=l.length>2;$('#dhang').style.display='';$('#dhang path').setAttribute('fill',f);
- $('#dtx').innerHTML=l.map((x,i)=>`<text x="${KX}" y="${KY+(tall?38:l[1]==='...'?52:50)+i*(tall?17:22)}" font-size="${tall?12.5:x==='THINKING'||x==='DISTURB'?15:17}" fill="${c}">${x}</text>`).join('');run($('#dhang'),'swing');dv.setAttribute('aria-label',`A closed bedroom door. The sign on the handle says ${SIGN[n][0]}`)}
+ $('#dtx').innerHTML=l.map((x,i)=>`<text x="${KX}" y="${KY+(tall?38:l[1]==='...'?52:50)+i*(tall?17:22)}" ${x==='WAIT'?'dy="8" ':''}font-size="${tall?12.5:x==='KNOCK AND'?12.5:x==='WAIT'?27:x==='THINKING'||x==='DISTURB'?15:17}" fill="${c}">${x}</text>`).join('');run($('#dhang'),'swing');dv.setAttribute('aria-label',`A closed bedroom door. The sign on the handle says ${SIGN[n][0]}`)}
 let ac;const thump=()=>{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;ac=ac||new AC();ac.resume();[0,.2,.4].forEach(t=>{const n=ac.currentTime+.02+t,o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.setValueAtTime(210,n);o.frequency.exponentialRampToValueAtTime(70,n+.09);g.gain.setValueAtTime(.0001,n);g.gain.exponentialRampToValueAtTime(.55,n+.006);g.gain.exponentialRampToValueAtTime(.0001,n+.13);o.connect(g);g.connect(ac.destination);o.start(n);o.stop(n+.15)})};
 const say=(who,t)=>{$('#dwho').textContent=who;$('#dsay').innerHTML=t};
 const but=(list,fn,cls='btn')=>{bt.innerHTML='';list.forEach((t,i)=>{const b=document.createElement('button');b.type='button';b.className=cls;b.textContent=t;b.addEventListener('click',()=>fn(i));bt.append(b)})},first=()=>bt.querySelector('button').focus({preventScroll:true});
@@ -520,11 +520,13 @@ const leave=()=>{hall('idle',72,1,1);if(calm)hall('');else{void gu.getBoundingCl
 const LAST='<b>Some things are just for you. That’s part of what makes them good.</b>',end=t=>{step=3;say('Grown-up says',t+LAST);but(['Change the sign'],pick,'go');first()};
 function pick(){clearTimeout(wt);const again=step;step=0;open(false);nobar();hall('',-60);say('Kid','This is your door. Pick a sign for the handle.');but(SIGN.map(x=>x[0]),i=>{hang(i);ready(i);first()});if(again)first()}
 function ready(i){step=1;cur=i;dv.classList.add('tap');hall('idle',-60,0,1);if(!calm)void gu.getBoundingClientRect();gu.style.transform='translate(72px,288px)';clearTimeout(wt);wt=setTimeout(()=>gu.firstChild&&gu.firstChild.classList.remove('walk'),900);say('Grown-up','Read the sign. What do you do?');but(['Knock','Leave them to it'],j=>j?go():knock())}
-function go(){if(SIGN[cur][4]){step=3;dv.classList.remove('tap');bar(true,'You read the sign.');leave();end(SIGN[cur][4])}else bar(false,'This sign says you can knock.')}
+function go(){if(SIGN[cur][4]){step=3;dv.classList.remove('tap');bar(true,'You read the sign.');leave();end(SIGN[cur][4])}else bar(false,'This sign says you can knock. Then wait.')}
 function knock(){if(step!==1)return;if(SIGN[cur][4]){bar(false,'What does the sign say?');run($('#dhang'),'swing');return}
- step=2;dv.classList.remove('tap');nobar();bt.innerHTML='';hall('five',72);try{thump()}catch(e){}run($('#dleaf'),'thud');run($('#dknock'),'pop');clearTimeout(wt);wt=setTimeout(()=>{hall('idle',72);say('Kid','Your door, your answer.');but(['Come in','Give me a sec','Not now'],answer);first()},calm?200:800)}
-function answer(i){if(i===0){open(true);hall('wave',72);end('“Thanks. I knocked because it’s your room.”')}
+ step=2;dv.classList.remove('tap');nobar();bt.innerHTML='';hall('five',72);try{thump()}catch(e){}run($('#dleaf'),'thud');run($('#dknock'),'pop');clearTimeout(wt);wt=setTimeout(()=>{hall('idle',72);say('Grown-up','You knocked. Now what?');but(['Walk in','Wait for an answer'],j=>j?wait():bar(false,'Knocking isn’t a key. The door stays shut until they answer.'));first()},calm?200:800)}
+function wait(){bar(true,'Knock, then wait.');say('Kid','Your door, your answer.');but(['Come in','Give me a sec','Not now','Say nothing'],answer);first()}
+function answer(i){nobar();if(i===0){open(true);hall('wave',72);end('“Thanks. I waited because it’s your room.”')}
  else if(i===1){say('Grown-up says','“Take your time.”<b>Kid, take as long as you like. You can still say not now.</b>');but(['Okay, come in','Not now'],j=>answer(j?2:0));first()}
+ else if(i===3){leave();end('“No answer isn’t a yes. I’ll try again later.”')}
  else{leave();end('“No worries. Come find me when you’re ready.”')}}
 $('#dhang').style.display='none';pick();dv.addEventListener('click',knock);
 // the book's dot is the door knob
