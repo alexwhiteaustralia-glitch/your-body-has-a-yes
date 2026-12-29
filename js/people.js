@@ -79,7 +79,7 @@ $('#rings').innerHTML=rings;
   ['“Sorry. I shouldn\'t have done that.”',2,'Good start. That plank hangs by one rope until you see what they do next.','hang',3],
   ['Next time you told them something private, they kept it.',0,'That\'s the second half of sorry. The plank locks back in.','in',3],
   ['Stopped tickling the first time you said stop.',0,'Your no got heard.','in',4],
-  ['Turned up when you were having a rotten day.',0,'Bridge built. Meet you in the middle.','in',5]];
+  ['Kept you company when you were having a rotten day.',0,'Bridge built. Meet you in the middle.','in',5]];
  const box=$('#bridge'),start=['','','off','off','off','off'];
  box.classList.add('t2');box.innerHTML=`<p class="dq" tabindex="-1"></p><svg class="dst" viewBox="0 -24 480 212" aria-hidden="true">${bridge(start)}<g class="pal"><g class="fig"></g></g><g class="pal"><g class="fig"></g></g></svg><div class="dcard"><div class="op" role="group">${OPT.map(o=>`<button type="button" aria-pressed="false">${o}</button>`).join('')}</div><p class="fb" aria-live="polite"></p><div class="dnav"><button type="button" class="dnx">Next one</button></div></div><span class="dct"></span>`;
  const q=e=>box.querySelector(e),pl=[...box.querySelectorAll('.plk')],btn=[...box.querySelectorAll('.op button')],pal=[...box.querySelectorAll('.pal')];let i=0,done=false;
@@ -143,7 +143,7 @@ $('#rings').innerHTML=rings;
  const later=(f,ms)=>calm?f():tm.push(setTimeout(f,ms)),stop=()=>{tm.forEach(clearTimeout);tm=[];cg.getAnimations().forEach(a=>a.cancel())};
  const at=(x,y=GY,k=1,f=1,r=0)=>`translate(${x}px,${y}px) rotate(${r}deg) scale(${k*f},${k})`;let P=at(-140);
  const drive=(ks,ms,then,ease='linear')=>{const end=ks[ks.length-1],e=typeof end==='string'?end:end.transform;cg.style.transform=e;
-  if(calm){P=e;then&&then();return}box.classList.add('go');const a=cg.animate([{transform:P},...ks.map(k=>typeof k==='string'?{transform:k}:k)],{duration:ms,easing:ease});P=e;a.onfinish=()=>{box.classList.remove('go');then&&then()}};
+  if(calm){P=e;then&&then();return}box.classList.add('rolling');const a=cg.animate([{transform:P},...ks.map(k=>typeof k==='string'?{transform:k}:k)],{duration:ms,easing:ease});P=e;a.onfinish=()=>{box.classList.remove('rolling');then&&then()}};
  const map=n=>{const X=j=>24+j*(400/N);q('.tmap').setAttribute('aria-label',n<N?`Stop ${n+1} of ${N} on the way to the beach`:'At the beach');
   q('.tmap').innerHTML=`<path d="M24 22 H${X(N)}" stroke="#6F666A" stroke-width="5" stroke-dasharray="2 9" stroke-linecap="round"/><path d="M24 22 H${X(n)}" stroke="#FF5A36" stroke-width="5" stroke-linecap="round"/>${IT.map((_,j)=>`<circle cx="${X(j)}" cy="22" r="${j===n?10:7}" fill="${j<n?'#FF5A36':j===n?'#FFE14D':'#3A3436'}" stroke="${j===n?'#F4EDE1':'#6F666A'}" stroke-width="${j<n?0:3}"/>`).join('')}<g transform="translate(${X(N)+10} 36)"><path d="M0 0 V-24" stroke="#F4EDE1" stroke-width="3"/><path d="M-19 -15 C-15 -37 15 -37 19 -15Z" fill="${n>=N?'#FF5A36':'#FFE14D'}"/></g>`};
  const show=()=>{stop();done=false;q('.op').hidden=false;box.classList.remove('fin');back.innerHTML=LAND(i)+ROAD;front.innerHTML='';bod.innerHTML=car('idle');P=at(-140);drive([{transform:at(104)}],800,null,'cubic-bezier(.2,.7,.4,1)');map(i);

@@ -182,7 +182,7 @@
 .cups{flex:none;width:150px;height:auto;background:#FFF7F1;border-radius:14px;padding:10px 12px}
 /* page 16: play is the main button, the four parts sit beside it */
 .phs{align-items:center;gap:10px}
-.phs .playc{display:inline-flex;align-items:center;gap:12px;background:#FF5A36;color:#141213;margin:0 14px 0 0}.cyc .playc svg{width:18px;height:18px}
+.phs .playc{display:inline-flex;align-items:center;gap:12px;margin:0 14px 0 0}.cyc .playc svg{width:18px;height:18px}
 
 /* body maps: labels switch on the drawing, one tidy panel for the word game */
 .lblsw{position:absolute;top:10px;right:10px;z-index:1;display:inline-flex;align-items:center;gap:10px;border:0;background:none;color:#141213;font-size:16px;font-weight:600;min-height:44px;padding:0 6px}
@@ -275,7 +275,7 @@
 #trip .tmap{display:block;width:100%;height:auto;background:#141213;padding:8px 12px 0}
 #trip .dcard{padding-top:8px}#trip .op[hidden]{display:none}#trip.fin .fb{background:rgba(255,255,255,.12)}
 @media (prefers-reduced-motion:no-preference){
- #trip .dq.in{animation:sgn .5s .25s cubic-bezier(.3,1.4,.5,1) both}#trip.go .whl{animation:spinw .45s infinite linear}
+ #trip .dq.in{animation:sgn .5s .25s cubic-bezier(.3,1.4,.5,1) both}#trip.rolling .whl{animation:spinw .45s infinite linear}
  #trip .drop{animation:drp .5s cubic-bezier(.3,1.5,.5,1) both}#trip .pop{animation:hmpup .3s ease-out both;transform-origin:235px 182px}
 }
 @keyframes sgn{from{transform:translateX(60px);opacity:0}}@keyframes spinw{to{transform:rotate(360deg)}}
@@ -361,3 +361,9 @@
 @media (prefers-reduced-motion:no-preference){.rock{animation:rock 1.1s 6 alternate ease-in-out}@keyframes rock{from{transform:rotate(-16deg)}to{transform:rotate(16deg)}}}
 @media (max-width:959px){[data-stage=wheel] .fb.so{grid-column:1/-1}[data-stage=wheel] .fb.so+.dnav{grid-column:1/-1;justify-self:end}}
 @media (max-width:520px){#loop9 text{font-size:26px}#loop9 .yh text{font-size:24px}}
+
+/* every button that moves you on is aqua, with a dark edge so it stands out on any page, teal ones too. Coral is the dot. Red is a wrong answer, or clearing everything */
+:root{--go:#45DDD6}
+.plate :is(.dnx,.think .tgo,.duo button,.phs .playc){background:var(--go)!important;color:#141213!important;border:2px solid #141213!important}
+#fnext[data-mode=gate]{box-shadow:0 0 0 4px var(--go),0 0 0 6px #141213,0 8px 28px rgba(0,0,0,.28)}
+@media (hover:hover){.plate :is(.dnx,.think .tgo,.duo button,.phs .playc):hover{background:#7CEBE5!important}}

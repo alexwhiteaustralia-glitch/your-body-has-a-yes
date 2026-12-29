@@ -18,7 +18,7 @@
 .cbk .bub{font:400 18px "Archivo Black",sans-serif;text-anchor:middle}
 .cbk .cpan{padding:14px 18px 18px}
 .cbk .rp{display:flex;flex-wrap:wrap;gap:10px}
-.plate .cbk .dnx{margin:14px 0 0;border:0;background:#FF5A36;color:#141213}
+.plate .cbk .dnx{margin:14px 0 0}
 
 .pack{padding:18px 20px 20px}
 .pack h3{margin:0 0 4px}.pack>p{margin:0 0 14px}
