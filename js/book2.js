@@ -52,11 +52,14 @@ FX.loop=(o,p)=>{
  const pt=svgPt(loopSvg,Math.cos(ang)*150+200,Math.sin(ang)*150+200);
  if(p>.95)return hide;
  return d>0?{...pt,s:p>.7?loopSvg.getBoundingClientRect().width*.095:16}:null};
-const CRIT={You:[STAGES,"You're here: puberty. And you're the only one on this list who gets CHOICE about what comes next."],Sunflower:[['seed','sprout','bud','flower','new seeds','wilts'],"A sunflower runs its whole loop in about one summer."],Salmon:[['egg','fry','smolt','ocean adult','swims home','spawns'],"Salmon swim all the way back to the river they hatched in."],Puppy:[['newborn','puppy','teen dog','adult','maybe puppies','old dog'],"Dogs hit their puberty at around six months to a year old."]};
-const l9=$('#loop9l'),l9s=$('#loop9');
+const CRIT={You:[STAGES,"You're here: puberty. And you're the only one on this list who gets CHOICE about what comes next."],Sunflower:[['seed','sprout','bud','flower','new seeds','wilts'],"A sunflower runs its whole loop in about one summer."],Salmon:[['egg','baby fish','off to sea','grown up','swims home','new eggs'],"Salmon swim all the way back to the river they hatched in."],Puppy:[['newborn','puppy','teen dog','adult','maybe puppies','old dog'],"Dogs hit their puberty at around six months to a year old."]};
+let lapT=0,lapS=0;const l9=$('#loop9l'),l9s=$('#loop9');
 function drawLoop(k){const [st,msg]=CRIT[k],art=(window.YBloop||{})[k];l9.innerHTML=st.map((s,i)=>{const a=(i*60-90)*Math.PI/180,x=Math.cos(a)*120,y=Math.sin(a)*120,mid=Math.abs(x)<10;return`<circle cx="${x}" cy="${y}" r="35" fill="${i===2?'#FFE14D':'#F4EDE1'}"/><g transform="translate(${x} ${y})" fill="none" stroke="#141213" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">${art?art[i]:''}</g><text x="${mid?0:x+(x>0?42:-42)}" y="${mid?(y<0?y-44:y+60):y+9}" text-anchor="${mid?'middle':x>0?'start':'end'}" font-family="Archivo Black" font-size="25" fill="#F4EDE1">${s}</text>`}).join('')+(k==='You'?`<g class="yh"><text x="-16" y="-20" text-anchor="middle">you are</text><text x="-16" y="7" text-anchor="middle">here</text>${ARROW(22,11,56,31,.62)}</g>`:'');$('#critmsg').textContent=msg}
-$$('#crit button').forEach(b=>b.addEventListener('click',()=>{$$('#crit button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawLoop(b.textContent)}));drawLoop('You');
-targets.push(c=>{if(!c.querySelector('#loop9'))return;const a=(120-90)*Math.PI/180,pt=svgPt(l9s,Math.cos(a)*76+352,Math.sin(a)*76+206);return{...pt,s:12}});
+$$('#crit button').forEach(b=>b.addEventListener('click',()=>{$$('#crit button').forEach(x=>x.setAttribute('aria-pressed',x===b));lapT=0;drawLoop(b.textContent)}));drawLoop('You');
+// the dot runs once round the dotted line, slipping behind each stage, then rests on the line just before the yellow one. Picking another loop sends it round again
+targets.push(c=>{if(!c.querySelector('#loop9'))return;const now=performance.now(),box=l9s.getBoundingClientRect();if(now-lapS>400||c.classList.contains('thinking')||box.top>VH()*.8||box.bottom<VH()*.2)lapT=0;lapS=now;if(!lapT)lapT=now;
+ const LAP=6500,q=cl((now-lapT)/LAP),d=q<1?450*(q<.92?q*1.04:1-(1-q)**2*6.7):450,a=(d-90)*Math.PI/180,pt=svgPt(l9s,Math.cos(a)*120+352,Math.sin(a)*120+206),off=Math.abs((d+30)%60-30),k=box.width/704;
+ return{...pt,s:12*cl((off-14)/6)*Math.max(1,k*1.2),hop:q<1?0:undefined}});
 
 /* ---------- before 12: a tangle that turns out to be a loop ---------- */
 {const path=$('#tangle path'),N=160,PTS=Array.from({length:N+1},(_,i)=>{const t=i/N*2*Math.PI,a=t-Math.PI/2;

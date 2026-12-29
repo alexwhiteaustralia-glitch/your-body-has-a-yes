@@ -360,3 +360,4 @@
 /* page 9: could be either, so the wheel rocks between them */
 @media (prefers-reduced-motion:no-preference){.rock{animation:rock 1.1s 6 alternate ease-in-out}@keyframes rock{from{transform:rotate(-16deg)}to{transform:rotate(16deg)}}}
 @media (max-width:959px){[data-stage=wheel] .fb.so{grid-column:1/-1}[data-stage=wheel] .fb.so+.dnav{grid-column:1/-1;justify-self:end}}
+@media (max-width:520px){#loop9 text{font-size:26px}#loop9 .yh text{font-size:24px}}
