@@ -287,7 +287,8 @@ function fbUpdate(mid){
  const mode=think||stop?'gate':gate?'gate':nx?'go':'top',dis=!think&&!stop&&gate&&g.disabled;
  const label=think?'We\'ve both guessed. Show me':stop?stop.label:dis?'Say all three lines first':gate?g.textContent:mode==='go'?'Next page':'Back to the start';
  const L=look(mid),tg=think&&mid.querySelector('.tgo').getBoundingClientRect(),tucked=tg&&tg.top>60&&tg.bottom<VH()-10; // the same button is already on screen, in the card
- const key=label+mode+L.bg+tucked;if(key===fbKey)return;
+ const key=i+label+mode+L.bg+tucked; // the page is part of the key: two pages in a row can share a label and a colour, and the button must still point on from the new one
+ if(key===fbKey)return;
  const changed=fbKey&&fb.textContent!==label;fbKey=key;
  fb.hidden=!!tucked;fb.textContent=label;fb.dataset.dir=think||dis?'':stop?'down':mode==='top'?'':'on';if(!fb.dataset.dir)delete fb.dataset.dir;fb.disabled=dis;fb.dataset.mode=mode;
  fb.style.setProperty('--fb',L.fg);fb.style.setProperty('--ff',L.bg);
