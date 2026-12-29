@@ -658,7 +658,17 @@ targets.push(c=>{if(!c.querySelector('#drill22'))return;const x=$('#x22');if(!x)
 }
 const KG='ybhay-grownups';let gg={};try{gg=JSON.parse(localStorage.getItem(KG))||{}}catch(e){}
 // the same five names show on the opening page, page 23 and in Help
-const five=[1,2,3,4,5],showFive=()=>{const n=five.map(i=>(gg['g'+i]||'').trim()).filter(Boolean),p=$('#sosfive');p.hidden=!n.length;p.textContent='Your people: '+n.join(', ')+'.'};
+const five=[1,2,3,4,5],showFive=()=>{const n=five.map(i=>(gg['g'+i]||'').trim()).filter(Boolean),p=$('#sosfive');p.hidden=!n.length;p.textContent='Your people: '+n.join(', ')+'.';handFive()};
+// the opening page: a left hand, palm towards you, one finger each. A finger colours in once it has a name. [knuckle, tip, width, colour]
+const FING=[[132,318,42,216,44,'#FF8A5C'],[122,250,102,92,40,'#8FD3FF'],[163,240,155,58,41,'#9EE6C9'],[204,244,209,78,40,'#FF8FC7'],[237,284,260,134,37,'#C9B6FF']];
+{const L=(f,w,c,x='')=>`<path d="M${f[0]} ${f[1]} L${f[2]} ${f[3]}" stroke="${c}" stroke-width="${w}" ${x}/>`,PALM='M104 262 C100 236 118 226 142 224 L222 224 C250 226 260 244 258 268 C256 304 236 326 232 388 L136 388 C134 352 108 326 104 262Z';
+$('#hand5').innerHTML=`<g fill="none" stroke-linecap="round" stroke-linejoin="round">${FING.map(f=>L(f,f[4]+8,'#141213')).join('')}<path d="${PALM}" stroke="#141213" stroke-width="8"/>${FING.map((f,i)=>L(f,f[4],'#FFF7E6')).join('')}<path d="${PALM}" fill="#FFF7E6"/><path d="M112 292 C140 284 158 304 154 350 M124 268 C160 280 200 276 246 258" stroke="#141213" stroke-width="3" opacity=".3"/>${FING.map((f,i)=>L(f,f[4],f[5],`class="fgr" data-f="${i+1}"`)).join('')}</g>`+
+ FING.map((f,i)=>{const [a,b,x,y]=f,g=Math.atan2(b-y,a-x)*180/Math.PI,up=i>0;return`<g class="fnm" data-f="${i+1}"><path d="M${a} ${b} L${x} ${y}" stroke="transparent" stroke-width="${f[4]+8}" stroke-linecap="round"/><text transform="translate(${x} ${y}) rotate(${up?g+180:g})" x="${up?-23:23}" y="6.500" text-anchor="${up?'end':'start'}"></text><circle cx="${x}" cy="${y}" r="15.500"/><text class="fno" x="${x}" y="${y+6.500}" text-anchor="middle">${i+1}</text></g>`}).join('');
+$$('.fnm').forEach(g=>g.addEventListener('click',()=>$('#t'+g.dataset.f).focus()));
+[1,2,3,4,5].forEach(i=>['focus','blur'].forEach(t=>$('#t'+i).addEventListener(t,()=>$(`.fnm[data-f="${i}"]`).classList.toggle('now',t==='focus'))))}
+// a long name gets smaller, then trimmed. The full name stays in its box
+function handFive(){const c=document.createElement('canvas').getContext('2d');[1,2,3,4,5].forEach(i=>{const [a,b,x,y]=FING[i-1],max=Math.hypot(a-x,b-y)-14,e=$(`.fnm[data-f="${i}"] text`),wide=(t,s)=>{c.font=`600 ${s}px Newsreader,Georgia,serif`;return c.measureText(t).width};
+ let t=(gg['g'+i]||'').trim(),s=24;$(`.fgr[data-f="${i}"]`).classList.toggle('on',!!t);while(s>16&&wide(t,s)>max)s--;while(wide(t,s)>max&&t.split(' ').length>2)t=t.replace(/\s+\S+$/,'');if(wide(t,s)>max){while(wide(t+'…',s)>max)t=t.slice(0,-1);t=t.trim()+'…'}e.textContent=t;e.style.fontSize=s+'px'})}
 five.forEach(i=>['t','g'].forEach(k=>{const e=$('#'+k+i);e.value=gg['g'+i]||'';e.addEventListener('input',()=>{gg['g'+i]=e.value;$('#'+(k==='t'?'g':'t')+i).value=e.value;showFive();try{localStorage.setItem(KG,JSON.stringify(gg))}catch(x){}})}));showFive();
 
 /* ---------- 25 lights back on ---------- */
