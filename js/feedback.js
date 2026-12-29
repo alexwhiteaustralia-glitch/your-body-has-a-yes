@@ -1,18 +1,27 @@
 // The feedback page, last of all. The form is a Tally form in its own frame, so it can't see anything the book saves.
 // It loads only when someone scrolls close to this page. Nobody's email address is in this file: see api/hello.js.
 (()=>{
-const box=document.getElementById('fbform'),sec=box.closest('.chunk'),ID='fbframe',ORIGIN='https://tally.so';
-const SRC=ORIGIN+'/embed/Dq52pN?alignLeft=1&hideTitle=1&transparentBackground=1';
-let f;
-function load(){if(f)return;f=document.createElement('iframe');f.id=ID;f.title='Feedback form';f.src=SRC;box.append(f)}
+const box=document.getElementById('fbform'),sec=box.closest('.chunk'),ID='fbframe',TALLY='https://tally.so';
+const DIRECT=TALLY+'/embed/OQL7Z8?alignLeft=1&hideTitle=1&transparentBackground=1';
+// form.html lets the form grow as rows are added. It runs Tally's script, so the live book frames it from its other address,
+// where it can't reach what the book saves. If it doesn't answer, the plain form loads instead at a height with room for every row.
+const HOME=location.hostname==='your-body-has-a-yes.vercel.app'?'https://your-body-has-a-yes-git-main-alexwhiteaustralia-4893s-projects.vercel.app':location.origin;
+let f,ok;
+function load(){if(f)return;f=document.createElement('iframe');f.id=ID;f.title='Feedback form';f.src=HOME+'/form.html';box.append(f);
+ setTimeout(()=>{if(!ok){f.style.height='';f.src=DIRECT}},8000)}
 new MutationObserver(()=>{if(!sec.classList.contains('locked'))watch()}).observe(sec,{attributes:true,attributeFilter:['class']});
 let seen;function watch(){if(seen)return;seen=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)){seen.disconnect();load()}},{rootMargin:'300px'});seen.observe(box)}
 if(!sec.classList.contains('locked'))watch();
-// The frame can't size itself, so css/feedback.css holds its height: 1080 with two columns, 1450 stacked, plus room to spare.
-// If the form's questions change, measure again. Once it's sent, the frame shrinks to the thank you.
+function sent(){box.classList.add('sent');sec.scrollIntoView()}
 addEventListener('message',e=>{
- if(!f||e.source!==f.contentWindow||e.origin!==ORIGIN||typeof e.data!=='string')return;
- try{if(JSON.parse(e.data).event==='Tally.FormSubmitted'){box.classList.add('sent');sec.scrollIntoView()}}catch(x){}
+ if(!f||e.source!==f.contentWindow)return;
+ if(e.origin===HOME&&e.data&&e.data.ybhay==='form'){const d=e.data;
+  if(d.ready)ok=true;
+  if(d.height>0)f.style.height=Math.min(4000,Math.max(200,d.height))+'px';
+  if(d.sent)sent();
+ }else if(e.origin===TALLY&&typeof e.data==='string'){
+  try{if(JSON.parse(e.data).event==='Tally.FormSubmitted')sent()}catch(x){}
+ }
 });
 // the floating button would sit on top of the form
 new IntersectionObserver(e=>document.body.classList.toggle('onfb',e[e.length-1].isIntersecting),{rootMargin:'-45% 0px'}).observe(sec);

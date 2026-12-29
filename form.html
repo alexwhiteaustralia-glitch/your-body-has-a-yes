@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en-AU">
+<!-- The feedback form's own little page. The book frames it from a different web address (see js/feedback.js), so Tally's script,
+     which makes the form grow as rows are added, can't see anything the book saves. Never load that script in index.html. -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Feedback form</title>
+<style>html,body{margin:0;background:#F4EDE1;overflow:hidden}iframe{display:block;width:100%;border:0}</style>
+</head>
+<body>
+<iframe id="t" title="Feedback form" height="1100" data-tally-src="https://tally.so/embed/OQL7Z8?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1"></iframe>
+<script>
+const t=document.getElementById('t'),tell=m=>parent!==window&&parent.postMessage({ybhay:'form',...m},'*');
+new ResizeObserver(()=>tell({height:Math.ceil(t.getBoundingClientRect().height)})).observe(t);
+addEventListener('message',e=>{
+ if(e.source!==t.contentWindow||e.origin!=='https://tally.so'||typeof e.data!=='string')return;
+ try{if(JSON.parse(e.data).event==='Tally.FormSubmitted')tell({sent:true})}catch(x){}
+});
+</script>
+<script src="https://tally.so/widgets/embed.js" onload="Tally.loadEmbeds();tell({ready:true})"></script>
+</body>
+</html>
