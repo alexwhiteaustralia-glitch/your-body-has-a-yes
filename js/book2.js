@@ -253,7 +253,7 @@ FX.weather=(o,p)=>{const storm=cl(1-(p-.3)/.25),sun=eio(cl((p-.45)/.3));
  $('#sun14').style.transform=`scale(${sun})`;$('#wfill').style.opacity=cl((p-.84)/.16);
  if(sun>.1&&p<.84){const s=rectC($('#sun14'));return{x:s.x,y:s.y,s:18}}
  return p>=.84?hide:null};
-$$('.wx').forEach(g=>g.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b)))));
+
 
 /* ---------- 9 tug ---------- */
 // four things pulling on straps tied to the dot. Each has its own symbol, and each takes turns to yank
@@ -531,27 +531,6 @@ function answer(i){nobar();if(i===0){open(true);hall('wave',72);end('“Thanks. 
 $('#dhang').style.display='none';pick();dv.addEventListener('click',knock);
 // the book's dot is the door knob
 targets.push(c=>{if(c.dataset.page!=='19')return;const r=$('#dknob').getBoundingClientRect();return onScreen(r)&&!dv.classList.contains('open')?{x:r.left+r.width/2,y:r.top+r.height/2,s:r.width*.8}:{x:r.left+r.width/2,y:r.top+r.height/2,s:0}})}
-
-/* ---------- 21 slow road ---------- */
-const STOPS=['Noticing','Talking','Holding hands','Hugging','Kissing','Touching','Sex, much later'];
-$('#road').innerHTML=STOPS.map((s,i)=>`<li><button type="button">${s} <small>stop ${i+1}</small></button></li>`).join('');
-// the road itself, drawn to fit however tall the signs come out
-const rx=(W,i)=>W*.2+W*.095*Math.sin(i*Math.PI/2+.6);// a slow wiggle down the left, signs down the right
-const roadArt=()=>{const q=$('.road').getBoundingClientRect(),W=q.width,H=q.height;if(!W)return;const Y=$$('#road li').map(l=>l.offsetTop+l.offsetHeight/2+$('#road').offsetTop),n=Y.length,gap=Y[1]-Y[0];
- // stop number for any height, so the bends keep time with the signs, with extra bends in the long gap
- const at=y=>{if(y<=Y[n-2])return(y-Y[0])/gap;return n-2+(y-Y[n-2])/(Y[n-1]-Y[n-2])*(Y[n-1]>Y[n-2]+gap*1.6?5:1)};
- let d='';for(let y=-20;y<=H+20;y+=6)d+=(d?'L':'M')+rx(W,at(y)).toFixed(1)+' '+y;
- const w=Math.min(46,W*.1),tree=(x,y,z)=>`<g transform="translate(${x} ${y}) scale(${z})"><path d="M0 0 V-22" stroke="#6B3E1E" stroke-width="7"/><path d="M-22 -18 C-34 -34 -20 -50 -8 -46 C0 -60 22 -52 20 -40 C34 -34 26 -16 12 -18Z" fill="#2E8B57" stroke="#141213" stroke-width="3.500"/></g>`;
- roadArt.pt=Y.map(y=>[rx(W,at(y)),y]);
- $('#roadart').setAttribute('viewBox',`0 0 ${W} ${H}`);$('#roadart').innerHTML=`<rect width="${W}" height="${H}" fill="#8FCB2B"/>${roadArt.pt.map(([x,y])=>`<path d="M${x} ${y} H${W*.42}" stroke="#141213" stroke-width="5"/>`).join('')}<path d="${d}" fill="none" stroke="#141213" stroke-width="${w+8}" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="#4A4446" stroke-width="${w}" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="#F4EDE1" stroke-width="4" stroke-dasharray="16 14"/>${roadArt.pt.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="10" fill="#F4EDE1" stroke="#141213" stroke-width="4"/>`).join('')}${tree(W*.055,Y[2]+16,.8)}${tree(W*.055,Y[n-2]+34,.9)}`};
-new ResizeObserver(roadArt).observe($('.road'));
-let stopI=-1;
-function goStop(i,rushed){stopI=i;$$('#road button').forEach((b,j)=>{b.toggleAttribute('aria-current',j===i);if(j===i)b.setAttribute('aria-current','step');b.classList.toggle('past',j<i)});
- const box=$('#rcheck');box.style.background=rushed?'#D62D20':'#141213';
- box.innerHTML=rushed?`<p style="margin:0"><strong>Whoa. Skipped straight to "${STOPS[i]}".</strong> Skipping stops is a warning sign. That's pressure, and it can be unsafe. Go back, and talk to someone you trust.</p>`:`<p style="margin:0"><strong>${STOPS[i]}.</strong> ${i?'Ask your compass quietly. No need to say it out loud.'+(i>4?' This stop is for much later. Wondering about it now is fine.':' Any answer is fine, and it can change.'):"Are they kind? How do they treat other people? What are you both into? And how do you feel when they're around?"}</p>`;}
-$$('#road button').forEach((b,i)=>b.addEventListener('click',()=>goStop(i)));
-$('#rush').addEventListener('click',()=>goStop(STOPS.length-1,true));
-targets.push(c=>{if(!c.querySelector('#road'))return;const i=Math.max(0,stopI),b=$$('#road button')[i],r=b.getBoundingClientRect(),q=$('.road').getBoundingClientRect(),pt=roadArt.pt&&roadArt.pt[i];return pt&&onScreen(r)?{x:q.left+pt[0],y:q.top+pt[1],s:22}:hide});
 
 /* ---------- 22 FRIES ---------- */
 const FR={F:'Freely given. No pressure, no guilt trips, no "if you liked me you would".',R:'Reversible. You can change your mind at any time, even halfway through.',I:'Informed. You know what you\'re agreeing to.',E:'Enthusiastic. A clear, happy yes. Not silence, not "I guess".',S:'Specific. Yes to one thing isn\'t yes to everything.'};

@@ -263,25 +263,10 @@
 #doorsvg:not(.tap){cursor:default}.dpan .fb:is(.yes,.no){margin:0 0 14px!important}.dpan .fb:empty{display:none}
 @media (prefers-reduced-motion:no-preference){#dgu{transition:transform .9s linear}}
 
-/* page 20: house of cards and the road trip */
+/* page 20: house of cards */
 .duo svg{max-height:none}.duo p{min-height:2.9em}
 .duo .alt{background:none;border:2px solid currentColor;color:inherit;margin-left:8px}
 @media (max-height:520px){.duo svg{max-height:58vh}}
-#trip .view{background:#8FD3FF;color:#141213}
-#trip .view svg{display:block;width:100%;height:auto;margin-top:-26px;overflow:hidden}
-#trip .view text{font:400 18px "Archivo Black",sans-serif;text-anchor:middle}
-#trip .dq{position:relative;z-index:1;width:fit-content;max-width:calc(100% - 40px);min-height:4.3em;display:flex;align-items:center;margin:16px 20px 0!important;padding:12px 20px;font-size:clamp(20px,1.7vw,25px);line-height:1.15;background:#FFE14D;border:4px solid #141213;border-radius:12px;box-shadow:inset 0 0 0 4px #FFE14D,inset 0 0 0 6px #141213}
-#trip .dq::after{content:"";position:absolute;right:34px;top:100%;width:10px;height:70px;background:#141213;z-index:-1}
-#trip .tmap{display:block;width:100%;height:auto;background:#141213;padding:8px 12px 0}
-#trip .dcard{padding-top:8px}#trip .op[hidden]{display:none}#trip.fin .fb{background:rgba(255,255,255,.12)}
-@media (prefers-reduced-motion:no-preference){
- #trip .dq.in{animation:sgn .5s .25s cubic-bezier(.3,1.4,.5,1) both}#trip.rolling .whl{animation:spinw .45s infinite linear}
- #trip .drop{animation:drp .5s cubic-bezier(.3,1.5,.5,1) both}#trip .pop{animation:hmpup .3s ease-out both;transform-origin:235px 182px}
-}
-@keyframes sgn{from{transform:translateX(60px);opacity:0}}@keyframes spinw{to{transform:rotate(360deg)}}
-@keyframes drp{from{transform:translateY(-150px)}}@keyframes hmpup{from{transform:scaleY(0)}}
-@media (max-height:520px){#trip .dq{min-height:3.4em;font-size:18px}#trip .view svg{margin-top:-20px}}
-
 /* right or wrong: the same bar everywhere */
 .fb:is(.yes,.no){display:flex;gap:10px;align-items:center;margin:14px 0 0!important;padding:10px 14px;min-height:56px;border-radius:12px;font-size:17px!important;line-height:1.35!important;font-style:normal;color:#fff}
 .fb.yes{background:#00804F}.fb.no{background:#C4281C}.fb[hidden],.fb:not(.sort *):empty{display:none!important}

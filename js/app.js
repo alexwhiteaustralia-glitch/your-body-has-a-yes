@@ -53,6 +53,10 @@ try{if(!localStorage.getItem('ybhay-order5')){const i=chunks.findIndex(c=>c.data
 try{if(!localStorage.getItem('ybhay-order6')){const i=chunks.findIndex(c=>c.dataset.page==='13'),s=JSON.parse(localStorage.getItem(KEY));
  if(s){['reached','at'].forEach(k=>{if(s[k]>i)s[k]+=1});localStorage.setItem(KEY,JSON.stringify(s))}
  localStorage.setItem('ybhay-order6','1')}}catch(e){}
+// Page 18 split in two, so a place saved after it moves along by one
+try{if(!localStorage.getItem('ybhay-order7')){const i=chunks.findIndex(c=>c.dataset.page==='18'),s=JSON.parse(localStorage.getItem(KEY));
+ if(s){['reached','at'].forEach(k=>{if(s[k]>i)s[k]+=1});localStorage.setItem(KEY,JSON.stringify(s))}
+ localStorage.setItem('ybhay-order7','1')}}catch(e){}
 let reached=0,cur=0;
 const store={get(){try{return JSON.parse(localStorage.getItem(KEY))||null}catch(e){return null}},set(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}};
 
@@ -92,7 +96,7 @@ $('#restart').addEventListener('click',()=>{$('#back').hidden=true;store.set({re
 {const PLAY='button,summary,input[type=range],.plate svg,#touch,#mst,.wipe,#end',root=document.documentElement,off=()=>root.classList.remove('holding');
 document.addEventListener('touchstart',e=>{if(!e.target.closest(PLAY))return;root.classList.add('holding');
  // the hold dot and the drag handles: no magnifier either
- if(e.cancelable&&e.target.closest('#touchdot,#fmsvg .hit,#clk .grab'))e.preventDefault()},{passive:false});
+ if(e.cancelable&&e.target.closest('#touchdot,#fmsvg .hit,#clk .grab,#rbub .grab'))e.preventDefault()},{passive:false});
 ['touchend','touchcancel'].forEach(t=>document.addEventListener(t,e=>{if(!e.touches.length)setTimeout(off,50)}))}
 
 // page 1: the dot
@@ -395,7 +399,7 @@ function tally(){let n=0,b=0;Object.values(talks).forEach(o=>{Object.keys(o).for
 let passes=0;try{passes=+localStorage.getItem('ybhay-pass')||0}catch(e){}
 const ps0=t=>t.querySelector('.pass').addEventListener('click',e=>{if(e.target.textContent!=='Pass')return;e.target.textContent='Passed. No reason needed.';passes++;try{localStorage.setItem('ybhay-pass',passes)}catch(x){}tally()});
 $$('.talk').forEach((t,i)=>{const pg=t.closest('[data-page]')?.dataset.page||'x'+i,L=[['Easy',t.dataset.easy],['Deeper',t.dataset.deeper],['Brave',t.dataset.brave]];
- t.innerHTML=`<div class="hd"><h3>Talk about it</h3><div class="lv" role="group" aria-label="Pick a level">${L.map(([n],j)=>`<button type="button" aria-pressed="${j===0}">${n}</button>`).join('')}</div></div><p class="first">Kid picks the level. ${esc(t.dataset.first||'')}</p><p class="q" aria-live="polite">${esc(L[0][1])}</p><button class="btn done" type="button" aria-pressed="false">We talked about this one</button> <button class="btn done pass" type="button">Pass</button>`;
+ t.innerHTML=`<div class="hd"><h3>Talk about it</h3><div class="lv" role="group" aria-label="Pick a level">${L.map(([n],j)=>`<button type="button" aria-pressed="${j===0}">${n}</button>`).join('')}</div></div><p class="first">${i<3?'Kid picks the level. ':''}${esc(t.dataset.first||'')}</p><p class="q" aria-live="polite">${esc(L[0][1])}</p><button class="btn done" type="button" aria-pressed="false">We talked about this one</button> <button class="btn done pass" type="button">Pass</button>`;
  ps0(t);let lv=0;const q=t.querySelector('.q'),done=t.querySelector('.done'),ps=t.querySelector('.pass'),mark=()=>{ps.textContent='Pass';const d=!!(talks[pg]&&talks[pg][lv]);done.setAttribute('aria-pressed',d);done.textContent=d?(lv===2?'Brave one done':'Talked about'):'We talked about this one'};
  t.querySelectorAll('.lv button').forEach((b,j)=>b.addEventListener('click',()=>{lv=j;t.querySelectorAll('.lv button').forEach(x=>x.setAttribute('aria-pressed',x===b));q.textContent=L[j][1];mark()}));
  done.addEventListener('click',()=>{talks[pg]=talks[pg]||{};talks[pg][lv]=1;try{localStorage.setItem(TK,JSON.stringify(talks))}catch(e){}mark();tally()});mark()});

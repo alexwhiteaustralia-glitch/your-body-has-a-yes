@@ -15,10 +15,9 @@ const YOU='#FF5A36',ELSE='#F4EDE1',DIM='#4A4345',c=(x,y,r,f,a='')=>`<circle cx="
 const FEEL=[
  ()=>`${c(0,0,50,'#FFB000','class="g2" opacity=".28"')}${c(0,0,42,'#FF8A3D','class="g1" opacity=".6"')}`+c(0,0,34,YOU),
  ()=>`<g class="pinch"><ellipse rx="42" ry="20" fill="${YOU}"/></g><g class="clampT"><rect x="-50" y="-40" width="100" height="14" rx="7" fill="#8FD3FF"/></g><g class="clampB"><rect x="-50" y="26" width="100" height="14" rx="7" fill="#8FD3FF"/></g>`,
- ()=>`<g class="beat">${c(0,0,34,YOU)}</g>`,()=>`<g class="gigl">${c(0,0,34,YOU)}</g>`,
+ ()=>`<g class="beat">${c(0,0,34,YOU)}</g>`,
  ()=>`${c(0,0,33,'none',`stroke="${DIM}" stroke-width="2.500"`)}<g class="shrk">${c(0,0,34,YOU)}</g>`,
- ()=>c(0,0,34,YOU)+[[-30,-12],[2,30],[31,-4]].map(([x,y],i)=>c(x,y+10,6,'#8FD3FF',`class="swt" style="animation-delay:${i*.45}s"`)).join(''),
- ()=>`<g class="inch">${c(0,0,34,YOU)}</g>`,()=>`<g class="inch bk">${c(0,0,34,YOU)}</g>`];
+ ()=>`<g class="inch">${c(0,0,34,YOU)}</g>`];
 // page 11: flat heads for the six moments. look = where the pupils point, mouth = a path or a name
 const MO={flat:'M-13 27 H13',sad:'M-13 31 Q0 20 13 31',grin:'M-16 22 Q0 40 16 22',wob:'M-15 28 q5 -6 10 0 t10 0 t10 0'};
 const face=(x,y,z,o={})=>{const {skin='#D9A070',hair='#6B2F1F',cut='short',look=[0,0],lid=0,brow=0,mouth='flat',hot=0,rot=0,over=''}=o;
@@ -112,9 +111,6 @@ const STAGE={
   ${ink(`<path d="M298 96 Q356 74 414 96 L408 120 H304Z" fill="#9E1C12"/>`,3.5)}${all.map(([x,y,r,l,b],i)=>yes&&i===1?'':mv(356+x,no?y+76:y,chip(no?l*.5:l,b,i%2?3:-3),`rotate(${r}deg)`)).join('')}
   ${ink(`<path d="M290 92 Q356 122 422 92 L406 176 H306Z" fill="#D62D20"/><path d="M306 128 Q356 146 406 128" stroke="#F4EDE1" stroke-width="7"/>`,3.5)}
   ${yes?mv(236,34,chip(88,1,3),'rotate(22deg)'):''}${mv(yes?112:no?20:56,no?112:100,window.YBcast.hand('#D9A070',YOU),`rotate(${yes?-6:0}deg)`)}`},
- // 20c: over it and on you go, or the road runs out and you turn round
- bump:k=>k===1?`<path d="M-200 124 H232" stroke="${ELSE}" stroke-width="9"/><path d="M248 130 l34 12 M296 150 l22 12" stroke="${ELSE}" stroke-width="9"/>${mv(84,94,c(0,0,25,YOU))}${type(284,66,37,'TURN','#FFE14D','start')}${type(284,104,37,'BACK','#FFE14D','start')}`
-  :`<path d="M-200 124 H168 C206 124 206 ${k===0?72:124} 246 ${k===0?72:124} S286 124 324 124 H680" fill="none" stroke="${ELSE}" stroke-width="9" ${k<0?'stroke-dasharray="432 12 6 14 6 14 6 14 6 14 6 14 6 14 6 14 6 14 6 14 6 14 6 14 6 14 6 14"':''}/>${k<0?mv(84,94,c(0,0,25,YOU)):`<g class="roll">${mv(410,94,c(0,0,25,YOU))}</g>`}`,
  // 23c: open it, or tell someone
  box:k=>k===1?`${c(120,82,34,YOU)}${[0,1,2].map(i=>`<path class="shout" style="animation-delay:${i*.15}s" d="M${172+i*20} ${58-i*12} Q${190+i*26} 82 ${172+i*20} ${106+i*12}" fill="none" stroke="#FFE14D" stroke-width="8" stroke-linecap="round"/>`).join('')}${type(358,106,68,'TELL')}`
   :`<rect x="186" y="78" width="108" height="78" fill="#8FD3FF"/><rect x="230" y="78" width="20" height="78" fill="${ELSE}"/>${k===0?mv(240,40,c(0,0,24,YOU))+[[120,52,'#FFE14D'],[152,20,'#FF8FC7'],[196,46,'#9EE6C9'],[300,34,'#FFE14D'],[330,20,'#8FD3FF'],[366,62,'#FF8FC7'],[104,104,'#9EE6C9'],[392,112,'#FFE14D']].map(([x,y,f])=>c(x,y,8,f)).join(''):''}
