@@ -323,7 +323,7 @@
 /* the last open page keeps room under it, so the Ready button never sits on an answer */
 @media (max-width:640px){.plate:not(.locked):not(:has(~.chunk:not(.locked))){padding-bottom:176px!important}}
 
-/* how this works: five people on a left hand. Side by side when the box has room, hand on top when it doesn't */
+/* how this works: five people on one hand. Side by side when the box has room, hand on top when it doesn't */
 .five{container-type:inline-size}
 .handrow{display:grid;gap:4px 22px;align-items:center;margin:14px 0 10px}.handrow .fivein{margin:0}
 .handbox svg{display:block;width:100%;max-width:270px;height:auto;margin:0 auto}
