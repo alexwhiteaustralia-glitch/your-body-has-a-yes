@@ -697,20 +697,23 @@ function handFive(){const c=document.createElement('canvas').getContext('2d');[1
  let t=(gg['g'+i]||'').trim(),s=24;$(`.fgr[data-f="${i}"]`).classList.toggle('on',!!t);while(s>16&&wide(t,s)>max)s--;while(wide(t,s)>max&&t.split(' ').length>2)t=t.replace(/\s+\S+$/,'');if(wide(t,s)>max){while(wide(t+'…',s)>max)t=t.slice(0,-1);t=t.trim()+'…'}e.textContent=t;e.style.fontSize=s+'px'})}
 five.forEach(i=>['t','g'].forEach(k=>{const e=$('#'+k+i);e.value=gg['g'+i]||'';e.addEventListener('input',()=>{gg['g'+i]=e.value;$('#'+(k==='t'?'g':'t')+i).value=e.value;showFive();try{localStorage.setItem(KG,JSON.stringify(gg))}catch(x){}})}));showFive();
 
-/* ---------- 25 lights back on ---------- */
-// one switch for every page so far, in that page's colour
-const DONE=window.YB.chunks.filter(c=>c.classList.contains('plate')&&+c.dataset.page<25).map(c=>c.dataset.bg);
-$('#sw25').innerHTML=DONE.map(()=>'<i></i>').join('');
-const rl=$$('#sw25 i');
-FX.relight=(o,p)=>{const l=cl((p-.22)/.6)*DONE.length;
- rl.forEach((e,i)=>{const on=l>i;if(e._on===on)return;e._on=on;e.classList.toggle('on',on);css(e,{background:on?DONE[i]:'',boxShadow:on?`0 0 26px ${DONE[i]}`:''})});
- $('#relightfill').style.opacity=cl((p-.88)/.12);
- if(l>0&&p<.88){const r=rl[Math.min(DONE.length-1,Math.floor(l))].getBoundingClientRect();return{x:r.left+r.width/2,y:r.top-13,s:13}}
- return p>=.88?hide:null};
-// each line lights up in the colour of the page it came from
+/* ---------- 25 yours to keep ---------- */
+// each line keeps the colour of the page it came from
 const VOWS=[['I have a strong yes and a strong no, and I have a say.','#FF5A36','#141213'],['My whole body belongs to me.','#1F3BFF','#F4EDE1'],['My feelings tell me things. I choose what to do.','#9EE6C9','#141213'],['I decide who\'s welcome in my bubble.','#0F5C4D','#F4EDE1'],['Pleasure is normal, and mine is private.','#FF9E6B','#141213'],['My no counts. Every time.','#6B2FE0','#F4EDE1'],['My body is worth celebrating. All of it.','#E8175D','#fff']];
-$('#vows').innerHTML=VOWS.map(([v,c,f])=>`<li><button type="button" aria-pressed="false" style="--on:${c};--of:${f}"><i aria-hidden="true"></i><span>${v}</span></button></li>`).join('');
-$$('#vows button').forEach(b=>b.addEventListener('click',()=>{b.setAttribute('aria-pressed','true');if($$('#vows button').every(x=>x.getAttribute('aria-pressed')==='true')){$('#vows').classList.add('all');$('#vowsay').textContent='All lit up. Look at you.'}else $('#vowsay').textContent='Lit. Any you leave off can wait.'}));
+// the scene before it: one small page for every page so far, then all but seven clear away
+const DONE=window.YB.chunks.filter(c=>c.classList.contains('plate')&&+c.dataset.page<25).map(c=>c.dataset.bg);
+$('#kp25').innerHTML=DONE.map(c=>`<i style="background:${c}"></i>`).join('');
+const kp=$$('#kp25 i'),rgb=c=>c.match(/\w\w/g).map(x=>parseInt(x,16)),far=(a,b)=>rgb(a).reduce((t,x,i)=>t+(x-rgb(b)[i])**2,0),
+ // the page nearest in colour to each of the seven lines
+ stay=VOWS.map(v=>DONE.reduce((m,c,i)=>far(c,v[1])<far(DONE[m],v[1])?i:m,0)).sort((a,b)=>a-b),glide=x=>x*x*(3-2*x);
+FX.keep=(o,p)=>{const l=cl((p-.05)/.3)*DONE.length,out=cl((p-.42)/.12),q=glide(cl((p-.5)/.2)),box=$('#kp25'),w=kp[0].offsetWidth,big=innerHeight<=520||innerWidth<600?1.55:1.25,step=w*(big+.35),x0=(box.offsetWidth-step*(stay.length-1)-w)/2,y0=(box.offsetHeight-kp[0].offsetHeight)/2;
+ kp.forEach((e,i)=>{const k=stay.indexOf(i),n=cl(l-i),r=(i*37%9)-4;
+  css(e,{opacity:n*(k<0?1-out:1),transform:k<0?`translateY(${(1-n)*-26+out*30}px) rotate(${r}deg)`:`translate(${(x0+k*step-e.offsetLeft)*q}px,${(1-n)*-26+(y0-e.offsetTop)*q}px) rotate(${r}deg) scale(${1+q*(big-1)})`})});
+ $('#keepfill').style.opacity=cl((p-.88)/.12);
+ return p>.4?hide:null};
+$('#vows').innerHTML=VOWS.map(([v,c,f])=>`<li><button type="button" aria-pressed="false" style="--on:${c};--of:${f}"><span>${v}</span><b aria-hidden="true">Keep</b></button></li>`).join('');
+$$('#vows button').forEach(b=>b.addEventListener('click',()=>{const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);b.querySelector('b').textContent=on?'Kept':'Keep';
+ const n=$$('#vows button[aria-pressed=true]').length;$('#vowsay').textContent=n===VOWS.length?'All yours. Look at you.':n?'Kept. Any you leave can wait.':''}));
 $$('#say24 button').forEach(b=>b.addEventListener('click',()=>b.setAttribute('aria-pressed','true')));
 
 /* ---------- 26 completion ---------- */
