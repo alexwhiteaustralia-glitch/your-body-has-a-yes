@@ -101,9 +101,8 @@ document.addEventListener('touchstart',e=>{if(!e.target.closest(PLAY))return;roo
 
 // page 1: the dot
 const dot=$('#touchdot'),felt=$('#felt');let held;
-dot.addEventListener('pointerdown',()=>{dot.classList.remove('felt');void dot.offsetWidth;dot.classList.add('felt');felt.textContent='Feel exactly where your skin meets the glass.';held=setTimeout(()=>felt.textContent='Not the idea of it. The actual contact. You just noticed a feeling.',1800)});
+dot.addEventListener('pointerdown',()=>{dot.classList.remove('felt');void dot.offsetWidth;dot.classList.add('felt');felt.textContent='Feel exactly where your skin meets the glass.';clearTimeout(held);held=setTimeout(()=>felt.textContent='Not the idea of it. The actual contact. You just noticed a feeling.',1800)});
 dot.addEventListener('click',e=>{if(e.detail===0){dot.classList.add('felt');felt.textContent='Not the idea of it. The actual contact. You just noticed a feeling.'}});
-['pointerup','pointerleave'].forEach(t=>dot.addEventListener(t,()=>clearTimeout(held)));
 $$('#say button').forEach(b=>b.addEventListener('click',()=>{b.setAttribute('aria-pressed','true');$('#letsgo').disabled=!$$('#say button').every(x=>x.getAttribute('aria-pressed')==='true')}));
 
 // page 2: compass
